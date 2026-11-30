@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خَرِيطَةٌ ذِهْنِيَّةٌ - سُورَةُ الْمَاعُونِ</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #2980b9;
+            --accent-color: #e74c3c;
+            --lesson-bg: #e8f8f5;
+            --lesson-border: #1abc9c;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --line-color: #bdc3c7;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .mindmap-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: transparent;
+        }
+
+        .main-title {
+            text-align: center;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        .intro-box {
+            background-color: #fff3cd;
+            border-right: 4px solid #ffc107;
+            padding: 15px;
+            margin-bottom: 25px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            font-size: 1.05em;
+        }
+
+        /* Overview Mindmap Cards */
+        .mindmap-overview {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 35px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            border-right: 5px solid var(--secondary-color);
+        }
+
+        .mindmap-core {
+            text-align: center;
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: #ffffff;
+            padding: 15px;
+            border-radius: 6px;
+            font-size: 1.15em;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+        }
+
+        .overview-node {
+            background-color: #fdfdfd;
+            border: 1px solid #eee;
+            border-right: 3px solid var(--secondary-color);
+            border-radius: 5px;
+            padding: 10px 12px;
+        }
+
+        .overview-node h4 {
+            margin: 0 0 5px 0;
+            color: var(--secondary-color);
+            font-size: 1em;
+        }
+
+        .overview-node p {
+            margin: 0;
+            font-size: 0.85em;
+            color: #666;
+        }
+
+        /* Tree Structure */
+        .tree-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            position: relative;
+        }
+
+        /* Vertical Line */
+        .tree-list::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            right: 20px; /* RTL */
+            width: 4px;
+            background-color: var(--line-color);
+        }
+
+        .partition-node {
+            position: relative;
+            margin-bottom: 40px;
+            padding-right: 50px;
+        }
+
+        /* Horizontal Connector */
+        .partition-node::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            right: 20px;
+            width: 30px;
+            height: 4px;
+            background-color: var(--line-color);
+        }
+
+        /* Circular Node Indicator */
+        .partition-node::after {
+            content: '';
+            position: absolute;
+            top: 22px;
+            right: 12px;
+            width: 20px;
+            height: 20px;
+            background-color: var(--secondary-color);
+            border-radius: 50%;
+            border: 4px solid var(--bg-color);
+        }
+
+        .partition-content {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            border-right: 5px solid var(--secondary-color);
+        }
+
+        .partition-title {
+            color: var(--secondary-color);
+            font-size: 1.35em;
+            margin-top: 0;
+            margin-bottom: 15px;
+            border-bottom: 2px dashed #eee;
+            padding-bottom: 10px;
+        }
+
+        .ayahs-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .ayah-item {
+            margin-bottom: 12px;
+            padding: 12px;
+            background-color: #fdfdfd;
+            border-radius: 5px;
+            border: 1px solid #eee;
+        }
+
+        .ayah-range {
+            font-weight: bold;
+            color: var(--accent-color);
+            background-color: #fcebeb;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.9em;
+            margin-left: 8px;
+            display: inline-block;
+            margin-bottom: 4px;
+        }
+
+        .ayah-text {
+            color: #1e8449;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 6px;
+            background-color: #f4faf6;
+            padding: 6px 10px;
+            border-radius: 4px;
+            border-right: 3px solid #27ae60;
+        }
+
+        .lesson-box {
+            background-color: var(--lesson-bg);
+            border-right: 4px solid var(--lesson-border);
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+            color: #0e6251;
+        }
+
+        .lesson-title {
+            font-weight: bold;
+            color: var(--lesson-border);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            font-size: 1.05em;
+        }
+
+        .lesson-box ul {
+            margin: 0;
+            padding-right: 20px;
+        }
+
+        .lesson-box li {
+            margin-bottom: 6px;
+        }
+
+        .lesson-box li:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .partition-node { padding-right: 30px; }
+            .tree-list::before { right: 10px; }
+            .partition-node::before { right: 10px; width: 20px; }
+            .partition-node::after { right: 2px; }
+            .main-title { font-size: 1.5em; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="mindmap-container">
+    <div class="main-title">
+        خَرِيطَةٌ ذِهْنِيَّةٌ لِسُورَةِ الْمَاعُونِ
+    </div>
+
+    <div class="intro-box">
+        <strong>مُقَدِّمَةٌ فِي التَّعْرِيفِ بِالسُّورَةِ:</strong>
+        سُورَةُ الْمَاعُونِ سُورَةٌ مَكِّيَّةٌ فِي الْجُزْءِ الثَّلَاثِينَ، تَرْتِيبُهَا السَّابِعَةُ وَالْمِائَةُ فِي الْمُصْحَفِ الشَّرِيفِ، وَعَدَدُ آيَاتِهَا سَبْعُ آيَاتٍ؛ تَتَنَاوَلُ حَالَيْنِ مَذْمُومَيْنِ: حَالَ الْمُكَذِّبِ بِيَوْمِ الدِّينِ الْقَاسِي عَلَى الْيَتِيمِ وَالْمِسْكِينِ، وَحَالَ الْمُنَافِقِ السَّاهِي عَنْ صَلَاتِهِ الْمُرَائِي فِي عَمَلِهِ الْمَانِعِ لِلْمَاعُونِ.
+    </div>
+
+    <!-- Mindmap Overview -->
+    <div class="mindmap-overview">
+        <div class="mindmap-core">
+            الْمِحْوَرُ الرَّئِيسُ: «التَّحْذِيرُ مِنَ التَّكْذِيبِ بِيَوْمِ الدِّينِ، وَمِنْ صِفَاتِ الْمُنَافِقِينَ فِي تَضْيِيعِ الصَّلَاةِ وَالرِّيَاءِ وَمَنْعِ الْمَعْرُوفِ»
+        </div>
+        <div class="overview-grid">
+            <div class="overview-node">
+                <h4>١. الْمُكَذِّبُ بِالدِّينِ</h4>
+                <p>الْآيَاتُ (١-٣): التَّكْذِيبُ بِالْجَزَاءِ، قَهْرُ الْيَتِيمِ، وَتَرْكُ الْحَضِّ عَلَى إِطْعَامِ الْمِسْكِينِ.</p>
+            </div>
+            <div class="overview-node">
+                <h4>٢. السَّاهُونَ عَنِ الصَّلَاةِ</h4>
+                <p>الْآيَتَانِ (٤-٥): وَعِيدُ الْمُنَافِقِينَ الَّذِينَ يُصَلُّونَ عَلَانِيَةً وَيَسْهُونَ عَنْ وَقْتِهَا وَخُشُوعِهَا.</p>
+            </div>
+            <div class="overview-node">
+                <h4>٣. الرِّيَاءُ وَمَنْعُ الْمَاعُونِ</h4>
+                <p>الْآيَتَانِ (٦-٧): الْعَمَلُ لِمُرَاءَاةِ النَّاسِ، وَمَنْعُ الزَّكَاةِ وَإِعَارَةِ مَا يُنْتَفَعُ بِهِ.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tree Structure -->
+    <ul class="tree-list">
+        <!-- Partition 1 -->
+        <li class="partition-node">
+            <div class="partition-content">
+                <h3 class="partition-title">١. حَقِيقَةُ الْمُكَذِّبِ بِالدِّينِ وَأَخْلَاقُهُ (الْآيَاتُ ١-٣)</h3>
+                <ul class="ayahs-list">
+                    <li class="ayah-item">
+                        <span class="ayah-range">الْآيَةُ (١):</span>
+                        <span class="ayah-text">﴿أَرَءَيْتَ ٱلَّذِى يُكَذِّبُ بِٱلدِّينِ﴾</span>
+                        أَرَأَيْتَ يَا مُحَمَّدُ ﷺ حَالَ الَّذِي يُكَذِّبُ بِالدِّينِ؛ أَيْ بِالْمَعَادِ وَالْجَزَاءِ وَالثَّوَابِ يَوْمَ الْقِيَامَةِ.
+                    </li>
+                    <li class="ayah-item">
+                        <span class="ayah-range">الْآيَةُ (٢):</span>
+                        <span class="ayah-text">﴿فَذَٰلِكَ ٱلَّذِى يَدُعُّ ٱلْيَتِيمَ﴾</span>
+                        فَذَلِكَ الْمُكَذِّبُ هُوَ الَّذِي يَقْهَرُ الْيَتِيمَ، وَلَا يُطْعِمُهُ، وَلَا يُحْسِنُ إِلَيْهِ.
+                    </li>
+                    <li class="ayah-item">
+                        <span class="ayah-range">الْآيَةُ (٣):</span>
+                        <span class="ayah-text">﴿وَلَا يَحُضُّ عَلَىٰ طَعَامِ ٱلْمِسْكِينِ﴾</span>
+                        وَلَا يَحُثُّ غَيْرَهُ عَلَى إِطْعَامِ الْمِسْكِينِ، كَقَوْلِهِ تَعَالَى: ﴿وَلَا تَحَاضُّونَ عَلَىٰ طَعَامِ الْمِسْكِينِ﴾.
+                    </li>
+                </ul>
+                <div class="lesson-box">
+                    <div class="lesson-title">📌 الدَّرْسُ الْمُسْتَفَادُ:</div>
+                    <ul>
+                        <li>ارْتِبَاطُ التَّكْذِيبِ بِالْآخِرَةِ بِسُوءِ الْخُلُقِ؛ فَالَّذِي يُنْكِرُ الْجَزَاءَ يَقْسُو عَلَى الضُّعَفَاءِ وَلَا يَرْحَمُهُمْ.</li>
+                        <li>وُجُوبُ إِكْرَامِ الْيَتِيمِ وَإِطْعَامِهِ وَالْإِحْسَانِ إِلَيْهِ، وَحُرْمَةُ قَهْرِهِ وَإِهَانَتِهِ.</li>
+                        <li>أَهَمِّيَّةُ التَّعَاوُنِ عَلَى الْبِرِّ؛ فَالْمُؤْمِنُ يَحُضُّ نَفْسَهُ وَغَيْرَهُ عَلَى إِطْعَامِ الْمَسَاكِينِ.</li>
+                    </ul>
+                </div>
+            </div>
+        </li>
+
+        <!-- Partition 2 -->
+        <li class="partition-node">
+            <div class="partition-content">
+                <h3 class="partition-title">٢. وَعِيدُ الْمُنَافِقِينَ السَّاهِينَ عَنْ صَلَاتِهِمْ (الْآيَتَانِ ٤-٥)</h3>
+                <ul class="ayahs-list">
+                    <li class="ayah-item">
+                        <span class="ayah-range">الْآيَةُ (٤):</span>
+                        <span class="ayah-text">﴿فَوَيْلٌۭ لِّلْمُصَلِّينَ﴾</span>
+                        وَعِيدٌ شَدِيدٌ لِلْمُنَافِقِينَ الَّذِينَ يُصَلُّونَ فِي الْعَلَانِيَةِ وَلَا يُصَلُّونَ فِي السِّرِّ؛ فَهُمْ مِنْ أَهْلِ الصَّلَاةِ فِي الظَّاهِرِ لَكِنَّهُمْ مُضَيِّعُونَ لَهَا.
+                    </li>
+                    <li class="ayah-item">
+                        <span class="ayah-range">الْآيَةُ (٥):</span>
+                        <span class="ayah-text">﴿ٱلَّذِينَ هُمْ عَن صَلَاتِهِمْ سَاهُونَ﴾</span>
+                        أَيِ الَّذِينَ يَسْهُونَ عَنْ صَلَاتِهِمْ: إِمَّا بِتَرْكِهَا بِالْكُلِّيَّةِ، أَوْ إِخْرَاجِهَا عَنْ وَقْتِهَا، أَوْ تَأْخِيرِهَا إِلَى آخِرِ الْوَقْتِ (كَصَلَاةِ الْمُنَافِقِ يَرْقُبُ الشَّمْسَ حَتَّى تَكُونَ بَيْنَ قَرْنَيِ الشَّيْطَانِ فَيَقُومُ وَيَنْقُرُ أَرْبَعاً)، أَوْ عَدَمِ أَدَائِهَا بِأَرْكَانِهَا وَشُرُوطِهَا وَالْخُشُوعِ وَالتَّدَبُّرِ فِيهَا.
+                    </li>
+                </ul>
+                <div class="lesson-box">
+                    <div class="lesson-title">📌 الدَّرْسُ الْمُسْتَفَادُ:</div>
+                    <ul>
+                        <li>خُطُورَةُ السَّهْوِ عَنِ الصَّلَاةِ؛ وَقَدْ حَمِدَ عَطَاءُ بْنُ دِينَارٍ اللَّهَ أَنَّهُ قَالَ: ﴿عَن صَلَاتِهِمْ سَاهُونَ﴾ وَلَمْ يَقُلْ (فِي صَلَاتِهِمْ سَاهُونَ).</li>
+                        <li>التَّحْذِيرُ مِنْ صَلَاةِ الْمُنَافِقِ الَّذِي يُؤَخِّرُ الصَّلَاةَ الْوُسْطَى (الْعَصْرَ) إِلَى وَقْتِ الْكَرَاهَةِ ثُمَّ يَنْقُرُهَا نَقْرَ الْغُرَابِ وَلَا يَذْكُرُ اللَّهَ فِيهَا إِلَّا قَلِيلاً.</li>
+                        <li>وُجُوبُ الْمُحَافَظَةِ عَلَى الصَّلَاةِ فِي وَقْتِهَا بِأَرْكَانِهَا وَشُرُوطِهَا وَالْخُشُوعِ فِيهَا ابْتِغَاءَ وَجْهِ اللَّهِ فِي السِّرِّ وَالْعَلَنِ.</li>
+                    </ul>
+                </div>
+            </div>
+        </li>
+
+        <!-- Partition 3 -->
+        <li class="partition-node">
+            <div class="partition-content">
+                <h3 class="partition-title">٣. الرِّيَاءُ فِي الْعَمَلِ وَمَنْعُ الْمَاعُونِ (الْآيَتَانِ ٦-٧)</h3>
+                <ul class="ayahs-list">
+                    <li class="ayah-item">
+                        <span class="ayah-range">الْآيَةُ (٦):</span>
+                        <span class="ayah-text">﴿ٱلَّذِينَ هُمْ يُرَآءُونَ﴾</span>
+                        الَّذِينَ يَعْمَلُونَ الْعِبَادَةَ مُرَاءَاةً لِلنَّاسِ لَا ابْتِغَاءَ وَجْهِ اللَّهِ؛ وَفِي السُّنَّةِ وَعِيدٌ شَدِيدٌ لِلْمُرَائِينَ وَأَنَّ مَنْ سَمَّعَ النَّاسَ بِعَمَلِهِ سَمَّعَ اللَّهُ بِهِ وَحَقَّرَهُ، أَمَّا مَنْ أَسَرَّ عَمَلاً لِلَّهِ فَاطَّلَعَ عَلَيْهِ النَّاسُ فَأَعْجَبَهُ فَلَيْسَ رِيَاءً بَلْ لَهُ أَجْرَانِ: أَجْرُ السِّرِّ وَأَجْرُ الْعَلَانِيَةِ.
+                    </li>
+                    <li class="ayah-item">
+                        <span class="ayah-range">الْآيَةُ (٧):</span>
+                        <span class="ayah-text">﴿وَيَمْنَعُونَ ٱلْمَاعُونَ﴾</span>
+                        أَيْ لَا أَحْسَنُوا عِبَادَةَ رَبِّهِمْ وَلَا أَحْسَنُوا إِلَى خَلْقِهِ؛ فَيَمْنَعُونَ الزَّكَاةَ وَالطَّاعَةَ وَإِعَارَةَ مَتَاعِ الْبَيْتِ مِمَّا يُنْتَفَعُ بِهِ مَعَ بَقَاءِ عَيْنِهِ وَرُجُوعِهِ إِلَيْهِمْ كَالدَّلْوِ وَالْفَأْسِ وَالْقِدْرِ وَالْمُنْخُلِ وَالْإِبْرَةِ؛ وَهُوَ تَرْكُ الْمُعَاوَنَةِ بِمَالٍ أَوْ مَنْفَعَةٍ.
+                    </li>
+                </ul>
+                <div class="lesson-box">
+                    <div class="lesson-title">📌 الدَّرْسُ الْمُسْتَفَادُ:</div>
+                    <ul>
+                        <li>الْإِخْلَاصُ أَسَاسُ قَبُولِ الْعَمَلِ، وَالرِّيَاءُ وَالتَّسْمِيعُ مُحْبِطَانِ لِلْأَجْرِ، بَيْنَمَا فَرَحُ الْمُؤْمِنِ بِاطِّلَاعِ النَّاسِ عَلَى عَمَلِهِ الَّذِي أَسَرَّهُ لِلَّهِ يُضَاعِفُ أَجْرَهُ.</li>
+                        <li>تَرَابُطُ حَقِّ اللَّهِ وَحَقِّ الْخَلْقِ؛ فَالْمُنَافِقُونَ جَمَعُوا بَيْنَ الرِّيَاءِ فِي الصَّلَاةِ وَمَنْعِ الزَّكَاةِ وَإِخْفَاءِ الْمَعْرُوفِ.</li>
+                        <li>اتِّسَاعُ مَفْهُومِ الْمَاعُونِ؛ فَرَأْسُهُ زَكَاةُ الْمَالِ وَأَدْنَاهُ عَارِيَّةُ الدَّلْوِ وَالْمُنْخُلِ وَالْإِبْرَةِ، وَكُلُّ مَعْرُوفٍ صَدَقَةٌ.</li>
+                    </ul>
+                </div>
+            </div>
+        </li>
+    </ul>
+</div>
+
+</body>
+</html>
