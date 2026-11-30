@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خَرِيطَةٌ ذِهْنِيَّةٌ - سُورَةُ التَّكَاثُرِ</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #2980b9;
+            --accent-color: #e74c3c;
+            --lesson-bg: #e8f8f5;
+            --lesson-border: #1abc9c;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --line-color: #bdc3c7;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .mindmap-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: transparent;
+        }
+
+        .main-title {
+            text-align: center;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        .intro-box {
+            background-color: #fff3cd;
+            border-right: 4px solid #ffc107;
+            padding: 15px;
+            margin-bottom: 25px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            font-size: 1.05em;
+        }
+
+        /* Overview Mindmap Cards */
+        .mindmap-overview {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 35px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            border-right: 5px solid var(--secondary-color);
+        }
+
+        .mindmap-core {
+            text-align: center;
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: #ffffff;
+            padding: 15px;
+            border-radius: 6px;
+            font-size: 1.15em;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+        }
+
+        .overview-node {
+            background-color: #fdfdfd;
+            border: 1px solid #eee;
+            border-right: 3px solid var(--secondary-color);
+            border-radius: 5px;
+            padding: 10px 12px;
+        }
+
+        .overview-node h4 {
+            margin: 0 0 5px 0;
+            color: var(--secondary-color);
+            font-size: 1em;
+        }
+
+        .overview-node p {
+            margin: 0;
+            font-size: 0.85em;
+            color: #666;
+        }
+
+        /* Tree Structure */
+        .tree-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            position: relative;
+        }
+
+        /* Vertical Line */
+        .tree-list::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            right: 20px; /* RTL */
+            width: 4px;
+            background-color: var(--line-color);
+        }
+
+        .partition-node {
+            position: relative;
+            margin-bottom: 40px;
+            padding-right: 50px;
+        }
+
+        /* Horizontal Connector */
+        .partition-node::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            right: 20px;
+            width: 30px;
+            height: 4px;
+            background-color: var(--line-color);
+        }
+
+        /* Circular Node Indicator */
+        .partition-node::after {
+            content: '';
+            position: absolute;
+            top: 22px;
+            right: 12px;
+            width: 20px;
+            height: 20px;
+            background-color: var(--secondary-color);
+            border-radius: 50%;
+            border: 4px solid var(--bg-color);
+        }
+
+        .partition-content {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            border-right: 5px solid var(--secondary-color);
+        }
+
+        .partition-title {
+            color: var(--secondary-color);
+            font-size: 1.35em;
+            margin-top: 0;
+            margin-bottom: 15px;
+            border-bottom: 2px dashed #eee;
+            padding-bottom: 10px;
+        }
+
+        .ayahs-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .ayah-item {
+            margin-bottom: 12px;
+            padding: 12px;
+            background-color: #fdfdfd;
+            border-radius: 5px;
+            border: 1px solid #eee;
+        }
+
+        .ayah-range {
+            font-weight: bold;
+            color: var(--accent-color);
+            background-color: #fcebeb;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.9em;
+            margin-left: 8px;
+            display: inline-block;
+            margin-bottom: 4px;
+        }
+
+        .ayah-text {
+            color: #1e8449;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 6px;
+            background-color: #f4faf6;
+            padding: 6px 10px;
+            border-radius: 4px;
+            border-right: 3px solid #27ae60;
+        }
+
+        .lesson-box {
+            background-color: var(--lesson-bg);
+            border-right: 4px solid var(--lesson-border);
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+            color: #0e6251;
+        }
+
+        .lesson-title {
+            font-weight: bold;
+            color: var(--lesson-border);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            font-size: 1.05em;
+        }
+
+        .lesson-box ul {
+            margin: 0;
+            padding-right: 20px;
+        }
+
+        .lesson-box li {
+            margin-bottom: 6px;
+        }
+
+        .lesson-box li:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .partition-node { padding-right: 30px; }
+            .tree-list::before { right: 10px; }
+            .partition-node::before { right: 10px; width: 20px; }
+            .partition-node::after { right: 2px; }
+            .main-title { font-size: 1.5em; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="mindmap-container">
+    <div class="main-title">
+        خَرِيطَةٌ ذِهْنِيَّةٌ لِسُورَةِ التَّكَاثُرِ
+    </div>
+
+    <div class="intro-box">
+        <strong>مُقَدِّمَةٌ فِي نُزُولِ السُّورَةِ وَمَوْضُوعِهَا:</strong>
+        سُورَةُ التَّكَاثُرِ سُورَةٌ مَكِّيَّةٌ، وَعَدَدُ آيَاتِهَا ثَمَانِي آيَاتٍ، وَتَرْتِيبُهَا الثَّانِي وَالْمِائَةُ فِي الْمُصْحَفِ الشَّرِيفِ. وَقَدْ ذَكَرَ ابْنُ بُرَيْدَةَ أَنَّهَا نَزَلَتْ فِي قَبِيلَتَيْنِ مِنْ قَبَائِلِ الْأَنْصَارِ (بَنِي حَارِثَةَ وَبَنِي الْحَارِثِ) حِينَ تَفَاخَرُوا وَتَكَاثَرُوا بِالْأَحْيَاءِ، ثُمَّ انْطَلَقُوا إِلَى الْقُبُورِ يَتَفَاخَرُونَ بِالْأَمْوَاتِ، فَأَنْزَلَ اللَّهُ تَعَالَى: ﴿أَلْهَاكُمُ التَّكَاثُرُ * حَتَّىٰ زُرْتُمُ الْمَقَابِرَ﴾.
+    </div>
+
+    <!-- Mindmap Overview -->
+    <div class="mindmap-overview">
+        <div class="mindmap-core">
+            الْمِحْوَرُ الرَّئِيسُ: «ذَمُّ الْاِنْشِغَالِ بِالتَّكَاثُرِ فِي الدُّنْيَا عَنِ الْآخِرَةِ، وَالْوَعِيدُ بِرُؤْيَةِ الْجَحِيمِ، وَالسُّؤَالُ عَنِ النَّعِيمِ»
+        </div>
+        <div class="overview-grid">
+            <div class="overview-node">
+                <h4>١. الْاِلْتِهَاءُ بِالتَّكَاثُرِ</h4>
+                <p>الْآيَتَانِ (١-٢): الِانْشِغَالُ بِالدُّنْيَا عَنِ الطَّاعَةِ حَتَّى دُخُولِ الْقُبُورِ.</p>
+            </div>
+            <div class="overview-node">
+                <h4>٢. الْوَعِيدُ وَالتَّنْبِيهُ</h4>
+                <p>الْآيَاتُ (٣-٥): تَكْرَارُ الرَّدْعِ، وَأَثَرُ الْعِلْمِ الْيَقِينِيِّ بِالْمَآلِ.</p>
+            </div>
+            <div class="overview-node">
+                <h4>٣. مُعَايَنَةُ الْجَحِيمِ</h4>
+                <p>الْآيَتَانِ (٦-٧): حَتْمِيَّةُ رُؤْيَةِ النَّارِ مُعَايَنَةً لَا شَكَّ فِيهَا.</p>
+            </div>
+            <div class="overview-node">
+                <h4>٤. السُّؤَالُ عَنِ النَّعِيمِ</h4>
+                <p>الْآيَةُ (٨): الْمُحَاسَبَةُ يَوْمَ الْقِيَامَةِ عَلَى شُكْرِ نِعَمِ اللَّهِ.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tree Structure -->
+    <ul class="tree-list">
+        <!-- Partition 1 -->
+        <li class="partition-node">
+            <div class="partition-content">
+                <h3 class="partition-title">١. الْاِنْشِغَالُ بِالتَّكَاثُرِ عَنِ الْآخِرَةِ حَتَّى الْمَمَاتِ (الْآيَتَانِ ١-٢)</h3>
+                <ul class="ayahs-list">
+                    <li class="ayah-item">
+                        <span class="ayah-range">الْآيَةُ (١):</span>
+                        <span class="ayah-text">﴿أَلْهَاكُمُ التَّكَاثُرُ﴾</span>
+                        أَشْغَلَكُمْ حُبُّ الدُّنْيَا وَنَعِيمُهَا وَزَهْرَتُهَا، وَالتَّكَاثُرُ فِي الْأَمْوَالِ وَالْأَوْلَادِ، عَنْ طَلَبِ الْآخِرَةِ وَالطَّاعَةِ وَابْتِغَائِهَا؛ حَتَّى كَانُوا يَتَفَاخَرُونَ بِكَثْرَةِ الْعَدَدِ وَالْقَبِيلَةِ.
+                    </li>
+                    <li class="ayah-item">
+                        <span class="ayah-range">الْآيَةُ (٢):</span>
+                        <span class="ayah-text">﴿حَتَّىٰ زُرْتُمُ الْمَقَابِرَ﴾</span>
+                        تَمَادَى بِكُمْ ذَلِكَ الِانْشِغَالُ حَتَّى جَاءَكُمُ الْمَوْتُ وَصِرْتُمْ إِلَى الْقُبُورِ وَدُفِنْتُمْ فِيهَا؛ وَسُمِّيَ الْمُكْثُ فِيهَا زِيَارَةً لِأَنَّ الزَّائِرَ لَا بُدَّ أَنْ يَرْحَلَ مِنْهَا يَوْمَ الْبَعْثِ إِلَى مَنْزِلِهِ الدَّائِمِ؛ إِمَّا إِلَى جَنَّةٍ وَإِمَّا إِلَى نَارٍ.
+                    </li>
+                </ul>
+                <div class="lesson-box">
+                    <div class="lesson-title">📌 الدَّرْسُ الْمُسْتَفَادُ:</div>
+                    <ul>
+                        <li>حَقِيقَةُ مَالِ الْإِنْسَانِ: فَلَيْسَ لِابْنِ آدَمَ مِنْ مَالِهِ إِلَّا مَا أَكَلَ فَأَفْنَى، أَوْ لَبِسَ فَأَبْلَى، أَوْ تَصَدَّقَ فَأَمْضَى، وَمَا سِوَى ذَلِكَ فَذَاهِبٌ وَتَارِكُهُ لِلنَّاسِ.</li>
+                        <li>بَقَاءُ الْعَمَلِ الصَّالِحِ وَحْدَهُ: يَتْبَعُ الْمَيِّتَ ثَلَاثَةٌ: أَهْلُهُ وَمَالُهُ وَعَمَلُهُ، فَيَرْجِعُ أَهْلُهُ وَمَالُهُ، وَلَا يَبْقَى مَعَهُ إِلَّا عَمَلُهُ.</li>
+                        <li>خُطُورَةُ الْحِرْصِ وَطُولِ الْأَمَلِ: يَهْرَمُ ابْنُ آدَمَ وَتَبْقَى مَعَهُ اثْنَتَانِ: الْحِرْصُ وَالْأَمَلُ، وَلَا يَشْبَعُ مِنَ الْمَالِ وَلَوْ كَانَ لَهُ وَادٍ مِنْ ذَهَبٍ.</li>
+                        <li>الْإِنْفَاقُ فِي الْخَيْرِ هُوَ الْمِلْكُ الْحَقِيقِيُّ لِلْمَالِ؛ كَمَا قَالَ الْأَحْنَفُ بْنُ قَيْسٍ مُتَمَثِّلًا: «أَنْتَ لِلْمَالِ إِذَا أَمْسَكْتَهُ، فَإِذَا أَنْفَقْتَهُ فَالْمَالُ لَكَ».</li>
+                    </ul>
+                </div>
+            </div>
+        </li>
+
+        <!-- Partition 2 -->
+        <li class="partition-node">
+            <div class="partition-content">
+                <h3 class="partition-title">٢. الْوَعِيدُ الْمُؤَكَّدُ وَالتَّنْبِيهُ مِنَ الْغَفْلَةِ (الْآيَاتُ ٣-٥)</h3>
+                <ul class="ayahs-list">
+                    <li class="ayah-item">
+                        <span class="ayah-range">الْآيَةُ (٣):</span>
+                        <span class="ayah-text">﴿كَلَّا سَوْفَ تَعْلَمُونَ﴾</span>
+                        رَدْعٌ وَزَجْرٌ وَوَعِيدٌ شَدِيدٌ لِلْغَافِلِينَ بِأَنَّهُمْ سَيَعْلَمُونَ عَاقِبَةَ تَكَاثُرِهِمْ وَانْشِغَالِهِمْ (وَقَالَ الضَّحَّاكُ: هَذَا خِطَابٌ لِلْكُفَّارِ).
+                    </li>
+                    <li class="ayah-item">
+                        <span class="ayah-range">الْآيَةُ (٤):</span>
+                        <span class="ayah-text">﴿ثُمَّ كَلَّا سَوْفَ تَعْلَمُونَ﴾</span>
+                        وَعِيدٌ بَعْدَ وَعِيدٍ؛ لِتَأْكِيدِ التَّحْذِيرِ وَإِيقَاظِ النُّفُوسِ مِنَ الِاسْتِمْرَارِ فِي الْغَفْلَةِ (وَقَالَ الضَّحَّاكُ: هَذَا خِطَابٌ لِلْمُؤْمِنِينَ).
+                    </li>
+                    <li class="ayah-item">
+                        <span class="ayah-range">الْآيَةُ (٥):</span>
+                        <span class="ayah-text">﴿كَلَّا لَوْ تَعْلَمُونَ عِلْمَ الْيَقِينِ﴾</span>
+                        لَوْ عَلِمْتُمْ حَقَّ الْعِلْمِ وَيَقِينَهُ مَا يَنْتَظِرُكُمْ فِي الدَّارِ الْآخِرَةِ، لَمَا أَلْهَاكُمُ التَّكَاثُرُ عَنْ طَلَبِهَا حَتَّى صِرْتُمْ إِلَى الْمَقَابِرِ.
+                    </li>
+                </ul>
+                <div class="lesson-box">
+                    <div class="lesson-title">📌 الدَّرْسُ الْمُسْتَفَادُ:</div>
+                    <ul>
+                        <li>تَكْرَارُ الْوَعِيدِ وَالزَّجْرِ فِي الْقُرْآنِ لِتَنْبِيهِ الْقُلُوبِ الْغَافِلَةِ حَتَّى لَا تَغْتَرَّ بِإِمْهَالِ اللَّهِ فِي الدُّنْيَا.</li>
+                        <li>«عِلْمُ الْيَقِينِ» بِالْآخِرَةِ هُوَ الرَّادِعُ الْحَقِيقِيُّ الَّذِي يَكُفُّ النَّفْسَ عَنِ الِانْغِمَاسِ فِي التَّنَافُسِ الدُّنْيَوِيِّ الْمُذْهِلِ عَنْ ذِكْرِ اللَّهِ.</li>
+                    </ul>
+                </div>
+            </div>
+        </li>
+
+        <!-- Partition 3 -->
+        <li class="partition-node">
+            <div class="partition-content">
+                <h3 class="partition-title">٣. مُعَايَنَةُ الْجَحِيمِ عَيْنَ الْيَقِينِ (الْآيَتَانِ ٦-٧)</h3>
+                <ul class="ayahs-list">
+                    <li class="ayah-item">
+                        <span class="ayah-range">الْآيَةُ (٦):</span>
+                        <span class="ayah-text">﴿لَتَرَوُنَّ الْجَحِيمَ﴾</span>
+                        تَفْسِيرٌ لِلْوَعِيدِ الْمُتَقَدِّمِ، وَقَسَمٌ مُؤَكَّدٌ بِأَنَّهُمْ سَيَرَوْنَ النَّارَ، الَّتِي إِذَا زَفَرَتْ زَفْرَةً وَاحِدَةً خَرَّ كُلُّ مَلَكٍ مُقَرَّبٍ وَنَبِيٍّ مُرْسَلٍ عَلَى رُكْبَتَيْهِ مِنَ الْمَهَابَةِ وَالْعَظَمَةِ وَمُعَايَنَةِ الْأَهْوَالِ.
+                    </li>
+                    <li class="ayah-item">
+                        <span class="ayah-range">الْآيَةُ (٧):</span>
+                        <span class="ayah-text">﴿ثُمَّ لَتَرَوُنَّهَا عَيْنَ الْيَقِينِ﴾</span>
+                        تَأْكِيدٌ لِرُؤْيَةِ النَّارِ مُعَايَنَةً مُبَاشِرَةً بِالْأَبْصَارِ لَا رَيْبَ فِيهَا وَلَا خَفَاءَ يَوْمَ الْقِيَامَةِ.
+                    </li>
+                </ul>
+                <div class="lesson-box">
+                    <div class="lesson-title">📌 الدَّرْسُ الْمُسْتَفَادُ:</div>
+                    <ul>
+                        <li>عِظَمُ هَوْلِ جَهَنَّمَ وَمَهَابَتِهَا يَوْمَ الْقِيَامَةِ؛ مِمَّا يَسْتَوْجِبُ الْخَوْفَ مِنَ اللَّهِ وَالِاسْتِعْدَادَ لِلْآخِرَةِ قَبْلَ فَوَاتِ الْأَوَانِ.</li>
+                        <li>مَنْ لَمْ يَنْتَفِعْ بِـ«عِلْمِ الْيَقِينِ» فِي الدُّنْيَا، فَسَيُعَايِنُ الْحَقِيقَةَ «عَيْنَ الْيَقِينِ» يَوْمَ الْقِيَامَةِ حَيْثُ لَا يَنْفَعُ النَّدَمُ.</li>
+                    </ul>
+                </div>
+            </div>
+        </li>
+
+        <!-- Partition 4 -->
+        <li class="partition-node">
+            <div class="partition-content">
+                <h3 class="partition-title">٤. السُّؤَالُ عَنْ نِعَمِ اللَّهِ يَوْمَ الْقِيَامَةِ (الْآيَةُ ٨)</h3>
+                <ul class="ayahs-list">
+                    <li class="ayah-item">
+                        <span class="ayah-range">الْآيَةُ (٨):</span>
+                        <span class="ayah-text">﴿ثُمَّ لَتُسْأَلُنَّ يَوْمَئِذٍ عَنِ النَّعِيمِ﴾</span>
+                        لَتُسْأَلُنَّ يَوْمَ الْقِيَامَةِ عَنْ شُكْرِ مَا أَنْعَمَ اللَّهُ بِهِ عَلَيْكُمْ، وَمَا إِذَا قَابَلْتُمْ نِعَمَهُ بِالشُّكْرِ وَالْعِبَادَةِ أَمْ لَا؛ وَيَشْمَلُ ذَلِكَ الصِّحَّةَ، وَالْأَمْنَ، وَالرِّزْقَ، وَالْمَاءَ الْبَارِدَ، وَالتَّمْرَ، وَشِبَعَ الْبُطُونِ، وَظِلَالَ الْمَسَاكِنِ، وَاعْتِدَالَ الْخَلْقِ، وَلَذَّةَ النَّوْمِ، وَصِحَّةَ الْأَبْدَانِ وَالْأَسْمَاعِ وَالْأَبْصَارِ، وَكُلَّ لَذَّةٍ مِنْ لَذَّاتِ الدُّنْيَا.
+                    </li>
+                </ul>
+                <div class="lesson-box">
+                    <div class="lesson-title">📌 الدَّرْسُ الْمُسْتَفَادُ:</div>
+                    <ul>
+                        <li>شُمُولُ النَّعِيمِ الْمَسْؤُولِ عَنْهُ: فَحَتَّى الرُّطَبُ وَالْمَاءُ الْبَارِدُ وَخُبْزُ الشَّعِيرِ وَالنِّعَالُ مِنَ النَّعِيمِ الَّذِي يُسْأَلُ عَنْهُ الْعَبْدُ يَوْمَ الْقِيَامَةِ.</li>
+                        <li>نِعْمَتَا الصِّحَّةِ وَالْفَرَاغِ مَغْبُونٌ فِيهِمَا كَثِيرٌ مِنَ النَّاسِ؛ فَمَنْ قَصَّرَ فِي شُكْرِهِمَا وَلَمْ يَقُمْ بِوَاجِبِهِمَا فَهُوَ مَغْبُونٌ.</li>
+                        <li>مَسْؤُولِيَّةُ الْحَوَاسِّ وَالْجَوَارِحِ: يَسْأَلُ اللَّهُ الْعِبَادَ فِيمَا اسْتَعْمَلُوا أَسْمَاعَهُمْ وَأَبْصَارَهُمْ وَأَفْئِدَتَهُمْ وَأَبْدَانَهُمْ، فَوَجَبَ تَسْخِيرُهَا فِي طَاعَتِهِ وَشُكْرِهِ.</li>
+                    </ul>
+                </div>
+            </div>
+        </li>
+    </ul>
+</div>
+
+</body>
+</html>
