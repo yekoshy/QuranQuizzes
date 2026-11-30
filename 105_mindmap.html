@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خَرِيطَةٌ ذِهْنِيَّةٌ - سُورَةُ الْفِيلِ</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #2980b9;
+            --accent-color: #e74c3c;
+            --lesson-bg: #e8f8f5;
+            --lesson-border: #1abc9c;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --line-color: #bdc3c7;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .mindmap-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: transparent;
+        }
+
+        .main-title {
+            text-align: center;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        .intro-box {
+            background-color: #fff3cd;
+            border-right: 4px solid #ffc107;
+            padding: 15px;
+            margin-bottom: 25px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            font-size: 1.05em;
+        }
+
+        /* Overview Mindmap Cards */
+        .mindmap-overview {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 35px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            border-right: 5px solid var(--secondary-color);
+        }
+
+        .mindmap-core {
+            text-align: center;
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: #ffffff;
+            padding: 15px;
+            border-radius: 6px;
+            font-size: 1.15em;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+        }
+
+        .overview-node {
+            background-color: #fdfdfd;
+            border: 1px solid #eee;
+            border-right: 3px solid var(--secondary-color);
+            border-radius: 5px;
+            padding: 10px 12px;
+        }
+
+        .overview-node h4 {
+            margin: 0 0 5px 0;
+            color: var(--secondary-color);
+            font-size: 1em;
+        }
+
+        .overview-node p {
+            margin: 0;
+            font-size: 0.85em;
+            color: #666;
+        }
+
+        /* Tree Structure */
+        .tree-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            position: relative;
+        }
+
+        /* Vertical Line */
+        .tree-list::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            right: 20px; /* RTL */
+            width: 4px;
+            background-color: var(--line-color);
+        }
+
+        .partition-node {
+            position: relative;
+            margin-bottom: 40px;
+            padding-right: 50px;
+        }
+
+        /* Horizontal Connector */
+        .partition-node::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            right: 20px;
+            width: 30px;
+            height: 4px;
+            background-color: var(--line-color);
+        }
+
+        /* Circular Node Indicator */
+        .partition-node::after {
+            content: '';
+            position: absolute;
+            top: 22px;
+            right: 12px;
+            width: 20px;
+            height: 20px;
+            background-color: var(--secondary-color);
+            border-radius: 50%;
+            border: 4px solid var(--bg-color);
+        }
+
+        .partition-content {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            border-right: 5px solid var(--secondary-color);
+        }
+
+        .partition-title {
+            color: var(--secondary-color);
+            font-size: 1.35em;
+            margin-top: 0;
+            margin-bottom: 15px;
+            border-bottom: 2px dashed #eee;
+            padding-bottom: 10px;
+        }
+
+        .ayahs-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .ayah-item {
+            margin-bottom: 12px;
+            padding: 12px;
+            background-color: #fdfdfd;
+            border-radius: 5px;
+            border: 1px solid #eee;
+        }
+
+        .ayah-range {
+            font-weight: bold;
+            color: var(--accent-color);
+            background-color: #fcebeb;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.9em;
+            margin-left: 8px;
+            display: inline-block;
+            margin-bottom: 4px;
+        }
+
+        .ayah-text {
+            color: #1e8449;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 6px;
+            background-color: #f4faf6;
+            padding: 6px 10px;
+            border-radius: 4px;
+            border-right: 3px solid #27ae60;
+        }
+
+        .lesson-box {
+            background-color: var(--lesson-bg);
+            border-right: 4px solid var(--lesson-border);
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+            color: #0e6251;
+        }
+
+        .lesson-title {
+            font-weight: bold;
+            color: var(--lesson-border);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            font-size: 1.05em;
+        }
+
+        .lesson-box ul {
+            margin: 0;
+            padding-right: 20px;
+        }
+
+        .lesson-box li {
+            margin-bottom: 6px;
+        }
+
+        .lesson-box li:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .partition-node { padding-right: 30px; }
+            .tree-list::before { right: 10px; }
+            .partition-node::before { right: 10px; width: 20px; }
+            .partition-node::after { right: 2px; }
+            .main-title { font-size: 1.5em; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="mindmap-container">
+    <div class="main-title">
+        خَرِيطَةٌ ذِهْنِيَّةٌ لِسُورَةِ الْفِيلِ
+    </div>
+
+    <div class="intro-box">
+        <strong>مُقَدِّمَةٌ فِي سَبَبِ النُّزُولِ وَقِصَّةِ أَصْحَابِ الْفِيلِ:</strong>
+        سُورَةُ الْفِيلِ سُورَةٌ مَكِّيَّةٌ تَتَأَلَّفُ مِنْ خَمْسِ آيَاتٍ، نَزَلَتْ لِتَذْكِيرِ قُرَيْشٍ بِنِعْمَةِ اللَّهِ الْعَظِيمَةِ عَلَيْهِمْ حِينَ صَرَفَ عَنْهُمْ جَيْشَ أَبْرَهَةَ الْأَشْرَمِ الَّذِي عَزَمَ عَلَى هَدْمِ الْكَعْبَةِ. وَخُلَاصَةُ الْقِصَّةِ أَنَّ أَبْرَهَةَ بَنَى كَنِيسَةً هَائِلَةً بِصَنْعَاءَ سَمَّتْهَا الْعَرَبُ (الْقُلَّيْسَ) لِيَصْرِفَ إِلَيْهَا حَجَّ الْعَرَبِ، فَغَضِبَتْ قُرَيْشٌ وَأَحْدَثَ بَعْضُهُمْ فِيهَا وَأَحْرَقَهَا، فَأَقْسَمَ أَبْرَهَةُ لَيُخَرِّبَنَّ الْكَعْبَةَ حَجَرًا حَجَرًا. سَارَ فِي جَيْشٍ عَرَمْرَمٍ يَسْتَصْحِبُ فِيلًا عَظِيمًا يُقَالُ لَهُ (مَحْمُودٌ) وَاثْنَيْ عَشَرَ فِيلًا غَيْرَهُ، حَتَّى نَزَلَ بِـ(الْمُغَمَّسِ) قُرْبَ مَكَّةَ وَأَغَارَ عَلَى سَرْحِ أَهْلِهَا وَمِنْهُ مِائَتَا بَعِيرٍ لِعَبْدِ الْمُطَّلِبِ. فَلَمَّا طَالَبَهُ عَبْدُ الْمُطَّلِبِ بِإِبِلِهِ قَالَ: «إِنِّي أَنَا رَبُّ الْإِبِلِ، وَإِنَّ لِلْبَيْتِ رَبًّا سَيَمْنَعُهُ»، ثُمَّ أَخَذَ بِحَلْقَةِ بَابِ الْكَعْبَةِ يَدْعُو اللَّهَ مَعَ نَفَرٍ مِنْ قُرَيْشٍ، وَتَحَصَّنُوا فِي رُؤُوسِ الْجِبَالِ. فَلَمَّا وَجَّهُوا الْفِيلَ نَحْوَ مَكَّةَ بَرَكَ وَأَبَى الدُّخُولَ، وَأَرْسَلَ اللَّهُ عَلَيْهِمْ طَيْرًا أَبَابِيلَ تَرْمِيهِمْ بِحِجَارَةٍ مِنْ سِجِّيلٍ فَأَهْلَكَتْهُمْ.
+    </div>
+
+    <!-- Mindmap Overview -->
+    <div class="mindmap-overview">
+        <div class="mindmap-core">
+            الْمِحْوَرُ الرَّئِيسُ: «قُدْرَةُ اللَّهِ فِي حِمَايَةِ بَيْتِهِ الْحَرَامِ، وَإِبْطَالُ كَيْدِ أَصْحَابِ الْفِيلِ، وَامْتِنَانُهُ عَلَى قُرَيْشٍ»
+        </div>
+        <div class="overview-grid">
+            <div class="overview-node">
+                <h4>١. إِبْطَالُ كَيْدِ الْغُزَاةِ</h4>
+                <p>الْآيَتَانِ (١-٢): تَذْكِيرٌ بِفِعْلِ اللَّهِ بِأَصْحَابِ الْفِيلِ، وَتَضْلِيلُ سَعْيِهِمْ فِي هَدْمِ الْكَعْبَةِ.</p>
+            </div>
+            <div class="overview-node">
+                <h4>٢. جُنْدُ السَّمَاءِ وَالْحِجَارَةُ</h4>
+                <p>الْآيَتَانِ (٣-٤): إِرْسَالُ الطَّيْرِ الْأَبَابِيلِ، وَرَمْيُهُمْ بِحِجَارَةِ السِّجِّيلِ الْمُهْلِكَةِ.</p>
+            </div>
+            <div class="overview-node">
+                <h4>٣. الْهَلَاكُ التَّامُّ لِلْجَيْشِ</h4>
+                <p>الْآيَةُ (٥): صَيْرُورَتُهُمْ كَوَرَقِ الزَّرْعِ الْمَأْكُولِ عِبْرَةً لِلنَّاسِ.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tree Structure -->
+    <ul class="tree-list">
+        <!-- Partition 1 -->
+        <li class="partition-node">
+            <div class="partition-content">
+                <h3 class="partition-title">١. إِبْطَالُ كَيْدِ أَصْحَابِ الْفِيلِ وَحِمَايَةُ الْبَيْتِ الْحَرَامِ (الْآيَتَانِ ١-٢)</h3>
+                <ul class="ayahs-list">
+                    <li class="ayah-item">
+                        <span class="ayah-range">الْآيَةُ (١):</span>
+                        <span class="ayah-text">﴿أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ﴾</span>
+                        تَذْكِيرٌ بِنِعْمَةِ اللَّهِ الْعَظِيمَةِ عَلَى قُرَيْشٍ حِينَ صَرَفَ عَنْهُمْ أَبْرَهَةَ الْأَشْرَمَ وَجَيْشَهُ الْكَثِيفَ، الَّذِينَ قَدِمُوا بِالْفِيلِ الْعَظِيمِ (مَحْمُودٍ) وَمَعَهُ اثْنَا عَشَرَ فِيلًا غَيْرَهُ لِهَدْمِ الْكَعْبَةِ وَمَحْوِ أَثَرِهَا، فَحَبَسَ اللَّهُ الْفِيلَ عِنْدَ التَّوَجُّهِ إِلَى الْحَرَمِ فَبَرَكَ وَصَاحَ وَأَبَى الدُّخُولَ، وَأَنْزَلَ بِهِمْ نِقْمَتَهُ.
+                    </li>
+                    <li class="ayah-item">
+                        <span class="ayah-range">الْآيَةُ (٢):</span>
+                        <span class="ayah-text">﴿أَلَمْ يَجْعَلْ كَيْدَهُمْ فِي تَضْلِيلٍ﴾</span>
+                        تَقْرِيرٌ بِأَنَّ اللَّهَ أَبْطَلَ مَكْرَهُمْ وَعَزْمَهُمْ عَلَى تَخْرِيبِ الْبَيْتِ وَصَرْفِ حَجِّ الْعَرَبِ إِلَى كَنِيسَتِهِمْ بِصَنْعَاءَ، فَأَضَلَّ عَمَلَهُمْ وَخَيَّبَ سَعْيَهُمْ، وَرَدَّهُمْ بِشَرِّ خَيْبَةٍ دُونَ أَنْ يَنَالُوا مِنَ الْكَعْبَةِ شَيْئًا.
+                    </li>
+                </ul>
+                <div class="lesson-box">
+                    <div class="lesson-title">📌 الدَّرْسُ الْمُسْتَفَادُ:</div>
+                    <ul>
+                        <li>حِفْظُ اللَّهِ لِبَيْتِهِ الْحَرَامِ وَتَوَلِّيهِ الدِّفَاعَ عَنْهُ؛ كَمَا قَالَ عَبْدُ الْمُطَّلِبِ: «إِنَّ لِلْبَيْتِ رَبًّا سَيَمْنَعُهُ»، ثُمَّ تَعَلَّقَ بِحَلْقَةِ بَابِ الْكَعْبَةِ يَسْتَنْصِرُ اللَّهَ فَنَصَرَهُ.</li>
+                        <li>عِظَمُ حُرْمَةِ مَكَّةَ فِي كُلِّ زَمَانٍ؛ فَقَدْ شَبَّهَ النَّبِيُّ ﷺ بُرُوكَ نَاقَتِهِ (الْقَصْوَاءِ) يَوْمَ الْحُدَيْبِيَةِ بِحَبْسِ الْفِيلِ قَائِلًا: «وَلَكِنْ حَبَسَهَا حَابِسُ الْفِيلِ»، وَأَكَّدَ يَوْمَ فَتْحِ مَكَّةَ ثَبَاتَ حُرْمَتِهَا.</li>
+                        <li>خَيْبَةُ كَيْدِ الْمُعْتَدِينَ عَلَى شَعَائِرِ اللَّهِ؛ فَمَهْمَا بَلَغَتْ قُوَّةُ الْجُيُوشِ وَتَهَيَّأَتِ الْأَسْبَابُ الْمَادِّيَّةُ فَهِيَ تَتَلَاشَى أَمَامَ إِرَادَةِ اللَّهِ.</li>
+                    </ul>
+                </div>
+            </div>
+        </li>
+
+        <!-- Partition 2 -->
+        <li class="partition-node">
+            <div class="partition-content">
+                <h3 class="partition-title">٢. جُنْدُ السَّمَاءِ وَالْحِجَارَةُ الْمُهْلِكَةُ (الْآيَتَانِ ٣-٤)</h3>
+                <ul class="ayahs-list">
+                    <li class="ayah-item">
+                        <span class="ayah-range">الْآيَةُ (٣):</span>
+                        <span class="ayah-text">﴿وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ﴾</span>
+                        بَعَثَ اللَّهُ عَلَى جَيْشِ أَبْرَهَةَ طَيْرًا أُنْشِئَتْ مِنَ الْبَحْرِ أَمْثَالَ الْخَطَاطِيفِ وَالْبَلَسَانِ، قِطَعًا كَثِيرَةً مُتَتَابِعَةً وَجَمَاعَاتٍ شَتَّى تَأْتِي مِنْ كُلِّ مَكَانٍ، فَجَاءَتْ حَتَّى حَلَّقَتْ وَصَفَّتْ عَلَى رُؤُوسِهِمْ.
+                    </li>
+                    <li class="ayah-item">
+                        <span class="ayah-range">الْآيَةُ (٤):</span>
+                        <span class="ayah-text">﴿تَرْمِيهِم بِحِجَارَةٍ مِّن سِجِّيلٍ﴾</span>
+                        كَانَ مَعَ كُلِّ طَائِرٍ ثَلَاثَةُ أَحْجَارٍ مِنْ طِينٍ صَلْبٍ شَدِيدٍ (حَجَرٌ فِي مِنْقَارِهِ وَحَجَرَانِ فِي رِجْلَيْهِ أَمْثَالُ الْحُمُّصِ وَالْعَدَسِ)، فَأَلْقَتْهَا عَلَيْهِمْ وَبَعَثَ اللَّهُ رِيحًا شَدِيدَةً زَادَتْهَا قُوَّةً، فَلَا تَقَعُ عَلَى رَأْسِ رَجُلٍ أَوْ جَسَدِهِ إِلَّا نَفَذَتْ مِنَ الْجَانِبِ الْآخَرِ وَأَهْلَكَتْهُ.
+                    </li>
+                </ul>
+                <div class="lesson-box">
+                    <div class="lesson-title">📌 الدَّرْسُ الْمُسْتَفَادُ:</div>
+                    <ul>
+                        <li>لِلَّهِ جُنُودٌ مُسَخَّرَةٌ فِي السَّمَاوَاتِ وَالْأَرْضِ؛ حَيْثُ هَزَمَ جَيْشًا جَرَّارًا وَأَفْيَالًا ضَخْمَةً بِطَيْرٍ صَغِيرَةٍ وَأَحْجَارٍ كَالْحُمُّصِ وَالْعَدَسِ.</li>
+                        <li>إِظْهَارُ عَجْزِ الْبَشَرِ وَتَمَامُ قُدْرَةِ الْخَالِقِ؛ إِذْ تَضَافَرَتِ الطَّيْرُ وَالْحِجَارَةُ وَالرِّيحُ الشَّدِيدَةُ فِي إِبَادَةِ الْمُعْتَدِينَ دُونَ قِتَالٍ مِنْ أَهْلِ مَكَّةَ.</li>
+                        <li>التَّوَكُّلُ عَلَى اللَّهِ عِنْدَ ضَعْفِ الْحِيلَةِ؛ فَقَدِ انْتَظَرَ عَبْدُ الْمُطَّلِبِ وَأَشْرَافُ قُرَيْشٍ عَلَى جَبَلِ حِرَاءَ يَنْظُرُونَ مَا يَفْعَلُ اللَّهُ بِالْجَيْشِ حَتَّى جَاءَهُمُ النَّصْرُ الْعَجِيبُ.</li>
+                    </ul>
+                </div>
+            </div>
+        </li>
+
+        <!-- Partition 3 -->
+        <li class="partition-node">
+            <div class="partition-content">
+                <h3 class="partition-title">٣. الْمَصِيرُ الْمُخْزِي لِلطُّغَاةِ وَعِبْرَةُ التَّارِيخِ (الْآيَةُ ٥)</h3>
+                <ul class="ayahs-list">
+                    <li class="ayah-item">
+                        <span class="ayah-range">الْآيَةُ (٥):</span>
+                        <span class="ayah-text">﴿فَجَعَلَهُمْ كَعَصْفٍ مَّأْكُولٍ﴾</span>
+                        صَيَّرَهُمُ اللَّهُ فِي الدَّمَارِ وَالْهَلَاكِ كَوَرَقِ الزَّرْعِ وَالتِّبْنِ وَقِشْرِ الْحَبِّ الَّذِي أَكَلَتْهُ الدَّوَابُّ ثُمَّ رَاثَتْهُ فَصَارَ مُتَفَتِّتًا؛ فَمِنْهُمْ مَنْ هَلَكَ سَرِيعًا فِي الْمَكَانِ، وَمِنْهُمْ مَنْ فَرَّ جَرِيحًا يَتَسَاقَطُ عُضْوًا عُضْوًا، وَكَانَ أَبْرَهَةُ مِمَّنْ تَسَاقَطَ عُضْوًا عُضْوًا حَتَّى مَاتَ بِبِلَادِ خَثْعَمٍ.
+                    </li>
+                </ul>
+                <div class="lesson-box">
+                    <div class="lesson-title">📌 الدَّرْسُ الْمُسْتَفَادُ:</div>
+                    <ul>
+                        <li>عَاقِبَةُ الْكِبْرِ وَالْبَغْيِ هَلَاكٌ وَذُلٌّ؛ فَقَدْ أَرْغَمَ اللَّهُ آنَافَهُمْ وَلَمْ يَرْجِعْ مِنْهُمْ مُخْبِرٌ إِلَّا وَهُوَ جَرِيحٌ مَكْسُورٌ.</li>
+                        <li>وُجُوبُ شُكْرِ النِّعَمِ بِالتَّوْحِيدِ وَالْعِبَادَةِ؛ وَلِذَلِكَ اتَّصَلَتْ سُورَةُ الْفِيلِ بِسُورَةِ قُرَيْشٍ لِتَذْكِيرِهِمْ بِأَنْ يَعْبُدُوا رَبَّ هَذَا الْبَيْتِ الَّذِي أَطْعَمَهُمْ مِنْ جُوعٍ وَآمَنَهُمْ مِنْ خَوْفٍ.</li>
+                        <li>الِاعْتِبَارُ بِآيَاتِ اللَّهِ الْبَاقِيَاتِ؛ فَحَادِثَةُ الْفِيلِ حُجَّةٌ قَائِمَةٌ تُذَكِّرُ النَّاسَ بِأَنَّهُ لَا يَغْلِبُ جُنْدُ الصَّلِيبِ وَأَهْلُ الْبَاطِلِ أَمْرَ اللَّهِ وَحِكْمَتَهُ.</li>
+                    </ul>
+                </div>
+            </div>
+        </li>
+    </ul>
+</div>
+
+</body>
+</html>
