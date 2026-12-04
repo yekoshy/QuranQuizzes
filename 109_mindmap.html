@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خَرِيطَةٌ ذِهْنِيَّةٌ - سُورَةُ الْكَافِرُونَ</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #2980b9;
+            --accent-color: #e74c3c;
+            --lesson-bg: #e8f8f5;
+            --lesson-border: #1abc9c;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --line-color: #bdc3c7;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .mindmap-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: transparent;
+        }
+
+        .main-title {
+            text-align: center;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        .intro-box {
+            background-color: #fff3cd;
+            border-right: 4px solid #ffc107;
+            padding: 15px;
+            margin-bottom: 25px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            font-size: 1.05em;
+        }
+
+        /* Overview Mindmap Cards */
+        .mindmap-overview {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 35px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            border-right: 5px solid var(--secondary-color);
+        }
+
+        .mindmap-core {
+            text-align: center;
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: #ffffff;
+            padding: 15px;
+            border-radius: 6px;
+            font-size: 1.15em;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+        }
+
+        .overview-node {
+            background-color: #fdfdfd;
+            border: 1px solid #eee;
+            border-right: 3px solid var(--secondary-color);
+            border-radius: 5px;
+            padding: 10px 12px;
+        }
+
+        .overview-node h4 {
+            margin: 0 0 5px 0;
+            color: var(--secondary-color);
+            font-size: 1em;
+        }
+
+        .overview-node p {
+            margin: 0;
+            font-size: 0.85em;
+            color: #666;
+        }
+
+        /* Tree Structure */
+        .tree-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            position: relative;
+        }
+
+        /* Vertical Line */
+        .tree-list::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            right: 20px; /* RTL */
+            width: 4px;
+            background-color: var(--line-color);
+        }
+
+        .partition-node {
+            position: relative;
+            margin-bottom: 40px;
+            padding-right: 50px;
+        }
+
+        /* Horizontal Connector */
+        .partition-node::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            right: 20px;
+            width: 30px;
+            height: 4px;
+            background-color: var(--line-color);
+        }
+
+        /* Circular Node Indicator */
+        .partition-node::after {
+            content: '';
+            position: absolute;
+            top: 22px;
+            right: 12px;
+            width: 20px;
+            height: 20px;
+            background-color: var(--secondary-color);
+            border-radius: 50%;
+            border: 4px solid var(--bg-color);
+        }
+
+        .partition-content {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            border-right: 5px solid var(--secondary-color);
+        }
+
+        .partition-title {
+            color: var(--secondary-color);
+            font-size: 1.35em;
+            margin-top: 0;
+            margin-bottom: 15px;
+            border-bottom: 2px dashed #eee;
+            padding-bottom: 10px;
+        }
+
+        .ayahs-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .ayah-item {
+            margin-bottom: 12px;
+            padding: 12px;
+            background-color: #fdfdfd;
+            border-radius: 5px;
+            border: 1px solid #eee;
+        }
+
+        .ayah-range {
+            font-weight: bold;
+            color: var(--accent-color);
+            background-color: #fcebeb;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.9em;
+            margin-left: 8px;
+            display: inline-block;
+            margin-bottom: 4px;
+        }
+
+        .ayah-text {
+            color: #1e8449;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 6px;
+            background-color: #f4faf6;
+            padding: 6px 10px;
+            border-radius: 4px;
+            border-right: 3px solid #27ae60;
+        }
+
+        .lesson-box {
+            background-color: var(--lesson-bg);
+            border-right: 4px solid var(--lesson-border);
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+            color: #0e6251;
+        }
+
+        .lesson-title {
+            font-weight: bold;
+            color: var(--lesson-border);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            font-size: 1.05em;
+        }
+
+        .lesson-box ul {
+            margin: 0;
+            padding-right: 20px;
+        }
+
+        .lesson-box li {
+            margin-bottom: 6px;
+        }
+
+        .lesson-box li:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .partition-node { padding-right: 30px; }
+            .tree-list::before { right: 10px; }
+            .partition-node::before { right: 10px; width: 20px; }
+            .partition-node::after { right: 2px; }
+            .main-title { font-size: 1.5em; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="mindmap-container">
+    <div class="main-title">
+        خَرِيطَةٌ ذِهْنِيَّةٌ لِسُورَةِ الْكَافِرُونَ
+    </div>
+
+    <div class="intro-box">
+        <strong>مُقَدِّمَةٌ فِي فَضْلِ السُّورَةِ وَسَبَبِ نُزُولِهَا:</strong>
+        سُورَةُ الْكَافِرُونَ مَكِّيَّةٌ، وَآيَاتُهَا سِتُّ آيَاتٍ، وَهِيَ سُورَةُ الْبَرَاءَةِ مِنَ الشِّرْكِ وَمِنْ عَمَلِ الْمُشْرِكِينَ. نَزَلَتْ حِينَ دَعَا كُفَّارُ قُرَيْشٍ رَسُولَ اللَّهِ ﷺ إِلَى عِبَادَةِ أَوْثَانِهِمْ سَنَةً، وَيَعْبُدُونَ مَعْبُودَهُ سَنَةً، فَأَمَرَهُ اللَّهُ أَنْ يَتَبَرَّأَ مِنْ دِينِهِمْ بِالْكُلِّيَّةِ. وَقَدْ ثَبَتَ فِي صَحِيحِ مُسْلِمٍ أَنَّ النَّبِيَّ ﷺ كَانَ يَقْرَأُ بِهَا وَبِـ ﴿قُلْ هُوَ اللَّهُ أَحَدٌ﴾ فِي رَكْعَتَيِ الطَّوَافِ وَفِي رَكْعَتَيِ الْفَجْرِ، وَفِي الْحَدِيثِ أَنَّهَا تَعْدِلُ رُبْعَ الْقُرْآنِ، وَأَنَّهُ ﷺ كَانَ يَقْرَؤُهَا عِنْدَ مَنَامِهِ حَتَّى يَخْتِمَهَا، وَقَالَ لِلْحَارِثِ بْنِ جَبَلَةَ: «إِذَا أَخَذْتَ مَضْجَعَكَ مِنَ اللَّيْلِ فَاقْرَأْ {قُلْ يَا أَيُّهَا الْكَافِرُونَ} فَإِنَّهَا بَرَاءَةٌ مِنَ الشِّرْكِ».
+    </div>
+
+    <!-- Mindmap Overview -->
+    <div class="mindmap-overview">
+        <div class="mindmap-core">
+            الْمِحْوَرُ الرَّئِيسُ: «الْبَرَاءَةُ التَّامَّةُ مِنَ الشِّرْكِ وَالْمُشْرِكِينَ، وَإِفْرَادُ اللَّهِ بِالْعِبَادَةِ عَلَى شَرْعِهِ، وَالْمُفَاصَلَةُ بَيْنَ الْإِسْلَامِ وَالْكُفْرِ»
+        </div>
+        <div class="overview-grid">
+            <div class="overview-node">
+                <h4>١. نِدَاءُ الْبَرَاءَةِ</h4>
+                <p>الْآيَةُ (١): إِعْلَانُ الْخِطَابِ لِكُفَّارِ قُرَيْشٍ وَكُلِّ كَافِرٍ رَدّاً عَلَى مُسَاوَمَتِهِمْ.</p>
+            </div>
+            <div class="overview-node">
+                <h4>٢. اخْتِلَافُ الْمَعْبُودِ</h4>
+                <p>الْآيَتَانِ (٢-٣): الْبَرَاءَةُ مِنَ الْأَصْنَامِ وَإِفْرَادُ اللَّهِ وَحْدَهُ بِالْعِبَادَةِ.</p>
+            </div>
+            <div class="overview-node">
+                <h4>٣. اخْتِلَافُ طَرِيقِ الْعِبَادَةِ</h4>
+                <p>الْآيَتَانِ (٤-٥): نَفْيُ اقْتِدَاءِ النَّبِيِّ ﷺ بِعِبَادَتِهِمْ وَبَيَانُ مَعَانِي التَّكْرَارِ.</p>
+            </div>
+            <div class="overview-node">
+                <h4>٤. الْمُفَاصَلَةُ النِّهَائِيَّةُ</h4>
+                <p>الْآيَةُ (٦): لَكُمْ دِينُكُمْ (الْكُفْرُ) وَلِيَ دِينِ (الْإِسْلَامُ).</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tree Structure -->
+    <ul class="tree-list">
+        <!-- Partition 1 -->
+        <li class="partition-node">
+            <div class="partition-content">
+                <h3 class="partition-title">١. نِدَاءُ الْبَرَاءَةِ وَالْخِطَابُ الْعَامُّ لِلْكَافِرِينَ (الْآيَةُ ١)</h3>
+                <ul class="ayahs-list">
+                    <li class="ayah-item">
+                        <span class="ayah-range">الْآيَةُ (١):</span>
+                        <span class="ayah-text">﴿قُلْ يَا أَيُّهَا الْكَافِرُونَ﴾</span>
+                        أَمْرٌ إِلَهِيٌّ لِرَسُولِ اللَّهِ ﷺ بِمُصَارَحَةِ الْمُشْرِكِينَ وَالْبَرَاءَةِ مِنَ الْعَمَلِ الَّذِي يَعْمَلُونَهُ، وَهَذَا النِّدَاءُ يَشْمَلُ كُلَّ كَافِرٍ عَلَى وَجْهِ الْأَرْضِ، وَلَكِنَّ الْمُوَجَّهِينَ بِهِ ابْتِدَاءً هُمْ كُفَّارُ قُرَيْشٍ حِينَ دَعَوْهُ ﷺ إِلَى عِبَادَةِ أَوْثَانِهِمْ سَنَةً وَعِبَادَةِ رَبِّهِ سَنَةً، فَنَزَلَتِ السُّورَةُ لِقَطْعِ طَمَعِهِمْ.
+                    </li>
+                </ul>
+                <div class="lesson-box">
+                    <div class="lesson-title">📌 الدَّرْسُ الْمُسْتَفَادُ:</div>
+                    <ul>
+                        <li>عَقِيدَةُ التَّوْحِيدِ لَا تَقْبَلُ الْمُسَاوَمَةَ أَوْ أَنْصَافَ الْحُلُولِ؛ فَالْإِيمَانُ وَالشِّرْكُ لَا يَجْتَمِعَانِ أَبَداً.</li>
+                        <li>وُضُوحُ الْخِطَابِ الدَّعَوِيِّ وَصَرَاحَتُهُ فِي إِعْلَانِ الْبَرَاءَةِ مِنَ الْكُفْرِ وَعِبَادَةِ الْأَوْثَانِ.</li>
+                        <li>عُمُومُ الرِّسَالَةِ؛ فَالْحُكْمُ الَّذِي نَزَلَ فِي شَأْنِ كُفَّارِ قُرَيْشٍ يَشْمَلُ كُلَّ كَافِرٍ عَلَى وَجْهِ الْأَرْضِ.</li>
+                    </ul>
+                </div>
+            </div>
+        </li>
+
+        <!-- Partition 2 -->
+        <li class="partition-node">
+            <div class="partition-content">
+                <h3 class="partition-title">٢. الْبَرَاءَةُ مِنَ الْمَعْبُودِ الْبَاطِلِ وَإِفْرَادُ الْمَعْبُودِ الْحَقِّ (الْآيَتَانِ ٢-٣)</h3>
+                <ul class="ayahs-list">
+                    <li class="ayah-item">
+                        <span class="ayah-range">الْآيَةُ (٢):</span>
+                        <span class="ayah-text">﴿لَا أَعْبُدُ مَا تَعْبُدُونَ﴾</span>
+                        إِعْلَانٌ صَرِيحٌ بِأَنَّهُ ﷺ لَا يَعْبُدُ مَا يَعْبُدُهُ الْمُشْرِكُونَ مِنَ الْأَصْنَامِ وَالْأَنْدَادِ؛ لَا فِي الْحَالِ وَلَا فِي بَقِيَّةِ عُمُرِهِ، وَهُوَ نَفْيٌ لِوُقُوعِ فِعْلِ عِبَادَةِ غَيْرِ اللَّهِ تَعَالَى بِكَوْنِهَا جُمْلَةً فِعْلِيَّةً.
+                    </li>
+                    <li class="ayah-item">
+                        <span class="ayah-range">الْآيَةُ (٣):</span>
+                        <span class="ayah-text">﴿وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ﴾</span>
+                        وَلَا أَنْتُمْ أَيُّهَا الْمُشْرِكُونَ عَابِدُونَ لِمَعْبُودِي وَهُوَ اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ؛ لِأَنَّكُمْ تُشْرِكُونَ بِهِ غَيْرَهُ، وَاللَّهُ لَا يَقْبَلُ عِبَادَةً مَشُوبَةً بِالشِّرْكِ.
+                    </li>
+                </ul>
+                <div class="lesson-box">
+                    <div class="lesson-title">📌 الدَّرْسُ الْمُسْتَفَادُ:</div>
+                    <ul>
+                        <li>بَيَانُ الْفَرْقِ الْجَوْهَرِيِّ فِي الْمَعْبُودِ؛ فَالْمُسْلِمُ يَعْبُدُ اللَّهَ الْوَاحِدَ الْأَحَدَ، وَالْمُشْرِكُ يَعْبُدُ الْأَصْنَامَ وَالْأَنْدَادَ.</li>
+                        <li>مَنْ أَشْرَكَ مَعَ اللَّهِ غَيْرَهُ فَلَيْسَ بِعَابِدٍ لِلَّهِ حَقّاً، وَلَوْ زَعَمَ أَنَّهُ يَعْبُدُهُ.</li>
+                        <li>الثَّبَاتُ عَلَى التَّوْحِيدِ فِي الْحَاضِرِ وَالْمُسْتَقْبَلِ وَقَطْعُ كُلِّ صِلَةٍ بِالْآلِهَةِ الْبَاطِلَةِ.</li>
+                    </ul>
+                </div>
+            </div>
+        </li>
+
+        <!-- Partition 3 -->
+        <li class="partition-node">
+            <div class="partition-content">
+                <h3 class="partition-title">٣. الْبَرَاءَةُ مِنْ طَرِيقَةِ عِبَادَتِهِمْ وَأَوْجُهُ التَّكْرَارِ الْبَلَاغِيِّ (الْآيَتَانِ ٤-٥)</h3>
+                <ul class="ayahs-list">
+                    <li class="ayah-item">
+                        <span class="ayah-range">الْآيَةُ (٤):</span>
+                        <span class="ayah-text">﴿وَلَا أَنَا عَابِدٌ مَّا عَبَدتُّمْ﴾</span>
+                        أَيْ: لَا أَعْبُدُ عِبَادَتَكُمْ، وَلَا أَسْلُكُهَا وَلَا أَقْتَدِي بِهَا، بَلْ أَعْبُدُ اللَّهَ عَلَى الْوَجْهِ الَّذِي يُحِبُّهُ وَيَرْضَاهُ. وَذَكَرَ الْمُفَسِّرُونَ أَرْبَعَةَ أَقْوَالٍ فِي تَكْرَارِهَا مَعَ الْآيَةِ الثَّانِيَةِ: (١) أَنَّ الْأُولَى فِي نَفْيِ الْمَعْبُودِ، وَالثَّانِيَةَ فِي نَفْيِ صِفَةِ الْعِبَادَةِ. (٢) أَنَّ الْأُولَى فِي الْمَاضِي وَالثَّانِيَةَ فِي الْمُسْتَقْبَلِ (عَنِ الْبُخَارِيِّ وَغَيْرِهِ). (٣) أَنَّهُ تَأْكِيدٌ مَحْضٌ (كَقَوْلِهِ: ﴿فَإِنَّ مَعَ الْعُسْرِ يُسْرًا * إِنَّ مَعَ الْعُسْرِ يُسْرًا﴾). (٤) أَنَّ الْفِعْلِيَّةَ ﴿لَا أَعْبُدُ﴾ لِنَفْيِ الْفِعْلِ، وَالِاسْمِيَّةَ ﴿وَلَا أَنَا عَابِدٌ﴾ لِنَفْيِ قَبُولِهِ وَالْإِمْكَانِ الشَّرْعِيِّ بِالْكُلِّيَّةِ (نَصَرَهُ ابْنُ تَيْمِيَةَ).
+                    </li>
+                    <li class="ayah-item">
+                        <span class="ayah-range">الْآيَةُ (٥):</span>
+                        <span class="ayah-text">﴿وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ﴾</span>
+                        أَيْ: وَلَا أَنْتُمْ تَقْتَدُونَ بِأَوَامِرِ اللَّهِ وَشَرْعِهِ فِي عِبَادَتِهِ، بَلِ اخْتَرَعْتُمْ عِبَادَةً مِنْ تِلْقَاءِ أَنْفُسِكُمْ لَمْ يَأْذَنْ بِهَا اللَّهُ، كَمَا قَالَ تَعَالَى: ﴿إِن يَتَّبِعُونَ إِلَّا الظَّنَّ وَمَا تَهْوَى الْأَنفُسُ﴾، فَتَبَرَّأَ مِنْهُمْ فِي جَمِيعِ مَا هُمْ فِيهِ؛ وَلِذَلِكَ كَانَتْ كَلِمَةُ الْإِسْلَامِ «لَا إِلَهَ إِلَّا اللَّهُ مُحَمَّدٌ رَسُولُ اللَّهِ»: أَيْ لَا مَعْبُودَ إِلَّا اللَّهُ، وَلَا طَرِيقَ إِلَيْهِ إِلَّا بِمَا جَاءَ بِهِ الرَّسُولُ ﷺ.
+                    </li>
+                </ul>
+                <div class="lesson-box">
+                    <div class="lesson-title">📌 الدَّرْسُ الْمُسْتَفَادُ:</div>
+                    <ul>
+                        <li>قَبُولُ الْعِبَادَةِ يَتَوَقَّفُ عَلَى رُكْنَيِ الشَّهَادَتَيْنِ: الْإِخْلَاصُ لِلَّهِ وَحْدَهُ (لَا مَعْبُودَ إِلَّا اللَّهُ)، وَالْمُتَابَعَةُ لِلنَّبِيِّ ﷺ (لَا طَرِيقَ إِلَى اللَّهِ إِلَّا بِمَا جَاءَ بِهِ الرَّسُولُ ﷺ).</li>
+                        <li>التَّحْذِيرُ مِنَ الِابْتِدَاعِ فِي الدِّينِ؛ لِأَنَّ الْمُشْرِكِينَ عَبَدُوا غَيْرَ اللَّهِ عِبَادَةً لَمْ يَأْذَنْ بِهَا اللَّهُ، اخْتَرَعُوهَا اتِّبَاعاً لِلظَّنِّ وَالْهَوَى.</li>
+                        <li>دِقَّةُ الْبَلَاغَةِ الْقُرْآنِيَّةِ فِي التَّنَوُّعِ بَيْنَ الْجُمْلَةِ الْفِعْلِيَّةِ وَالْجُمْلَةِ الِاسْمِيَّةِ لِتَأْكِيدِ نَفْيِ الْفِعْلِ وَنَفْيِ قَبُولِهِ شَرْعاً.</li>
+                    </ul>
+                </div>
+            </div>
+        </li>
+
+        <!-- Partition 4 -->
+        <li class="partition-node">
+            <div class="partition-content">
+                <h3 class="partition-title">٤. الْمُفَاصَلَةُ النِّهَائِيَّةُ بَيْنَ دِينِ الْكُفْرِ وَدِينِ الْإِسْلَامِ (الْآيَةُ ٦)</h3>
+                <ul class="ayahs-list">
+                    <li class="ayah-item">
+                        <span class="ayah-range">الْآيَةُ (٦):</span>
+                        <span class="ayah-text">﴿لَكُمْ دِينُكُمْ وَلِيَ دِينِ﴾</span>
+                        خِتَامٌ قَاطِعٌ لِلْبَرَاءَةِ وَالْمُفَاصَلَةِ بَيْنَ الْفَرِيقَيْنِ، كَمَا قَالَ تَعَالَى: ﴿وَإِن كَذَّبُوكَ فَقُل لِّي عَمَلِي وَلَكُمْ عَمَلُكُمْ﴾ وَ﴿لَنَا أَعْمَالُنَا وَلَكُمْ أَعْمَالُكُمْ﴾. وَقَالَ الْبُخَارِيُّ: ﴿لَكُمْ دِينُكُمْ﴾ الْكُفْرُ، ﴿وَلِيَ دِينِ﴾ الْإِسْلَامُ. وَلَمْ يَقُلْ «دِينِي»؛ لِأَنَّ رُؤُوسَ الْآيَاتِ بِالنُّونِ فَحُذِفَتِ الْيَاءُ مُرَاعَاةً لِلْفَاصِلَةِ، كَمَا فِي: ﴿فَهُوَ يَهْدِينِ﴾ وَ﴿وَيَشْفِينِ﴾.
+                    </li>
+                </ul>
+                <div class="lesson-box">
+                    <div class="lesson-title">📌 الدَّرْسُ الْمُسْتَفَادُ:</div>
+                    <ul>
+                        <li>وُضُوحُ الْهَوِيَّةِ الْإِيمَانِيَّةِ وَالتَّمَيُّزُ التَّامُّ بَيْنَ دِينِ الْإِسْلَامِ وَسَائِرِ أَدْيَانِ الْكُفْرِ وَالشِّرْكِ.</li>
+                        <li>مُرَاعَاةُ الْبَيَانِ الْقُرْآنِيِّ لِتَنَاسُقِ الْفَوَاصِلِ الصَّوْتِيَّةِ (حَذْفُ الْيَاءِ مِنْ «دِينِ» لِتَتَّفِقَ مَعَ فَوَاصِلِ النُّونِ فِي السُّورَةِ).</li>
+                        <li>اسْتِحْبَابُ الْمُوَاظَبَةِ عَلَى قِرَاءَةِ هَذِهِ السُّورَةِ فِي رَكْعَتَيِ الْفَجْرِ وَرَكْعَتَيِ الطَّوَافِ وَعِنْدَ النَّوْمِ؛ لِتَكُونَ تَجْدِيداً دَائِماً لِلْبَرَاءَةِ مِنَ الشِّرْكِ.</li>
+                    </ul>
+                </div>
+            </div>
+        </li>
+    </ul>
+</div>
+
+</body>
+</html>
