@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خَرِيطَةٌ ذِهْنِيَّةٌ - سُورَةُ الْإِخْلَاصِ</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #2980b9;
+            --accent-color: #e74c3c;
+            --lesson-bg: #e8f8f5;
+            --lesson-border: #1abc9c;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --line-color: #bdc3c7;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .mindmap-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: transparent;
+        }
+
+        .main-title {
+            text-align: center;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        .intro-box {
+            background-color: #fff3cd;
+            border-right: 4px solid #ffc107;
+            padding: 15px;
+            margin-bottom: 25px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            font-size: 1.05em;
+        }
+
+        /* Overview Mindmap Cards */
+        .mindmap-overview {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 35px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            border-right: 5px solid var(--secondary-color);
+        }
+
+        .mindmap-core {
+            text-align: center;
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: #ffffff;
+            padding: 15px;
+            border-radius: 6px;
+            font-size: 1.15em;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+        }
+
+        .overview-node {
+            background-color: #fdfdfd;
+            border: 1px solid #eee;
+            border-right: 3px solid var(--secondary-color);
+            border-radius: 5px;
+            padding: 10px 12px;
+        }
+
+        .overview-node h4 {
+            margin: 0 0 5px 0;
+            color: var(--secondary-color);
+            font-size: 1em;
+        }
+
+        .overview-node p {
+            margin: 0;
+            font-size: 0.85em;
+            color: #666;
+        }
+
+        /* Tree Structure */
+        .tree-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            position: relative;
+        }
+
+        /* Vertical Line */
+        .tree-list::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            right: 20px; /* RTL */
+            width: 4px;
+            background-color: var(--line-color);
+        }
+
+        .partition-node {
+            position: relative;
+            margin-bottom: 40px;
+            padding-right: 50px;
+        }
+
+        /* Horizontal Connector */
+        .partition-node::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            right: 20px;
+            width: 30px;
+            height: 4px;
+            background-color: var(--line-color);
+        }
+
+        /* Circular Node Indicator */
+        .partition-node::after {
+            content: '';
+            position: absolute;
+            top: 22px;
+            right: 12px;
+            width: 20px;
+            height: 20px;
+            background-color: var(--secondary-color);
+            border-radius: 50%;
+            border: 4px solid var(--bg-color);
+        }
+
+        .partition-content {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            border-right: 5px solid var(--secondary-color);
+        }
+
+        .partition-title {
+            color: var(--secondary-color);
+            font-size: 1.35em;
+            margin-top: 0;
+            margin-bottom: 15px;
+            border-bottom: 2px dashed #eee;
+            padding-bottom: 10px;
+        }
+
+        .ayahs-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .ayah-item {
+            margin-bottom: 12px;
+            padding: 12px;
+            background-color: #fdfdfd;
+            border-radius: 5px;
+            border: 1px solid #eee;
+        }
+
+        .ayah-range {
+            font-weight: bold;
+            color: var(--accent-color);
+            background-color: #fcebeb;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.9em;
+            margin-left: 8px;
+            display: inline-block;
+            margin-bottom: 4px;
+        }
+
+        .ayah-text {
+            color: #1e8449;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 6px;
+            background-color: #f4faf6;
+            padding: 6px 10px;
+            border-radius: 4px;
+            border-right: 3px solid #27ae60;
+        }
+
+        .lesson-box {
+            background-color: var(--lesson-bg);
+            border-right: 4px solid var(--lesson-border);
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+            color: #0e6251;
+        }
+
+        .lesson-title {
+            font-weight: bold;
+            color: var(--lesson-border);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            font-size: 1.05em;
+        }
+
+        .lesson-box ul {
+            margin: 0;
+            padding-right: 20px;
+        }
+
+        .lesson-box li {
+            margin-bottom: 6px;
+        }
+
+        .lesson-box li:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .partition-node { padding-right: 30px; }
+            .tree-list::before { right: 10px; }
+            .partition-node::before { right: 10px; width: 20px; }
+            .partition-node::after { right: 2px; }
+            .main-title { font-size: 1.5em; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="mindmap-container">
+    <div class="main-title">
+        خَرِيطَةٌ ذِهْنِيَّةٌ لِسُورَةِ الْإِخْلَاصِ
+    </div>
+
+    <div class="intro-box">
+        <strong>مُقَدِّمَةٌ فِي نُزُولِ السُّورَةِ وَفَضْلِهَا:</strong>
+        سُورَةُ الْإِخْلَاصِ سُورَةٌ مَكِّيَّةٌ (السُّورَةُ ١١٢، الْجُزْءُ ٣٠)، وَآيَاتُهَا أَرْبَعٌ. نَزَلَتْ لَمَّا قَالَ الْمُشْرِكُونَ لِلنَّبِيِّ ﷺ: «يَا مُحَمَّدُ انْسُبْ لَنَا رَبَّكَ»، فَأَنْزَلَ اللَّهُ تَعَالَى هَذِهِ السُّورَةَ الْعَظِيمَةَ صِفَةً لِلرَّحْمَنِ عَزَّ وَجَلَّ، وَهِيَ تَعْدِلُ ثُلُثَ الْقُرْآنِ، وَتُورِثُ مُحِبَّهَا مَحَبَّةَ اللَّهِ تَعَالَى وَدُخُولَ الْجَنَّةِ.
+    </div>
+
+    <!-- Mindmap Overview -->
+    <div class="mindmap-overview">
+        <div class="mindmap-core">
+            الْمِحْوَرُ الرَّئِيسُ: «صِفَةُ الرَّحْمَنِ تَعَالَى: إِفْرَادُهُ بِالْأَحَدِيَّةِ وَالصَّمَدِيَّةِ، وَتَنْزِيهُهُ عَنِ الْوَلَدِ وَالْوَالِدِ وَالشَّبِيهِ، وَعَظِيمُ فَضْلِ السُّورَةِ»
+        </div>
+        <div class="overview-grid">
+            <div class="overview-node">
+                <h4>١. تَوْحِيدُ الْأَحَدِيَّةِ</h4>
+                <p>الْآيَةُ (١): إِثْبَاتُ وَحْدَانِيَّةِ اللَّهِ وَتَفَرُّدِهِ بِالْكَمَالِ.</p>
+            </div>
+            <div class="overview-node">
+                <h4>٢. كَمَالُ الصَّمَدِيَّةِ</h4>
+                <p>الْآيَةُ (٢): الْمَقْصُودُ فِي الْحَوَائِجِ، الْبَاقِي الَّذِي لَا يَمُوتُ وَلَا يُورَثُ.</p>
+            </div>
+            <div class="overview-node">
+                <h4>٣. التَّنْزِيهُ عَنِ الْحُدُوثِ</h4>
+                <p>الْآيَةُ (٣): نَفْيُ الْوَلَدِ وَالْوَالِدِ، وَإِثْبَاتُ الْبَقَاءِ الدَّائِمِ.</p>
+            </div>
+            <div class="overview-node">
+                <h4>٤. نَفْيُ الشَّبِيهِ وَالْمَثِيلِ</h4>
+                <p>الْآيَةُ (٤): لَيْسَ لَهُ عِدْلٌ وَلَا شَبِيهٌ، وَلَيْسَ كَمِثْلِهِ شَيْءٌ.</p>
+            </div>
+            <div class="overview-node">
+                <h4>٥. فَضَائِلُهَا فِي السُّنَّةِ</h4>
+                <p>ثُلُثُ الْقُرْآنِ، مَحَبَّةُ اللَّهِ، قَصْرٌ فِي الْجَنَّةِ، وَالْحِصْنُ وَالرُّقْيَةُ.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tree Structure -->
+    <ul class="tree-list">
+        <!-- Partition 1 -->
+        <li class="partition-node">
+            <div class="partition-content">
+                <h3 class="partition-title">١. إِثْبَاتُ الْأَحَدِيَّةِ وَبَيَانُ نَسَبِ الرَّبِّ تَعَالَى (الْآيَةُ ١)</h3>
+                <ul class="ayahs-list">
+                    <li class="ayah-item">
+                        <span class="ayah-range">الْآيَةُ (١):</span>
+                        <span class="ayah-text">﴿قُلْ هُوَ اللَّهُ أَحَدٌ﴾</span>
+                        أَمْرٌ لِلنَّبِيِّ ﷺ أَنْ يُجِيبَ الْمُشْرِكِينَ الَّذِينَ قَالُوا: «انْسُبْ لَنَا رَبَّكَ»؛ بِأَنَّهُ هُوَ اللَّهُ الْوَاحِدُ الْأَحَدُ، الْمُتَفَرِّدُ بِالْإِلَهِيَّةِ وَالْكَمَالِ، الَّذِي لَا شَرِيكَ لَهُ، وَهَذِهِ الْآيَةُ وَالسُّورَةُ هِيَ صِفَةُ الرَّحْمَنِ تَعَالَى.
+                    </li>
+                </ul>
+                <div class="lesson-box">
+                    <div class="lesson-title">📌 الدَّرْسُ الْمُسْتَفَادُ:</div>
+                    <ul>
+                        <li>أَصْلُ الدِّينِ هُوَ تَوْحِيدُ اللَّهِ تَعَالَى وَإِخْلَاصُ الْعِبَادَةِ لَهُ وَحْدَهُ دُونَ شَرِيكٍ.</li>
+                        <li>مُوَاجَهَةُ سُؤَالِ أَهْلِ الشِّرْكِ وَتَصَوُّرَاتِهِمُ الْفَاسِدَةِ بِبَيَانِ الْعَقِيدَةِ الصَّافِيَةِ وَصِفَةِ الرَّحْمَنِ.</li>
+                        <li>حُبُّ هَذِهِ السُّورَةِ لِأَنَّهَا صِفَةُ الرَّحْمَنِ يُورِثُ مَحَبَّةَ اللَّهِ لِلْعَبْدِ، كَمَا وَرَدَ فِي حَدِيثِ أَمِيرِ السَّرِيَّةِ.</li>
+                    </ul>
+                </div>
+            </div>
+        </li>
+
+        <!-- Partition 2 -->
+        <li class="partition-node">
+            <div class="partition-content">
+                <h3 class="partition-title">٢. إِثْبَاتُ كَمَالِ الصَّمَدِيَّةِ وَالْغِنَى الْمُطْلَقِ (الْآيَةُ ٢)</h3>
+                <ul class="ayahs-list">
+                    <li class="ayah-item">
+                        <span class="ayah-range">الْآيَةُ (٢):</span>
+                        <span class="ayah-text">﴿اللَّهُ الصَّمَدُ﴾</span>
+                        اللَّهُ هُوَ الصَّمَدُ الَّذِي تَقْصِدُهُ الْخَلَائِقُ وَتَحْتَاجُ إِلَيْهِ فِي كُلِّ شُؤُونِهَا، وَهُوَ غَنِيٌّ عَنْ كُلِّ أَحَدٍ؛ وَوَرَدَ عِنْدَ ابْنِ جَرِيرٍ وَالتِّرْمِذِيِّ فِي تَفْسِيرِ ﴿الصَّمَدُ﴾ أَنَّهُ: «الَّذِي لَمْ يَلِدْ وَلَمْ يُولَدْ؛ لِأَنَّهُ لَيْسَ شَيْءٌ يُولَدُ إِلَّا سَيَمُوتُ، وَلَيْسَ شَيْءٌ يَمُوتُ إِلَّا سَيُورَثُ، وَإِنَّ اللَّهَ عَزَّ وَجَلَّ لَا يَمُوتُ وَلَا يُورَثُ».
+                    </li>
+                </ul>
+                <div class="lesson-box">
+                    <div class="lesson-title">📌 الدَّرْسُ الْمُسْتَفَادُ:</div>
+                    <ul>
+                        <li>الِالْتِجَاءُ إِلَى اللَّهِ وَحْدَهُ فِي جَمِيعِ الْحَاجَاتِ وَالْمُلِمَّاتِ؛ لِأَنَّهُ الصَّمَدُ الَّذِي يَقْصِدُهُ كُلُّ مَخْلُوقٍ.</li>
+                        <li>كَمَالُ بَقَاءِ اللَّهِ وَقَيُّومِيَّتِهِ؛ فَكُلُّ مَخْلُوقٍ مَوْلُودٌ يَمُوتُ وَيُورَثُ، أَمَّا اللَّهُ فَلَا يَمُوتُ وَلَا يُورَثُ.</li>
+                        <li>تَرَابُطُ آيَاتِ السُّورَةِ؛ إِذْ إِنَّ مَعْنَى «الصَّمَدِ» يُؤَسِّسُ لِنَفْيِ الْوَلَدِ وَالْوَالِدِ فِي الْآيَةِ التَّالِيَةِ.</li>
+                    </ul>
+                </div>
+            </div>
+        </li>
+
+        <!-- Partition 3 -->
+        <li class="partition-node">
+            <div class="partition-content">
+                <h3 class="partition-title">٣. تَنْزِيهُ اللَّهِ عَنِ الْوَلَدِ وَالْوَالِدِ وَالْفَنَاءِ (الْآيَةُ ٣)</h3>
+                <ul class="ayahs-list">
+                    <li class="ayah-item">
+                        <span class="ayah-range">الْآيَةُ (٣):</span>
+                        <span class="ayah-text">﴿لَمْ يَلِدْ وَلَمْ يُولَدْ﴾</span>
+                        تَنْزِيهٌ قَاطِعٌ لِلَّهِ عَزَّ وَجَلَّ عَنْ أَنْ يَكُونَ لَهُ وَلَدٌ يَرِثُهُ أَوْ أَنْ يَكُونَ مَوْلُوداً عَنْ أَصْلٍ أَوْ وَالِدٍ؛ لِأَنَّ كُلَّ مَوْلُودٍ مَصِيرُهُ إِلَى الْمَوْتِ وَأَنْ يُورَثَ، وَاللَّهُ تَعَالَى أَزَلِيٌّ بَاقٍ لَا يَمُوتُ وَلَا يُورَثُ.
+                    </li>
+                </ul>
+                <div class="lesson-box">
+                    <div class="lesson-title">📌 الدَّرْسُ الْمُسْتَفَادُ:</div>
+                    <ul>
+                        <li>بُطْلَانُ كُلِّ عَقِيدَةٍ تَنْسُبُ لِلَّهِ وَلَداً أَوْ وَالِداً؛ إِذِ الْوِلَادَةُ تَقْتَضِي النَّقْصَ وَالْحُدُوثَ وَالْمَوْتَ.</li>
+                        <li>تَعْظِيمُ اللَّهِ وَتَنْزِيهُهُ عَنْ خَصَائِصِ الْمَخْلُوقِينَ الْفَانِيَةِ وَصِفَاتِ الِاحْتِيَاجِ وَالتَّكَاثُرِ.</li>
+                        <li>إِدْرَاكُ عَظَمَةِ الْحُجَّةِ الْقُرْآنِيَّةِ الَّتِي تَجْمَعُ بَيْنَ النَّقْلِ وَالْبُرْهَانِ الْعَقْلِيِّ فِي إِبْطَالِ الشِّرْكِ.</li>
+                    </ul>
+                </div>
+            </div>
+        </li>
+
+        <!-- Partition 4 -->
+        <li class="partition-node">
+            <div class="partition-content">
+                <h3 class="partition-title">٤. نَفْيُ الشَّبِيهِ وَالْمَثِيلِ وَالْعِدْلِ عَنِ اللَّهِ (الْآيَةُ ٤)</h3>
+                <ul class="ayahs-list">
+                    <li class="ayah-item">
+                        <span class="ayah-range">الْآيَةُ (٤):</span>
+                        <span class="ayah-text">﴿وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ﴾</span>
+                        لَمْ يَكُنْ لِلَّهِ تَعَالَى شَبِيهٌ وَلَا عِدْلٌ وَلَا نَظِيرٌ وَلَا مُسَاوٍ، وَلَيْسَ كَمِثْلِهِ شَيْءٌ فِي ذَاتِهِ وَأَسْمَائِهِ وَصِفَاتِهِ وَأَفْعَالِهِ، فَتَفَرَّدَ سُبْحَانَهُ بِالْكَمَالِ الْمُطْلَقِ.
+                    </li>
+                </ul>
+                <div class="lesson-box">
+                    <div class="lesson-title">📌 الدَّرْسُ الْمُسْتَفَادُ:</div>
+                    <ul>
+                        <li>قَاعِدَةُ الْإِيمَانِ بِاللَّهِ: إِثْبَاتُ كَمَالِهِ دُونَ تَشْبِيهٍ بِالْمَخْلُوقِينَ، وَتَنْزِيهُهُ عَنْ كُلِّ مَثِيلٍ وَنِدٍّ.</li>
+                        <li>حُسْنُ خِتَامِ السُّورَةِ بِهَذَا التَّعْمِيمِ الشَّامِلِ الَّذِي يَسُدُّ كُلَّ أَبْوَابِ التَّمْثِيلِ وَالشِّرْكِ.</li>
+                        <li>أَرْبَعُ آيَاتٍ قِصَارٍ أَحَاطَتْ بِأُصُولِ التَّوْحِيدِ؛ لِذَا اسْتَحَقَّتْ هَذِهِ السُّورَةُ أَنْ تَعْدِلَ ثُلُثَ الْقُرْآنِ.</li>
+                    </ul>
+                </div>
+            </div>
+        </li>
+
+        <!-- Partition 5 -->
+        <li class="partition-node">
+            <div class="partition-content">
+                <h3 class="partition-title">٥. فَضَائِلُ السُّورَةِ وَالْهَدْيُ النَّبَوِيُّ فِي الْعَمَلِ بِهَا</h3>
+                <ul class="ayahs-list">
+                    <li class="ayah-item">
+                        <span class="ayah-range">ثُلُثُ الْقُرْآنِ:</span>
+                        <span class="ayah-text">«اللَّهُ الْوَاحِدُ الصَّمَدُ ثُلُثُ الْقُرْآنِ» — «مَنْ قَرَأَ بِـ﴿قُلْ هُوَ اللَّهُ أَحَدٌ﴾ فَكَأَنَّمَا قَرَأَ بِثُلُثِ الْقُرْآنِ»</span>
+                        أَخْبَرَ النَّبِيُّ ﷺ فِي أَحَادِيثِ أَبِي سَعِيدٍ وَأُبَيِّ بْنِ كَعْبٍ وَأَبِي الدَّرْدَاءِ رَضِيَ اللَّهُ عَنْهُمْ أَنَّ اللَّهَ جَزَّأَ الْقُرْآنَ ثَلَاثَةَ أَجْزَاءٍ، فَسُورَةُ الْإِخْلَاصِ تَعْدِلُ ثُلُثَ الْقُرْآنِ (أَخْرَجَهُ الْبُخَارِيُّ وَمُسْلِمٌ وَأَحْمَدُ وَالنَّسَائِيُّ).
+                    </li>
+                    <li class="ayah-item">
+                        <span class="ayah-range">مَحَبَّةُ اللَّهِ وَالْجَنَّةُ:</span>
+                        <span class="ayah-text">«أَخْبِرُوهُ أَنَّ اللَّهَ تَعَالَى يُحِبُّهُ» — «حُبُّكَ إِيَّاهَا أَدْخَلَكَ الْجَنَّةَ»</span>
+                        جَاءَ فِي الْبُخَارِيِّ عَنْ عَائِشَةَ رَضِيَ اللَّهُ عَنْهَا فِي أَمِيرِ السَّرِيَّةِ الَّذِي كَانَ يَخْتِمُ صَلَاتَهُ بِهَا لِأَنَّهَا صِفَةُ الرَّحْمَنِ، فَبَشَّرَهُ النَّبِيُّ ﷺ بِحُبِّ اللَّهِ لَهُ؛ وَعَنْ أَنَسٍ رَضِيَ اللَّهُ عَنْهُ فِي الْأَنْصَارِيِّ الَّذِي لَزِمَهَا فِي كُلِّ رَكْعَةٍ بِمَسْجِدِ قُبَاءٍ لِحُبِّهِ لَهَا، فَبَشَّرَهُ ﷺ بِالْجَنَّةِ.
+                    </li>
+                    <li class="ayah-item">
+                        <span class="ayah-range">بِنَاءُ قَصْرٍ فِي الْجَنَّةِ:</span>
+                        <span class="ayah-text">«مَنْ قَرَأَ ﴿قُلْ هُوَ اللَّهُ أَحَدٌ﴾ حَتَّى يَخْتِمَهَا عَشْرَ مَرَّاتٍ بَنَى اللَّهُ لَهُ قَصْرًا فِي الْجَنَّةِ»</span>
+                        حَدِيثُ سَهْلِ بْنِ مُعَاذٍ عَنْ أَبِيهِ رَضِيَ اللَّهُ عَنْهُ، وَلَمَّا قَالَ عُمَرُ رَضِيَ اللَّهُ عَنْهُ: إِذاً نَسْتَكْثِرُ يَا رَسُولَ اللَّهِ، قَالَ ﷺ: «اللَّهُ أَكْثَرُ وَأَطْيَبُ» (رَوَاهُ أَحْمَدُ وَالدَّارِمِيُّ).
+                    </li>
+                    <li class="ayah-item">
+                        <span class="ayah-range">الْحِصْنُ الصَّبَاحِيُّ وَالْمَسَائِيُّ:</span>
+                        <span class="ayah-text">«﴿قُلْ هُوَ اللَّهُ أَحَدٌ﴾ وَالْمُعَوِّذَتَيْنِ حِينَ تُمْسِي وَحِينَ تُصْبِحُ ثَلَاثًا، تَكْفِيكَ كُلَّ يَوْمٍ مَرَّتَيْنِ»</span>
+                        عَنْ عَبْدِ اللَّهِ بْنِ حَبِيبٍ رَضِيَ اللَّهُ عَنْهُ (أَبُو دَاوُدَ وَالتِّرْمِذِيُّ وَالنَّسَائِيُّ)، وَعَنْ عُقْبَةَ بْنِ عَامِرٍ أَنَّ النَّبِيَّ ﷺ أَقْرَأَهُ هَذِهِ السُّوَرَ الثَّلَاثَ وَأَخْبَرَ أَنَّهَا خَيْرُ ثَلَاثِ سُوَرٍ أُنْزِلَتْ وَقَالَ: «لَا تَنْسَهُنَّ وَلَا تَبِتْ لَيْلَةً حَتَّى تَقْرَأَهُنَّ» (أَحْمَدُ وَالتِّرْمِذِيُّ).
+                    </li>
+                    <li class="ayah-item">
+                        <span class="ayah-range">الِاسْتِشْفَاءُ عِنْدَ النَّوْمِ:</span>
+                        <span class="ayah-text">كَانَ النَّبِيُّ ﷺ إِذَا أَوَى إِلَى فِرَاشِهِ كُلَّ لَيْلَةٍ جَمَعَ كَفَّيْهِ وَنَفَثَ وَقَرَأَهُنَّ وَمَسَحَ جَسَدَهُ ثَلَاثَ مَرَّاتٍ</span>
+                        عَنْ عَائِشَةَ رَضِيَ اللَّهُ عَنْهَا أَنَّهُ ﷺ كَانَ يَقْرَأُ فِيهِمَا: ﴿قُلْ هُوَ اللَّهُ أَحَدٌ﴾ وَ﴿قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ﴾ وَ﴿قُلْ أَعُوذُ بِرَبِّ النَّاسِ﴾، ثُمَّ يَمْسَحُ مَا اسْتَطَاعَ مِنْ جَسَدِهِ بَدْءاً بِرَأْسِهِ وَوَجْهِهِ وَمَا أَقْبَلَ مِنْ جَسَدِهِ ثَلَاثاً (الْبُخَارِيُّ وَأَهْلُ السُّنَنِ).
+                    </li>
+                </ul>
+                <div class="lesson-box">
+                    <div class="lesson-title">📌 الدَّرْسُ الْمُسْتَفَادُ:</div>
+                    <ul>
+                        <li>الْمُدَاوَمَةُ عَلَى قِرَاءَتِهَا مَعَ الْمُعَوِّذَتَيْنِ ثَلَاثاً صَبَاحاً وَمَسَاءً، وَقِرَاءَتُهَا كُلَّ لَيْلَةٍ قَبْلَ الْمَبِيتِ.</li>
+                        <li>تَطْبِيقُ السُّنَّةِ النَّبَوِيَّةِ فِي الرُّقْيَةِ عِنْدَ النَّوْمِ بِجَمْعِ الْكَفَّيْنِ وَالنَّفْثِ وَالْقِرَاءَةِ وَالْمَسْحِ ثَلَاثاً.</li>
+                        <li>تَعَاهُدُ تِلَاوَتِهَا فِي الصَّلَاةِ وَسَائِرِ الْأَوْقَاتِ بِقَلْبٍ مُحِبٍّ لِلَّهِ؛ إِذِ الْحُبُّ الصَّادِقُ لِصِفَاتِ اللَّهِ مِفْتَاحُ الْجَنَّةِ.</li>
+                        <li>الِاسْتِكْثَارُ مِنْ خَتْمِهَا عَشْرَ مَرَّاتٍ طَلَباً لِلْقُصُورِ فِي الْجَنَّةِ، وَأَنَّ عَطَاءَ اللَّهِ أَكْثَرُ وَأَطْيَبُ.</li>
+                    </ul>
+                </div>
+            </div>
+        </li>
+    </ul>
+</div>
+
+</body>
+</html>
