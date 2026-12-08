@@ -245,6 +245,23 @@
             transform: translateY(-2px);
         }
 
+        .diagram-wrapper {
+            background: #fafcff;
+            border: 1px solid #dce6f1;
+            border-radius: 18px;
+            padding: 16px;
+            margin: 10px auto 14px auto;
+            overflow-x: auto;
+        }
+
+        .diagram-svg {
+            width: 100%;
+            min-width: 640px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
         /* تنسيقات الألوان حسب المحاور */
         .slide-intro h1 { color: #2c3e50; border-bottom-color: #bdc3c7; }
 
@@ -380,7 +397,7 @@
 <body>
 
 <div class="slideshow-container" id="slideshowBox">
-    <span class="slide-counter" id="slideCounter">١ / ٢١</span>
+    <span class="slide-counter" id="slideCounter">١ / ٢٦</span>
     <span class="fullscreen-hint">اضغط مرتين للشاشة الكاملة ⛶</span>
 
     <!-- الشريحة 1: المقدمة وفهرس التنقل السريع -->
@@ -396,18 +413,123 @@
         </div>
 
         <div class="toc-grid">
-            <button class="toc-btn" onclick="currentSlide(2)">📜 النَّصُّ الكَامِلُ لِسُورَةِ الصَّفِّ (١–١٤)</button>
-            <button class="toc-btn" onclick="currentSlide(5)">⚔️ ١. الجِهَادُ وَصِدْقُ القَوْلِ وَالعَمَلِ</button>
-            <button class="toc-btn" onclick="currentSlide(7)">🛡️ ٢. لَا تَتَمَنَّوْا لِقَاءَ العَدُوِّ وَفَضْلُ الصَّفِّ</button>
-            <button class="toc-btn" onclick="currentSlide(10)">🌿 ٣. إِيذَاءُ مُوسَىٰ عَلَيْهِ السَّلَامُ مِنْ قَوْمِهِ</button>
-            <button class="toc-btn" onclick="currentSlide(13)">✨ ٤. أَسْمَاءُ الرَّسُولِ ﷺ وَبِشَارَةُ أَحْمَدَ</button>
-            <button class="toc-btn" onclick="currentSlide(15)">🏕️ ٥. القَبَائِلُ الَّتِي عُرِضَ عَلَيْهَا الإِسْلَامُ</button>
-            <button class="toc-btn" onclick="currentSlide(19)">🕊️ ٦. عِيسَىٰ عَلَيْهِ السَّلَامُ وَأَنْصَارُ اللَّهِ</button>
-            <button class="toc-btn" onclick="currentSlide(21)">💎 خُلَاصَةُ التَّدَبُّرِ وَالدُّرُوسِ العَمَلِيَّةِ</button>
+            <button class="toc-btn" onclick="currentSlide(2)">🗺️ خَرِيطَةُ القُرْآنِ: المَكِّيُّ وَالمَدَنِيُّ</button>
+            <button class="toc-btn" onclick="currentSlide(3)">📜 النَّصُّ الكَامِلُ لِسُورَةِ الصَّفِّ (١–١٤)</button>
+            <button class="toc-btn" onclick="currentSlide(6)">⚔️ ١. الجِهَادُ وَصِدْقُ القَوْلِ وَالعَمَلِ</button>
+            <button class="toc-btn" onclick="currentSlide(8)">🛡️ ٢. لَا تَتَمَنَّوْا لِقَاءَ العَدُوِّ وَفَضْلُ الصَّفِّ</button>
+            <button class="toc-btn" onclick="currentSlide(12)">🌿 ٣. إِيذَاءُ مُوسَىٰ عَلَيْهِ السَّلَامُ وَقِصَّةُ قَارُونَ</button>
+            <button class="toc-btn" onclick="currentSlide(17)">✨ ٤. أَسْمَاءُ الرَّسُولِ ﷺ وَبِشَارَةُ أَحْمَدَ</button>
+            <button class="toc-btn" onclick="currentSlide(19)">🏕️ ٥. القَبَائِلُ الَّتِي عُرِضَ عَلَيْهَا الإِسْلَامُ</button>
+            <button class="toc-btn" onclick="currentSlide(23)">🕊️ ٦. عِيسَىٰ عَلَيْهِ السَّلَامُ وَأَنْصَارُ اللَّهِ</button>
+            <button class="toc-btn" onclick="currentSlide(26)">💎 خُلَاصَةُ التَّدَبُّرِ وَالدُّرُوسِ العَمَلِيَّةِ</button>
         </div>
     </div>
 
-    <!-- الشريحة 2: عنوان المحور التمهيدي -->
+    <!-- الشريحة 2: المخطط التمهيدي (المكي والمدني في القرآن) -->
+    <div class="slide c-purple">
+        <h1>🗺️ خَرِيطَةُ القُرْآنِ: المَوْضُوعَاتُ المَكِّيَّةُ وَالمَدَنِيَّةُ</h1>
+        <div class="diagram-wrapper">
+            <svg class="diagram-svg" viewBox="0 0 800 390" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#27ae60"/>
+                    </marker>
+                    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#2980b9"/>
+                    </marker>
+                    <marker id="arrowDark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#34495e"/>
+                    </marker>
+                </defs>
+
+                <!-- الأسهم والروابط -->
+                <!-- القرآن -> مدني ومكي -->
+                <path d="M 461 57 L 461 75 L 660 75 L 660 93" fill="none" stroke="#34495e" stroke-width="2.2" marker-end="url(#arrowDark)"/>
+                <path d="M 461 57 L 461 75 L 262 75 L 262 93" fill="none" stroke="#34495e" stroke-width="2.2" marker-end="url(#arrowDark)"/>
+
+                <!-- فرع المدني -->
+                <path d="M 660 135 L 660 168" fill="none" stroke="#27ae60" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
+                <path d="M 660 212 L 660 243" fill="none" stroke="#27ae60" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
+                <path d="M 660 287 L 660 305 L 725 305 L 725 323" fill="none" stroke="#27ae60" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
+                <path d="M 660 287 L 660 305 L 595 305 L 595 323" fill="none" stroke="#27ae60" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
+
+                <!-- فرع المكي -->
+                <path d="M 262 135 L 262 168" fill="none" stroke="#2980b9" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+                <path d="M 262 212 L 262 228 L 394 228 L 394 243" fill="none" stroke="#2980b9" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+                <path d="M 262 212 L 262 228 L 130 228 L 130 243" fill="none" stroke="#2980b9" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+
+                <!-- الحساب -> العمل والأقوام السابقة -->
+                <path d="M 394 287 L 394 305 L 458 305 L 458 323" fill="none" stroke="#2980b9" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+                <path d="M 394 287 L 394 305 L 330 305 L 330 323" fill="none" stroke="#2980b9" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+
+                <!-- البعث -> إعادة الخلق والتفكر -->
+                <path d="M 130 287 L 130 305 L 193 305 L 193 323" fill="none" stroke="#2980b9" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+                <path d="M 130 287 L 130 305 L 68 305 L 68 323" fill="none" stroke="#2980b9" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+
+                <!-- العقد -->
+                <!-- الجذر: القرآن -->
+                <rect x="401" y="15" width="120" height="42" rx="12" fill="#2c3e50"/>
+                <text x="461" y="36" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-size="18" font-weight="800">القرآن</text>
+
+                <!-- مدني -->
+                <rect x="600" y="95" width="120" height="40" rx="10" fill="#eafaf1" stroke="#27ae60" stroke-width="2"/>
+                <text x="660" y="115" text-anchor="middle" dominant-baseline="central" fill="#1e8449" font-size="17" font-weight="800">مدني</text>
+
+                <!-- + أهل الكتاب -->
+                <rect x="585" y="170" width="150" height="42" rx="10" fill="#eafaf1" stroke="#27ae60" stroke-width="2"/>
+                <text x="660" y="191" text-anchor="middle" dominant-baseline="central" fill="#1e8449" font-size="16" font-weight="700">+ أهل الكتاب</text>
+
+                <!-- الجهاد -->
+                <rect x="600" y="245" width="120" height="42" rx="10" fill="#d4efdf" stroke="#27ae60" stroke-width="2"/>
+                <text x="660" y="266" text-anchor="middle" dominant-baseline="central" fill="#145a32" font-size="16" font-weight="800">الجهاد</text>
+
+                <!-- الأموال -->
+                <rect x="670" y="325" width="110" height="42" rx="10" fill="#ffffff" stroke="#27ae60" stroke-width="2"/>
+                <text x="725" y="346" text-anchor="middle" dominant-baseline="central" fill="#1e8449" font-size="15" font-weight="700">الأموال</text>
+
+                <!-- الأنفس -->
+                <rect x="540" y="325" width="110" height="42" rx="10" fill="#ffffff" stroke="#27ae60" stroke-width="2"/>
+                <text x="595" y="346" text-anchor="middle" dominant-baseline="central" fill="#1e8449" font-size="15" font-weight="700">الأنفس</text>
+
+                <!-- مكي -->
+                <rect x="202" y="95" width="120" height="40" rx="10" fill="#ebf5fb" stroke="#2980b9" stroke-width="2"/>
+                <text x="262" y="115" text-anchor="middle" dominant-baseline="central" fill="#1f618d" font-size="17" font-weight="800">مكي</text>
+
+                <!-- الكفار والمشركين -->
+                <rect x="177" y="170" width="170" height="42" rx="10" fill="#ebf5fb" stroke="#2980b9" stroke-width="2"/>
+                <text x="262" y="191" text-anchor="middle" dominant-baseline="central" fill="#1f618d" font-size="16" font-weight="700">الكفار والمشركين</text>
+
+                <!-- الحساب -->
+                <rect x="334" y="245" width="120" height="42" rx="10" fill="#d6eaf8" stroke="#2980b9" stroke-width="2"/>
+                <text x="394" y="266" text-anchor="middle" dominant-baseline="central" fill="#154360" font-size="16" font-weight="800">الحساب</text>
+
+                <!-- البعث -->
+                <rect x="70" y="245" width="120" height="42" rx="10" fill="#d6eaf8" stroke="#2980b9" stroke-width="2"/>
+                <text x="130" y="266" text-anchor="middle" dominant-baseline="central" fill="#154360" font-size="16" font-weight="800">البعث</text>
+
+                <!-- العمل -->
+                <rect x="410" y="325" width="95" height="42" rx="10" fill="#ffffff" stroke="#2980b9" stroke-width="2"/>
+                <text x="458" y="346" text-anchor="middle" dominant-baseline="central" fill="#1f618d" font-size="15" font-weight="700">العمل</text>
+
+                <!-- الأقوام السابقة -->
+                <rect x="265" y="325" width="130" height="42" rx="10" fill="#ffffff" stroke="#2980b9" stroke-width="2"/>
+                <text x="330" y="346" text-anchor="middle" dominant-baseline="central" fill="#1f618d" font-size="14.5" font-weight="700">الأقوام السابقة</text>
+
+                <!-- إعادة الخلق -->
+                <rect x="135" y="325" width="115" height="42" rx="10" fill="#ffffff" stroke="#2980b9" stroke-width="2"/>
+                <text x="193" y="346" text-anchor="middle" dominant-baseline="central" fill="#1f618d" font-size="14.5" font-weight="700">إعادة الخلق</text>
+
+                <!-- التفكر -->
+                <rect x="15" y="325" width="105" height="42" rx="10" fill="#ffffff" stroke="#2980b9" stroke-width="2"/>
+                <text x="68" y="346" text-anchor="middle" dominant-baseline="central" fill="#1f618d" font-size="15" font-weight="700">التفكر</text>
+            </svg>
+        </div>
+        <ul>
+            <li><span class="highlight">سُورَةُ الصَّفِّ نَمُوذَجٌ لِلْقُرْآنِ المَدَنِيِّ:</span> يَظْهَرُ فِيهَا حِوَارُ أَهْلِ الكِتَابِ (بَنِي إِسْرَائِيلَ مَعَ مُوسَىٰ وَعِيسَىٰ عَلَيْهِمَا السَّلَامُ)، وَالحَثُّ عَلَى <span class="highlight">الجِهَادِ بِالأَمْوَالِ وَالأَنْفُسِ</span> كَتِجَارَةٍ تُنْجِي مِنَ العَذَابِ الأَلِيمِ.</li>
+        </ul>
+    </div>
+
+    <!-- الشريحة 3: عنوان المحور التمهيدي -->
     <div class="slide c-blue">
         <div class="section-title-slide">
             <span class="section-badge">النَّصُّ القُرْآنِيُّ الكَامِلُ</span>
@@ -418,7 +540,7 @@
         </div>
     </div>
 
-    <!-- الشريحة 3: سورة الصف الآيات 1-7 -->
+    <!-- الشريحة 4: سورة الصف الآيات 1-7 -->
     <div class="slide c-blue">
         <h1>📖 سُورَةُ الصَّفِّ — الآيَاتُ (١ – ٧)</h1>
         <div class="quran-box">
@@ -433,7 +555,7 @@
         </div>
     </div>
 
-    <!-- الشريحة 4: سورة الصف الآيات 8-14 -->
+    <!-- الشريحة 5: سورة الصف الآيات 8-14 -->
     <div class="slide c-blue">
         <h1>📖 سُورَةُ الصَّفِّ — الآيَاتُ (٨ – ١٤)</h1>
         <div class="quran-box">
@@ -447,7 +569,7 @@
         </div>
     </div>
 
-    <!-- الشريحة 5: عنوان المحور الأول -->
+    <!-- الشريحة 6: عنوان المحور الأول -->
     <div class="slide c-crimson">
         <div class="section-title-slide">
             <span class="section-badge">المِحْوَرُ الأَوَّلُ</span>
@@ -458,7 +580,7 @@
         </div>
     </div>
 
-    <!-- الشريحة 6: الجهاد ومخالفة القول للعمل -->
+    <!-- الشريحة 7: الجهاد ومخالفة القول للعمل -->
     <div class="slide c-crimson">
         <h1>⚔️ الجِهَادُ: «لِمَ تَقُولُونَ مَا لَا تَفْعَلُونَ»</h1>
         <div class="quran-box">
@@ -483,7 +605,7 @@
         </ul>
     </div>
 
-    <!-- الشريحة 7: عنوان المحور الثاني -->
+    <!-- الشريحة 8: عنوان المحور الثاني -->
     <div class="slide c-orange">
         <div class="section-title-slide">
             <span class="section-badge">المِحْوَرُ الثَّانِي</span>
@@ -494,7 +616,7 @@
         </div>
     </div>
 
-    <!-- الشريحة 8: لا تتمنوا لقاء العدو -->
+    <!-- الشريحة 9: لا تتمنوا لقاء العدو -->
     <div class="slide c-orange">
         <h1>🛡️ لَا تَتَمَنَّوْا لِقَاءَ العَدُوِّ، وَسَلُوا اللَّهَ العَافِيَةَ</h1>
         <div class="hadith-box">
@@ -509,7 +631,7 @@
         </ul>
     </div>
 
-    <!-- الشريحة 9: ثلاثة يضحك الله إليهم والبنيان المرصوص -->
+    <!-- الشريحة 10: ثلاثة يضحك الله إليهم والبنيان المرصوص -->
     <div class="slide c-orange">
         <h1>🧱 البُنْيَانُ المَرْصُوصُ وَثَلَاثَةٌ يَضْحَكُ اللَّهُ إِلَيْهِمْ</h1>
         <div class="quran-box">
@@ -527,18 +649,34 @@
         </div>
     </div>
 
-    <!-- الشريحة 10: عنوان المحور الثالث -->
+    <!-- الشريحة 11: حديث ثلاثة يحبهم الله وثلاثة يبغضهم الله -->
+    <div class="slide c-orange">
+        <h1>❤️ ثَلَاثَةٌ يُحِبُّهُمُ اللَّهُ وَثَلَاثَةٌ يُبْغِضُهُمُ اللَّهُ</h1>
+        <div class="hadith-box" style="font-size: 1.07rem; line-height: 1.92;">
+            عَنْ أَبِي ذَرٍّ الغِفَارِيِّ رَضِيَ اللَّهُ عَنْهُ، أَنَّ النَّبِيَّ ﷺ قَالَ:<br>
+            «<span class="highlight">ثَلَاثَةٌ يُحِبُّهُمُ اللَّهُ، وَثَلَاثَةٌ يَبْغَضُهُمُ اللَّهُ؛ أَمَّا الَّذِينَ يُحِبُّهُمُ اللَّهُ: فَرَجُلٌ أَتَى قَوْمًا فَسَأَلَهُمْ بِاللَّهِ، وَلَمْ يَسْأَلْهُمْ بِقَرَابَةٍ بَيْنَهُ وَبَيْنَهُمْ، فَمَنَعُوهُ، فَتَخَلَّفَ رَجُلٌ بِأَعْقَابِهِمْ فَأَعْطَاهُ سِرًّا، لَا يَعْلَمُ بِعَطِيَّتِهِ إِلَّا اللَّهُ، وَالَّذِي أَعْطَاهُ؛ وَقَوْمٌ سَارُوا لَيْلَتَهُمْ حَتَّى إِذَا كَانَ النَّوْمُ أَحَبَّ إِلَيْهِمْ مِمَّا يُعْدَلُ بِهِ، نَزَلُوا فَوَضَعُوا رُؤُوسَهُمْ، فَقَامَ أَحَدُهُمْ يَتَمَلَّقُنِي وَيَتْلُو آيَاتِي؛ وَرَجُلٌ كَانَ فِي سَرِيَّةٍ فَلَقُوا الْعَدُوَّ فَهُزِمُوا، فَأَقْبَلَ بِصَدْرِهِ حَتَّى يُقْتَلَ أَوْ يُفْتَحَ لَهُ</span>».<br>
+            وَالثَّلَاثَةُ الَّذِينَ يُبْغِضُهُمُ اللَّهُ: «<span class="highlight">الشَّيْخُ الزَّانِي، وَالْفَقِيرُ الْمُخْتَالُ، وَالْغَنِيُّ الظَّلُومُ</span>».
+            <div class="hadith-source">[رَوَاهُ التِّرْمِذِيُّ وَالنَّسَائِيُّ وَأَحْمَدُ وَابْنُ حِبَّانَ]</div>
+        </div>
+        <div class="cards-grid">
+            <div class="card-item">🤲 <span class="highlight">صَدَقَةُ السِّرِّ:</span> البَذْلُ إِجْلَالًا لِلَّهِ بَعِيدًا عَنِ الرِّيَاءِ</div>
+            <div class="card-item">📖 <span class="highlight">التَّهَجُّدُ فِي السَّفَرِ:</span> التَّمَلُّقُ لِلَّهِ وَتِلَاوَةُ القُرْآنِ وَقْتَ الغَفْلَةِ</div>
+            <div class="card-item">🛡️ <span class="highlight">الثَّبَاتُ فِي الصَّفِّ:</span> الإِقْبَالُ بِالصَّدْرِ عِنْدَ الشِّدَّةِ وَالفِرَارِ</div>
+        </div>
+    </div>
+
+    <!-- الشريحة 12: عنوان المحور الثالث -->
     <div class="slide c-teal">
         <div class="section-title-slide">
             <span class="section-badge">المِحْوَرُ الثَّالِثُ</span>
             <h2>٣. إِيذَاءُ مُوسَىٰ عَلَيْهِ السَّلَامُ مِنْ قَوْمِهِ</h2>
             <p>
-                قِرَاءَةٌ تَفْسِيرِيَّةٌ وَتَحْلِيلِيَّةٌ لِقَوْلِهِ تَعَالَى ﴿وَإِذْ قَالَ مُوسَىٰ لِقَوْمِهِ يَا قَوْمِ لِمَ تُؤْذُونَنِي...﴾ [الصف: ٥]، وَأَنُوَاعِ الإِيذَاءِ، وَعَاقِبَةِ الزَّيْغِ
+                قِرَاءَةٌ تَفْسِيرِيَّةٌ وَتَحْلِيلِيَّةٌ لِقَوْلِهِ تَعَالَى ﴿وَإِذْ قَالَ مُوسَىٰ لِقَوْمِهِ يَا قَوْمِ لِمَ تُؤْذُونَنِي...﴾ [الصف: ٥]، وَقِصَّةِ قَارُونَ، وَعَاقِبَةِ الزَّيْغِ
             </p>
         </div>
     </div>
 
-    <!-- الشريحة 11: قراءة تحليلية في إيذاء موسى -->
+    <!-- الشريحة 13: قراءة تحليلية في إيذاء موسى -->
     <div class="slide c-teal">
         <h1>🌿 قِرَاءَةٌ تَفْسِيرِيَّةٌ: إِيذَاءُ مُوسَىٰ عَلَيْهِ السَّلَامُ</h1>
         <div class="quran-box">
@@ -560,7 +698,7 @@
         </ul>
     </div>
 
-    <!-- الشريحة 12: حديثا براءة موسى وصبره -->
+    <!-- الشريحة 14: حديثا براءة موسى وصبره -->
     <div class="slide c-teal">
         <h1>📜 حَدِيثَا بَرَاءَةِ مُوسَىٰ عَلَيْهِ السَّلَامُ وَصَبْرِهِ</h1>
         <div class="hadith-box" style="font-size: 1.04rem; line-height: 1.88;">
@@ -573,7 +711,34 @@
         </div>
     </div>
 
-    <!-- الشريحة 13: عنوان المحور الرابع -->
+    <!-- الشريحة 15: قصة قارون مع موسى (1) -->
+    <div class="slide c-teal">
+        <h1>💰 قِصَّةُ قَارُونَ مَعَ مُوسَىٰ عَلَيْهِ السَّلَامُ (١): البَغْيُ وَالغُرُورُ</h1>
+        <div class="quran-box" style="font-size: 1.06rem; line-height: 1.95;">
+            ﴿إِنَّ قَارُونَ كَانَ مِن قَوْمِ مُوسَىٰ فَبَغَىٰ عَلَيْهِمْ ۖ وَآتَيْنَاهُ مِنَ الْكُنُوزِ مَا إِنَّ مَفَاتِحَهُ لَتَنُوءُ بِالْعُصْبَةِ أُولِي الْقُوَّةِ...﴾ [القصص: ٧٦]
+        </div>
+        <ul>
+            <li><span class="highlight">نَسَبُهُ وَمَكَانَتُهُ:</span> هُوَ قَارُونُ بْنُ يَصْهَرَ بْنِ قَاهِثَ (ابْنُ عَمِّ مُوسَىٰ عَلَيْهِ السَّلَامُ عِنْدَ أَكْثَرِ أَهْلِ العِلْمِ)؛ كَانَ يُسَمَّى «المُنَوَّرَ» لِحُسْنِ صَوْتِهِ بِالتَّوْرَاةِ، لَكِنَّهُ نَافَقَ كَالسَّامِرِيِّ وَأَهْلَكَهُ البَغْيُ وَالتَّعَالِي.</li>
+            <li><span class="highlight">كَثْرَةُ الكُنُوزِ وَالْمَوْعِظَةُ:</span> كَانَتْ مَفَاتِيحُ خَزَائِنِهِ تَثْقُلُ حَمْلَهَا عَلَى الجَمَاعَةِ مِنَ الرِّجَالِ الشِّدَادِ؛ فَنَصَحَهُ أَهْلُ الإِيمَانِ: لَا تَبْطَرْ، وَابْتَغِ بِهَا الآخِرَةَ، وَلَا تَنْسَ نَصِيبَكَ الحَلَالَ مِنَ الدُّنْيَا، وَأَحْسِنْ وَلَا تُفْسِدْ.</li>
+            <li><span class="highlight">غُرُورُ القَوْلِ وَالفِتْنَةُ بِالزِّينَةِ:</span> أَجَابَ مُغْتَرًّا: ﴿إِنَّمَا أُوتِيتُهُ عَلَىٰ عِلْمٍ عِندِي﴾ زَاعِمًا أَنَّهُ أَهْلٌ لَهُ لِحَظْوَتِهِ عِنْدَ اللَّهِ؛ ثُمَّ خَرَجَ فِي أُبَّهَةٍ وَمَلَابِسَ وَحَشَمٍ (وَأَطَالَ ثَوْبَهُ شِبْرًا تَرَفُّعًا)، فَافْتَتَنَ أَهْلُ الغَفْلَةِ وَنَهَاهُمْ أَهْلُ العِلْمِ.</li>
+        </ul>
+    </div>
+
+    <!-- الشريحة 16: قصة قارون مع موسى (2) -->
+    <div class="slide c-teal">
+        <h1>⚡ قِصَّةُ قَارُونَ مَعَ مُوسَىٰ عَلَيْهِ السَّلَامُ (٢): المَكِيدَةُ وَالخَسْفُ</h1>
+        <ul>
+            <li><span class="highlight">اسْتِكْثَارُ الزَّكَاةِ وَالبُهْتَانُ:</span> لَمَّا أُمِرَ بِالزَّكَاةِ اسْتَكْثَرَهَا، وَحَرَّضَ نَفَرًا مِنْ بَنِي إِسْرَائِيلَ، ثُمَّ جَعَلَ لِامْرَأَةٍ بَغِيٍّ جُعْلًا (مَالًا) لِتَقْذِفَ نَبِيَّ اللَّهِ مُوسَىٰ عَلَيْهِ السَّلَامُ بِالفَاحِشَةِ أَمَامَ المَلَإِ!</li>
+            <li><span class="highlight">التَّبْرِئَةُ الإِلَهِيَّةُ:</span> لَمَّا بَيَّنَ مُوسَىٰ عَلَيْهِ السَّلَامُ أَحْكَامَ الحُدُودِ جَاهَرَهُ قَارُونُ بِالتُّهْمَةِ، فَاسْتَحْلَفَ مُوسَىٰ المَرْأَةَ بِالَّذِي أَنْزَلَ التَّوْرَاةَ، فَتَدَارَكَهَا اللَّهُ وَشَهِدَتْ بِبَرَاءَتِهِ وَافْتِرَاءِ قَارُونَ.</li>
+            <li><span class="highlight">نِهَايَةُ الخَسْفِ وَالعِبْرَةُ:</span> سَجَدَ مُوسَىٰ وَدَعَا، فَأَوْحَى اللَّهُ إِلَيْهِ: «مُرِ الأَرْضَ بِمَا شِئْتَ تُطِعْكَ»، فَقَالَ: «يَا أَرْضُ خُذِيهِمْ»؛ فَسَاخَتِ الأَرْضُ بِقَارُونَ وَدَارِهِ وَكُنُوزِهِ (القصص: ٨١)، وَنَدِمَ المَفْتُونُونَ قَائِلِينَ: ﴿وَيْكَأَنَّهُ لَا يُفْلِحُ الْكَافِرُونَ﴾.</li>
+        </ul>
+        <div class="hadith-box" style="font-size: 1.02rem; line-height: 1.85;">
+            وَقَدْ ذَكَرَ النَّبِيُّ ﷺ عَاقِبَةَ الكِبْرِ وَالخُيَلَاءِ فَقَالَ: «<span class="highlight">بَيْنَا رَجُلٌ يَجُرُّ إِزَارَهُ، إِذْ خُسِفَ بِهِ، فَهُوَ يَتَجَلْجَلُ فِي الْأَرْضِ إِلَى يَوْمِ الْقِيَامَةِ</span>».
+            <div class="hadith-source">[رَوَاهُ البُخَارِيُّ]</div>
+        </div>
+    </div>
+
+    <!-- الشريحة 17: عنوان المحور الرابع -->
     <div class="slide c-purple">
         <div class="section-title-slide">
             <span class="section-badge">المِحْوَرُ الرَّابِعُ</span>
@@ -584,7 +749,7 @@
         </div>
     </div>
 
-    <!-- الشريحة 14: أسماء الرسول صلى الله عليه وسلم -->
+    <!-- الشريحة 18: أسماء الرسول صلى الله عليه وسلم -->
     <div class="slide c-purple">
         <h1>✨ أَسْمَاءُ الرَّسُولِ ﷺ الخَمْسَةُ</h1>
         <div class="quran-box">
@@ -604,7 +769,7 @@
         </div>
     </div>
 
-    <!-- الشريحة 15: عنوان المحور الخامس -->
+    <!-- الشريحة 19: عنوان المحور الخامس -->
     <div class="slide c-green">
         <div class="section-title-slide">
             <span class="section-badge">المِحْوَرُ الخَامِسُ</span>
@@ -615,7 +780,7 @@
         </div>
     </div>
 
-    <!-- الشريحة 16: عرض الإسلام على القبائل في الحج -->
+    <!-- الشريحة 20: عرض الإسلام على القبائل في الحج -->
     <div class="slide c-green">
         <h1>🏕️ عَرْضُ الإِسْلَامِ عَلَى القَبَائِلِ فِي مَوْسِمِ الحَجِّ</h1>
         <div class="hadith-box">
@@ -637,7 +802,7 @@
         </div>
     </div>
 
-    <!-- الشريحة 17: أضواء وسط ظلام القبائل -->
+    <!-- الشريحة 21: أضواء وسط ظلام القبائل -->
     <div class="slide c-green">
         <h1>💡 أَضْوَاءٌ وَسَطَ ظَلَامِ القَبَائِلِ (إِسْلَامُ الأَفْرَادِ)</h1>
         <ul>
@@ -649,7 +814,7 @@
         </ul>
     </div>
 
-    <!-- الشريحة 18: بيعة العقبة ونصرة الأنصار -->
+    <!-- الشريحة 22: بيعة العقبة ونصرة الأنصار -->
     <div class="slide c-green">
         <h1>🤝 نُصْرَةُ الأَنْصَارِ وَالتَّدَابِيرُ الأَمْنِيَّةُ لِبَيْعَةِ العَقَبَةِ</h1>
         <ul>
@@ -665,7 +830,7 @@
         </ul>
     </div>
 
-    <!-- الشريحة 19: عنوان المحور السادس -->
+    <!-- الشريحة 23: عنوان المحور السادس -->
     <div class="slide c-blue">
         <div class="section-title-slide">
             <span class="section-badge">المِحْوَرُ السَّادِسُ</span>
@@ -676,7 +841,7 @@
         </div>
     </div>
 
-    <!-- الشريحة 20: عيسى والحواريون والطائفتان -->
+    <!-- الشريحة 24: عيسى والحواريون والطائفتان -->
     <div class="slide c-blue">
         <h1>🕊️ «كُونُوا أَنصَارَ اللَّهِ» — الطَّائِفَتَانِ وَالظُّهُورُ عَلَى الحَقِّ</h1>
         <div class="quran-box">
@@ -689,7 +854,21 @@
         </ul>
     </div>
 
-    <!-- الشريحة 21: الخلاصة -->
+    <!-- الشريحة 25: آية سورة الحديد في أتباع عيسى والرهبانية -->
+    <div class="slide c-blue">
+        <h1>📖 أَتْبَاعُ عِيسَىٰ عَلَيْهِ السَّلَامُ وَالرَّهْبَانِيَّةُ (الحَدِيد: ٢٧)</h1>
+        <div class="quran-box">
+            ﴿ثُمَّ قَفَّيْنَا عَلَىٰ آثَارِهِم بِرُسُلِنَا وَقَفَّيْنَا بِعِيسَى ابْنِ مَرْيَمَ وَآتَيْنَاهُ الْإِنجِيلَ وَجَعَلْنَا فِي قُلُوبِ الَّذِينَ اتَّبَعُوهُ رَأْفَةً وَرَحْمَةً وَرَهْبَانِيَّةً ابْتَدَعُوهَا مَا كَتَبْنَاهَا عَلَيْهِمْ إِلَّا ابْتِغَاءَ رِضْوَانِ اللَّهِ فَمَا رَعَوْهَا حَقَّ رِعَايَتِهَا ۖ فَآتَيْنَا الَّذِينَ آمَنُوا مِنْهُمْ أَجْرَهُمْ ۖ وَكَثِيرٌ مِّنْهُمْ فَاسِقُونَ <span class="ayah-num">﴿٢٧﴾</span>﴾
+            <div class="hadith-source">[سورة الحديد: ٢٧]</div>
+        </div>
+        <ul>
+            <li><span class="highlight">صِفَةُ الأَتْبَاعِ الصَّادِقِينَ:</span> جَعَلَ اللَّهُ فِي قُلُوبِ أَتْبَاعِ عِيسَىٰ عَلَيْهِ السَّلَامُ الأَوَائِلِ <span class="highlight">الرَّأْفَةَ وَالرَّحْمَةَ</span> وَاللِّينَ وَالمَوَدَّةَ.</li>
+            <li><span class="highlight">ابْتِدَاعُ الرَّهْبَانِيَّةِ:</span> شَدَّدُوا عَلَى أَنْفُسِهِمْ بِالتَّبَتُّلِ وَالعُزْلَةِ وَمَا لَمْ يَكْتُبْهُ اللَّهُ عَلَيْهِمْ، ثُمَّ لَمْ يَفُوا بِمَا التَزَمُوهُ وَلَمْ يَرْعَوْهُ حَقَّ رِعَايَتِهِ.</li>
+            <li><span class="highlight">الْتِقَاءُ السُّورَتَيْنِ (الحَدِيدُ وَالصَّفُّ):</span> خُتِمَتِ الآيَةُ بِانْقِسَامِهِمْ إِلَى مُؤْمِنٍ مَأْجُورٍ وَكَثِيرٍ فَاسِقِينَ، وَذَٰلِكَ يُطَابِقُ قَوْلَهُ فِي خَاتِمَةِ سُورَةِ الصَّفِّ: ﴿فَآمَنَت طَّائِفَةٌ مِّن بَنِي إِسْرَائِيلَ وَكَفَرَت طَّائِفَةٌ﴾.</li>
+        </ul>
+    </div>
+
+    <!-- الشريحة 26: الخلاصة -->
     <div class="slide c-teal">
         <h1>💎 خُلَاصَةُ التَّدَبُّرِ وَالدُّرُوسُ العَمَلِيَّةُ مِنْ سُورَةِ الصَّفِّ</h1>
         <div class="quran-box">
@@ -721,6 +900,7 @@
 
     const slideTitles = [
         "المقدمة وفهرس التنقل",
+        "خريطة القرآن: المكي والمدني",
         "المحور التمهيدي: سورة الصف",
         "سورة الصف (١–٧)",
         "سورة الصف (٨–١٤)",
@@ -729,9 +909,12 @@
         "المحور ٢: لا تتمنوا لقاء العدو",
         "حديث لا تتمنوا لقاء العدو",
         "البنيان المرصوص وحديث الثلاثة",
+        "حديث ثلاثة يحبهم الله وثلاثة يبغضهم الله",
         "المحور ٣: إيذاء موسى",
         "قراءة تحليلية في إيذاء موسى",
         "حديثا براءة موسى وصبره",
+        "قصة قارون مع موسى (١)",
+        "قصة قارون مع موسى (٢)",
         "المحور ٤: أسماء الرسول ﷺ",
         "حديث الأسماء الخمسة",
         "المحور ٥: عرض الإسلام على القبائل",
@@ -740,6 +923,7 @@
         "نصرة الأنصار وبيعة العقبة",
         "المحور ٦: عيسى والحواريون",
         "كونوا أنصار الله والطائفتان",
+        "أتباع عيسى والرهبانية (الحديد: ٢٧)",
         "خلاصة التدبر والدروس"
     ];
 
@@ -812,7 +996,6 @@
     });
 
     // السحب باللمس على الأجهزة المحمولة (Touch Gestures)
-    // swipe right -> next slide | swipe left -> previous slide
     let touchStartX = 0;
     let touchStartY = 0;
     let touchEndX = 0;
@@ -834,13 +1017,10 @@
     function handleGesture() {
         let deltaX = touchEndX - touchStartX;
         let deltaY = touchEndY - touchStartY;
-        // التأكد من أن الحركة أفقية وليست تمريرًا رأسيًا للنص
         if (Math.abs(deltaX) > 45 && Math.abs(deltaX) > Math.abs(deltaY)) {
             if (deltaX > 0) {
-                // سحب لليمين -> الشريحة التالية (Next)
                 plusSlides(1);
             } else {
-                // سحب لليسار -> الشريحة السابقة (Previous)
                 plusSlides(-1);
             }
         }
