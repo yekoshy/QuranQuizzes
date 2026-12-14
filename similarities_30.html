@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متشابهات السور من النبإ إلى الناس (٧٨ – ١١٤) للأطفال</title>
+    <!-- استدعاء خط عربي واضح وجميل مع التشكيل -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #f0f3f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 15px;
+            user-select: none;
+        }
+
+        .slideshow-container {
+            width: 100%;
+            max-width: 1050px;
+            min-height: 78vh;
+            position: relative;
+            box-shadow: 0 18px 40px rgba(0,0,0,0.09);
+            border-radius: 24px;
+            background: #ffffff;
+            padding-bottom: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+
+        .slide {
+            display: none;
+            width: 100%;
+            padding: 46px 62px 24px 62px;
+            animation: fade 0.35s ease-in-out;
+            background-color: #ffffff;
+            border-radius: 24px;
+            overflow-y: auto;
+            max-height: 80vh;
+        }
+
+        @keyframes fade {
+            from { opacity: 0.25; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 1.95rem;
+            margin-bottom: 20px;
+            border-bottom: 2px dashed #ecf0f1;
+            padding-bottom: 12px;
+            font-weight: 800;
+            line-height: 1.45;
+        }
+
+        .section-title-slide {
+            text-align: center;
+            padding: 65px 25px;
+        }
+
+        .section-badge {
+            display: inline-block;
+            padding: 8px 24px;
+            border-radius: 30px;
+            font-size: 1.15rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        .section-title-slide h2 {
+            font-size: 2.3rem;
+            line-height: 1.5;
+            font-weight: 900;
+        }
+
+        .section-title-slide p {
+            font-size: 1.2rem;
+            margin-top: 15px;
+            color: #636e72;
+            line-height: 1.85;
+            max-width: 780px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 600;
+        }
+
+        .highlight {
+            font-weight: 800;
+        }
+
+        /* تمييز الكلمة الفارقة للأطفال */
+        .diff {
+            background-color: #fff3cd;
+            color: #b7410e;
+            padding: 1px 7px;
+            border-radius: 8px;
+            font-weight: 800;
+            border: 1px solid #ffe08a;
+            display: inline-block;
+        }
+
+        .surah-tag {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.94rem;
+            font-weight: 800;
+            margin: 2px 0;
+            background: #eef5fc;
+            color: #1f618d;
+            border: 1px solid #d4e6f1;
+        }
+
+        .surah-tag.alt {
+            background: #fef5e7;
+            color: #b9770e;
+            border-color: #fdebd0;
+        }
+
+        .surah-tag.rep {
+            background: #eafaf1;
+            color: #1e8449;
+            border-color: #abebc6;
+        }
+
+        /* الجداول المبسطة للأطفال */
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 10px;
+            margin-bottom: 14px;
+            border-radius: 16px;
+            border: 1px solid #e1e8ed;
+        }
+
+        .kid-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: right;
+            font-size: 1.03rem;
+            line-height: 1.85;
+        }
+
+        .kid-table th {
+            padding: 13px 14px;
+            font-weight: 800;
+            color: #ffffff;
+            background-color: #2980b9;
+            font-size: 1.04rem;
+            white-space: nowrap;
+        }
+
+        .kid-table td {
+            padding: 12px 14px;
+            border-bottom: 1px solid #edf2f7;
+            vertical-align: top;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        .kid-table tr:nth-child(even) td {
+            background-color: #fafcfe;
+        }
+
+        .kid-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .ayah-text {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #1a252f;
+        }
+
+        /* صندوق سر الحفظ للأطفال */
+        .tip-box {
+            background-color: #fffdf5;
+            border: 1px solid #f7e4a6;
+            border-right: 5px solid #f39c12;
+            padding: 14px 18px;
+            border-radius: 14px;
+            font-size: 1.05rem;
+            line-height: 1.9;
+            color: #2c3e50;
+            margin-top: 12px;
+            font-weight: 700;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+            gap: 14px;
+            margin-top: 16px;
+        }
+
+        .card-item {
+            background: #fdfefe;
+            border: 1px solid #e1e8ed;
+            padding: 16px 18px;
+            border-radius: 16px;
+            text-align: right;
+            font-weight: 700;
+            font-size: 1.03rem;
+            color: #2c3e50;
+            transition: 0.25s ease;
+            line-height: 1.8;
+        }
+
+        .card-item:hover {
+            transform: translateY(-2px);
+            border-color: #34495e;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.05);
+        }
+
+        .toc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 11px;
+            margin-top: 20px;
+        }
+
+        .toc-btn {
+            cursor: pointer;
+            background: #f8fafd;
+            border: 1px solid #dce4ec;
+            border-radius: 14px;
+            padding: 12px 15px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #2c3e50;
+            text-align: right;
+            transition: 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .toc-btn:hover {
+            background: #ebf5fb;
+            border-color: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        /* تنسيقات الألوان حسب المحاور */
+        .slide-intro h1 { color: #2c3e50; border-bottom-color: #bdc3c7; }
+
+        .c-purple h1, .c-purple h2 { color: #8e44ad; border-bottom-color: #d2b4de; }
+        .c-purple .section-badge { background: #f4ecf7; color: #8e44ad; }
+        .c-purple .highlight { color: #8e44ad; }
+        .c-purple .kid-table th { background-color: #8e44ad; }
+
+        .c-blue h1, .c-blue h2 { color: #2980b9; border-bottom-color: #aed6f1; }
+        .c-blue .section-badge { background: #ebf5fb; color: #2980b9; }
+        .c-blue .highlight { color: #2980b9; }
+        .c-blue .kid-table th { background-color: #2980b9; }
+
+        .c-orange h1, .c-orange h2 { color: #d35400; border-bottom-color: #f5cba7; }
+        .c-orange .section-badge { background: #fdf2e9; color: #d35400; }
+        .c-orange .highlight { color: #d35400; }
+        .c-orange .kid-table th { background-color: #d35400; }
+
+        .c-green h1, .c-green h2 { color: #27ae60; border-bottom-color: #a9dfbf; }
+        .c-green .section-badge { background: #eafaf1; color: #27ae60; }
+        .c-green .highlight { color: #27ae60; }
+        .c-green .kid-table th { background-color: #27ae60; }
+
+        .c-teal h1, .c-teal h2 { color: #16a085; border-bottom-color: #a3e4d7; }
+        .c-teal .section-badge { background: #e8f8f5; color: #16a085; }
+        .c-teal .highlight { color: #16a085; }
+        .c-teal .kid-table th { background-color: #16a085; }
+
+        .c-crimson h1, .c-crimson h2 { color: #c0392b; border-bottom-color: #f5b7b1; }
+        .c-crimson .section-badge { background: #fcedec; color: #c0392b; }
+        .c-crimson .highlight { color: #c0392b; }
+        .c-crimson .kid-table th { background-color: #c0392b; }
+
+        /* أسهم التنقل */
+        .prev, .next {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 46px;
+            height: 46px;
+            background-color: #ffffff;
+            color: #2c3e50;
+            font-weight: bold;
+            font-size: 20px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: 0.25s;
+            user-select: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+            z-index: 10;
+            text-decoration: none;
+        }
+
+        .next { left: 10px; }
+        .prev { right: 10px; }
+
+        .prev:hover, .next:hover {
+            background-color: #2c3e50;
+            color: #ffffff;
+        }
+
+        /* حاوية مؤشرات الشرائح */
+        .dots-container {
+            position: absolute;
+            bottom: 18px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 7px;
+            padding: 0 25px;
+            z-index: 10;
+        }
+
+        .dot {
+            cursor: pointer;
+            height: 11px;
+            width: 11px;
+            background-color: #d5dbdb;
+            border-radius: 50%;
+            display: inline-block;
+            transition: 0.3s ease;
+        }
+
+        .active, .dot:hover {
+            background-color: #2c3e50;
+            transform: scale(1.35);
+        }
+
+        .slide-counter {
+            position: absolute;
+            top: 14px;
+            right: 22px;
+            font-size: 0.88rem;
+            color: #7f8c8d;
+            font-weight: 700;
+            background: #f4f6f9;
+            padding: 3px 12px;
+            border-radius: 20px;
+        }
+
+        .fullscreen-hint {
+            position: absolute;
+            top: 14px;
+            left: 22px;
+            font-size: 0.78rem;
+            color: #95a5a6;
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 8px; }
+            .slideshow-container { min-height: 88vh; padding-bottom: 68px; border-radius: 18px; }
+            h1 { font-size: 1.4rem; margin-bottom: 14px; }
+            .section-title-slide { padding: 45px 12px; }
+            .section-title-slide h2 { font-size: 1.65rem; }
+            .section-title-slide p { font-size: 1.02rem; }
+            .slide { padding: 44px 16px 20px 16px; max-height: 80vh; }
+            .next { left: 6px; width: 36px; height: 36px; font-size: 16px; }
+            .prev { right: 6px; width: 36px; height: 36px; font-size: 16px; }
+            .kid-table { font-size: 0.93rem; }
+            .kid-table th, .kid-table td { padding: 10px 9px; }
+            .ayah-text { font-size: 1rem; }
+            .tip-box { font-size: 0.95rem; padding: 12px 14px; }
+            .dot { width: 8px; height: 8px; }
+            .fullscreen-hint { display: none; }
+            .toc-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="slideshow-container" id="slideshowBox">
+    <span class="slide-counter" id="slideCounter">١ / ١٦</span>
+    <span class="fullscreen-hint">اضغط مرتين للشاشة الكاملة ⛶</span>
+
+    <!-- الشريحة 1: المقدمة وفهرس التنقل السريع -->
+    <div class="slide slide-intro">
+        <h1>🌟 مُتَشَابِهَاتُ السُّوَرِ مِنَ النَّبَإِ إِلَى النَّاسِ (٧٨ – ١١٤)</h1>
+        <div style="text-align: center; margin-top: 6px;">
+            <h2 style="font-size: 1.32rem; line-height: 1.65; color: #2c3e50;">
+                سُوَرُ الجُزْءِ الثَّلَاثِينَ كَامِلًا (جُزْءُ عَمَّ — ٣٧ سُورَةً): بِدَايَاتُ الآيَاتِ • نِهَايَاتُ الآيَاتِ • الآيَاتُ المُتَكَرِّرَةُ
+            </h2>
+            <p style="margin-top: 8px; font-size: 1.06rem; color: #2980b9; font-weight: 700;">
+                اِضْغَطْ عَلَى أَيِّ دَرْسٍ لِلِانْتِقَالِ السَّرِيعِ، وَانْتَبِهْ دَائِمًا لِلْكَلِمَةِ المُلَوَّنَةِ بِالأَصْفَرِ لِتَعْرِفَ الفَرْقَ!
+            </p>
+        </div>
+
+        <div class="toc-grid">
+            <button class="toc-btn" onclick="currentSlide(2)">🚩 القِسْمُ الأَوَّلُ: مُتَشَابِهَاتُ بِدَايَاتِ الآيَاتِ</button>
+            <button class="toc-btn" onclick="currentSlide(3)">🌙 ١. القَسَمُ بِاللَّيْلِ وَالنَّهَارِ وَالسَّمَاءِ وَالقَمَرِ</button>
+            <button class="toc-btn" onclick="currentSlide(4)">🌊 ٢. «لَا أُقْسِمُ»، «بِاسْمِ رَبِّكَ»، وَ«إِذَا السَّمَاءُ / البِحَارُ»</button>
+            <button class="toc-btn" onclick="currentSlide(5)">🗣️ ٣. «هَلْ أَتَاكَ»، «فَلْيَنظُرِ»، «يَا أَيُّهَا»، «أَلَمْ تَرَ»، «أَرَأَيْتَ»</button>
+            <button class="toc-btn" onclick="currentSlide(6)">⚖️ ٤. «فَإِذَا جَاءَتِ»، «وُجُوهٌ يَوْمَئِذٍ»، «لَقَدْ خَلَقْنَا»، وَ«فَأَمَّا/وَأَمَّا»</button>
+            <button class="toc-btn" onclick="currentSlide(7)">🛡️ ٥. «كَلَّا»، «وَيْلٌ/فَوَيْلٌ»، «إِلَّا/إِنَّ الَّذِينَ»، «بَلِ الَّذِينَ»، «قُلْ»</button>
+            <button class="toc-btn" onclick="currentSlide(8)">🏁 القِسْمُ الثَّانِي: مُتَشَابِهَاتُ نِهَايَاتِ الآيَاتِ</button>
+            <button class="toc-btn" onclick="currentSlide(9)">💡 ٦. «عَلِمَتْ نَفْسٌ»، «فَذَكِّرْ»، «قَدْ أَفْلَحَ»، وَ«مَا أَدْرَاكَ مَا»</button>
+            <button class="toc-btn" onclick="currentSlide(10)">🔥 ٧. الجَنَّةُ وَالنَّارُ، الفَوْزُ الكَبِيرُ، الأَبْرَارُ، كِرَامٌ، وَبِالدِّينِ</button>
+            <button class="toc-btn" onclick="currentSlide(11)">✨ ٨. خَوَاتِيمُ مُتَشَابِهَةٌ فِي النَّبَإِ وَالنَّازِعَاتِ وَالضُّحَى وَالعَادِيَاتِ</button>
+            <button class="toc-btn" onclick="currentSlide(12)">🔗 ٩. تَنْبِيهٌ: مُتَشَابِهَاتُ جُزْءِ عَمَّ مَعَ جُزْءِ تَبَارَكَ</button>
+            <button class="toc-btn" onclick="currentSlide(13)">🔁 القِسْمُ الثَّالِثُ: الآيَاتُ المُتَكَرِّرَةُ وَأَرْقَامُهَا</button>
+            <button class="toc-btn" onclick="currentSlide(14)">📋 ١٠. الآيَاتُ المُتَكَرِّرَةُ فِي السُّوَرِ (٧٨ النَّبَإِ – ٩١ الشَّمْسِ)</button>
+            <button class="toc-btn" onclick="currentSlide(15)">📋 ١١. الآيَاتُ المُتَكَرِّرَةُ فِي السُّوَرِ (٩٢ اللَّيْلِ – ١١٤ النَّاسِ)</button>
+            <button class="toc-btn" onclick="currentSlide(16)">🔑 ٦ مَفَاتِيحَ سِحْرِيَّةٍ لِلْحِفْظِ السَّرِيعِ</button>
+        </div>
+    </div>
+
+    <!-- الشريحة 2: عنوان القسم الأول -->
+    <div class="slide c-blue">
+        <div class="section-title-slide">
+            <span class="section-badge">القِسْمُ الأَوَّلُ</span>
+            <h2>🚩 مُتَشَابِهَاتُ بِدَايَاتِ الآيَاتِ</h2>
+            <p>
+                فَوَاتِحُ السُّوَرِ وَبِدَايَاتُ الآيَاتِ المُتَشَابِهَةُ فِي السُّوَرِ مِنَ النَّبَإِ (٧٨) إِلَى النَّاسِ (١١٤)، مَعَ سَبَبِ الِاخْتِلَافِ بِأُسْلُوبٍ سَهْلٍ لِلْأَطْفَالِ
+            </p>
+        </div>
+    </div>
+
+    <!-- الشريحة 3: القسم بالليل والنهار والسماء والقمر -->
+    <div class="slide c-blue">
+        <h1>🌙 ١. القَسَمُ بـ «وَاللَّيْلِ»، «وَالنَّهَارِ»، «وَالسَّمَاءِ»، وَ«وَالْقَمَرِ»</h1>
+        <div class="table-wrap">
+            <table class="kid-table">
+                <thead>
+                    <tr>
+                        <th>بِدَايَةُ الآيَةِ</th>
+                        <th>السُّورَةُ وَالآيَةُ</th>
+                        <th>مَا بَعْدَهَا أَوْ فَاصِلَتُهَا</th>
+                        <th>سِرُّ التَّفْرِيقِ لِلْأَطْفَالِ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="ayah-text">
+                            • ﴿وَاللَّيْلِ <span class="diff">إِذَا عَسْعَسَ</span>﴾<br>
+                            • ﴿وَاللَّيْلِ <span class="diff">وَمَا وَسَقَ</span>﴾<br>
+                            • ﴿وَاللَّيْلِ <span class="diff">إِذَا يَسْرِ</span>﴾<br>
+                            • ﴿وَاللَّيْلِ <span class="diff">إِذَا يَغْشَاهَا</span>﴾<br>
+                            • ﴿وَاللَّيْلِ <span class="diff">إِذَا يَغْشَىٰ</span>﴾<br>
+                            • ﴿وَاللَّيْلِ <span class="diff">إِذَا سَجَىٰ</span>﴾
+                        </td>
+                        <td>
+                            <span class="surah-tag">التَّكْوِيرِ: ١٧</span><br>
+                            <span class="surah-tag">الِانْشِقَاقِ: ١٧</span><br>
+                            <span class="surah-tag">الفَجْرِ: ٤</span><br>
+                            <span class="surah-tag">الشَّمْسِ: ٤</span><br>
+                            <span class="surah-tag">اللَّيْلِ: ١</span><br>
+                            <span class="surah-tag">الضُّحَىٰ: ٢</span>
+                        </td>
+                        <td>
+                            • التَّكْوِيرِ: ﴿وَالصُّبْحِ إِذَا تَنَفَّسَ﴾<br>
+                            • الِانْشِقَاقِ: بَيْنَ «الشَّفَقِ» وَ«اتَّسَقَ»<br>
+                            • الفَجْرِ: ﴿هَلْ فِي ذَٰلِكَ قَسَمٌ لِّذِي حِجْرٍ﴾<br>
+                            • الشَّمْسِ: كُلُّ فَوَاصِلِهَا (ـهَا)<br>
+                            • اللَّيْلِ: ﴿وَالنَّهَارِ إِذَا تَجَلَّىٰ﴾<br>
+                            • الضُّحَىٰ: بَعْدَ ﴿وَالضُّحَىٰ﴾ مُبَاشَرَةً
+                        </td>
+                        <td>
+                            اُرْبُطْ كُلَّ سُورَةٍ بِإِيقَاعِهَا!<br>
+                            التَّكْوِيرُ (سِين): عَسْعَسَ ← تَنَفَّسَ.<br>
+                            الِانْشِقَاقُ (قَاف): الشَّفَقِ ← وَسَقَ ← اتَّسَقَ.<br>
+                            الفَجْرُ (رَاء): الفَجْرِ، عَشْرٍ، الوَتْرِ ← يَسْرِ.<br>
+                            الشَّمْسُ (ـهَا): يَغْشَاهَا. اللَّيْلُ: أَوَّلُهَا يَغْشَىٰ. الضُّحَىٰ: سَجَىٰ.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="ayah-text">
+                            • ﴿وَالنَّهَارِ إِذَا <span class="diff">جَلَّاهَا</span>﴾<br>
+                            • ﴿وَالنَّهَارِ إِذَا <span class="diff">تَجَلَّىٰ</span>﴾
+                        </td>
+                        <td>
+                            <span class="surah-tag">الشَّمْسِ: ٣</span><br>
+                            <span class="surah-tag">اللَّيْلِ: ٢</span>
+                        </td>
+                        <td>
+                            • الشَّمْسِ: ضَمِيرُ الشَّمْسِ (ـهَا)<br>
+                            • اللَّيْلِ: بَعْدَ ﴿وَاللَّيْلِ إِذَا يَغْشَىٰ﴾
+                        </td>
+                        <td>فِي الشَّمْسِ جَمِيعُ الآيَاتِ تَنْتَهِي بـ «ـهَا»، وَفِي اللَّيْلِ تَنْتَهِي بِالأَلِفِ المَقْصُورَةِ (ـىٰ).</td>
+                    </tr>
+                    <tr>
+                        <td class="ayah-text">
+                            • ﴿وَالْقَمَرِ إِذَا <span class="diff">اتَّسَقَ</span>﴾<br>
+                            • ﴿وَالْقَمَرِ إِذَا <span class="diff">تَلَاهَا</span>﴾
+                        </td>
+                        <td>
+                            <span class="surah-tag">الِانْشِقَاقِ: ١٨</span><br>
+                            <span class="surah-tag">الشَّمْسِ: ٢</span>
+                        </td>
+                        <td>
+                            • الِانْشِقَاقِ: قَافِيَةُ القَافِ (اتَّسَقَ)<br>
+                            • الشَّمْسِ: قَافِيَةُ (ـهَا) (تَلَاهَا)
+                        </td>
+                        <td>اِتَّسَقَ (قَاف) مَعَ الِانْشِقَاقِ (قَاف)، وَتَلَاهَا (ـهَا) مَعَ الشَّمْسِ.</td>
+                    </tr>
+                    <tr>
+                        <td class="ayah-text">
+                            • ﴿وَالسَّمَاءِ <span class="diff">ذَاتِ الْبُرُوجِ</span>﴾<br>
+                            • ﴿وَالسَّمَاءِ <span class="diff">وَالطَّارِقِ</span>﴾<br>
+                            • ﴿وَالسَّمَاءِ <span class="diff">ذَاتِ الرَّجْعِ</span>﴾<br>
+                            • ﴿وَالسَّمَاءِ <span class="diff">وَمَا بَنَاهَا</span>﴾
+                        </td>
+                        <td>
+                            <span class="surah-tag">البُرُوجِ: ١</span><br>
+                            <span class="surah-tag">الطَّارِقِ: ١</span><br>
+                            <span class="surah-tag">الطَّارِقِ: ١١</span><br>
+                            <span class="surah-tag">الشَّمْسِ: ٥</span>
+                        </td>
+                        <td>
+                            • البُرُوجِ ١: فِيهَا اسْمُ السُّورَةِ<br>
+                            • الطَّارِقِ ١: فِيهَا اسْمُ السُّورَةِ<br>
+                            • الطَّارِقِ ١١: ﴿وَالْأَرْضِ ذَاتِ الصَّدْعِ﴾<br>
+                            • الشَّمْسِ ٥: ﴿وَالْأَرْضِ وَمَا طَحَاهَا﴾
+                        </td>
+                        <td>فِي أَوَّلِ البُرُوجِ وَالطَّارِقِ يَأْتِي اسْمُ السُّورَةِ بَعْدَ «وَالسَّمَاءِ»، وَفِي وَسَطِ الطَّارِقِ «ذَاتِ الرَّجْعِ» (المَطَرُ)، وَفِي الشَّمْسِ «وَمَا بَنَاهَا».</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- الشريحة 4: لا أقسم وباسم ربك وإذا السماء والبحار -->
+    <div class="slide c-teal">
+        <h1>🌊 ٢. «فَلَا أُقْسِمُ / لَا أُقْسِمُ»، «بِاسْمِ رَبِّكَ»، وَ«إِذَا...»</h1>
+        <div class="table-wrap">
+            <table class="kid-table">
+                <thead>
+                    <tr>
+                        <th>بِدَايَةُ الآيَةِ</th>
+                        <th>السُّورَةُ وَالآيَةُ</th>
+                        <th>التَّكْمِلَةُ</th>
+                        <th>لِمَاذَا اخْتَلَفَتْ؟</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="ayah-text">
+                            • ﴿<span class="diff">فَلَا</span> أُقْسِمُ <span class="diff">بِالْخُنَّسِ</span>﴾<br>
+                            • ﴿<span class="diff">فَلَا</span> أُقْسِمُ <span class="diff">بِالشَّفَقِ</span>﴾<br>
+                            • ﴿<span class="diff">لَا</span> أُقْسِمُ <span class="diff">بِهَٰذَا الْبَلَدِ</span>﴾
+                        </td>
+                        <td>
+                            <span class="surah-tag">التَّكْوِيرِ: ١٥</span><br>
+                            <span class="surah-tag">الِانْشِقَاقِ: ١٦</span><br>
+                            <span class="surah-tag">البَلَدِ: ١</span>
+                        </td>
+                        <td>
+                            • التَّكْوِيرِ ١٦: ﴿الْجَوَارِ الْكُنَّسِ﴾<br>
+                            • الِانْشِقَاقِ ١٧: ﴿وَاللَّيْلِ وَمَا وَسَقَ﴾<br>
+                            • البَلَدِ ٢: ﴿وَأَنتَ حِلٌّ بِهَٰذَا الْبَلَدِ﴾
+                        </td>
+                        <td>فِي البَلَدِ (١) هِيَ <span class="highlight">بِدَايَةُ السُّورَةِ</span> فَلَا تَحْتَاجُ إِلَى فَاءٍ (لَا أُقْسِمُ)، أَمَّا فِي وَسَطِ التَّكْوِيرِ وَالِانْشِقَاقِ فَتَبْدَأُ بِالفَاءِ (فَلَا أُقْسِمُ).</td>
+                    </tr>
+                    <tr>
+                        <td class="ayah-text">
+                            • ﴿<span class="diff">سَبِّحِ اسْمَ</span> رَبِّكَ الْأَعْلَىٰ﴾<br>
+                            • ﴿<span class="diff">اقْرَأْ بِاسْمِ</span> رَبِّكَ الَّذِي خَلَقَ﴾
+                        </td>
+                        <td>
+                            <span class="surah-tag">الأَعْلَىٰ: ١</span><br>
+                            <span class="surah-tag">العَلَقِ: ١</span>
+                        </td>
+                        <td>
+                            • الأَعْلَىٰ ٢: ﴿الَّذِي خَلَقَ فَسَوَّىٰ﴾<br>
+                            • العَلَقِ ٢: ﴿خَلَقَ الْإِنسَانَ مِنْ عَلَقٍ﴾
+                        </td>
+                        <td>الفِعْلُ «سَبِّحْ» يَأْتِي بِدُونِ بَاءٍ (<span class="diff">اسْمَ</span>)، أَمَّا «اقْرَأْ» فَيَتَّصِلُ بِالبَاءِ (<span class="diff">بِاسْمِ</span>).</td>
+                    </tr>
+                    <tr>
+                        <td class="ayah-text">
+                            • ﴿إِذَا السَّمَاءُ <span class="diff">انفَطَرَتْ</span>﴾<br>
+                            • ﴿إِذَا السَّمَاءُ <span class="diff">انشَقَّتْ</span>﴾
+                        </td>
+                        <td>
+                            <span class="surah-tag">الِانْفِطَارِ: ١</span><br>
+                            <span class="surah-tag">الِانْشِقَاقِ: ١</span>
+                        </td>
+                        <td>
+                            • الِانْفِطَارِ ٢: ﴿وَإِذَا الْكَوَاكِبُ انتَثَرَتْ﴾<br>
+                            • الِانْشِقَاقِ ٢: ﴿وَأَذِنَتْ لِرَبِّهَا وَحُقَّتْ﴾
+                        </td>
+                        <td>سَهْلَةٌ جِدًّا! اسْمُ السُّورَةِ هُوَ نَفْسُ الفِعْلِ: الِانْفِطَارُ (انفَطَرَتْ) وَالِانْشِقَاقُ (انشَقَّتْ).</td>
+                    </tr>
+                    <tr>
+                        <td class="ayah-text">
+                            • ﴿وَإِذَا <span class="diff">النُّجُومُ انكَدَرَتْ</span>﴾<br>
+                            • ﴿وَإِذَا <span class="diff">الْكَوَاكِبُ انتَثَرَتْ</span>﴾
+                        </td>
+                        <td>
+                            <span class="surah-tag">التَّكْوِيرِ: ٢</span><br>
+                            <span class="surah-tag">الِانْفِطَارِ: ٢</span>
+                        </td>
+                        <td>
+                            • التَّكْوِيرِ: بَعْدَ «الشَّمْسُ كُوِّرَتْ»<br>
+                            • الِانْفِطَارِ: بَعْدَ «السَّمَاءُ انفَطَرَتْ»
+                        </td>
+                        <td>التَّكْوِيرُ تَذْكُرُ النُّجُومَ، وَالِانْفِطَارُ تَذْكُرُ الكَوَاكِبَ، وَكِلْتَاهُمَا فِي الآيَةِ الثَّانِيَةِ!</td>
+                    </tr>
+                    <tr>
+                        <td class="ayah-text">
+                            • ﴿وَإِذَا الْبِحَارُ <span class="diff">سُجِّرَتْ</span>﴾<br>
+                            • ﴿وَإِذَا الْبِحَارُ <span class="diff">فُجِّرَتْ</span>﴾
+                        </td>
+                        <td>
+                            <span class="surah-tag">التَّكْوِيرِ: ٦</span><br>
+                            <span class="surah-tag">الِانْفِطَارِ: ٣</span>
+                        </td>
+                        <td>
+                            • التَّكْوِيرِ ٧: ﴿وَإِذَا النُّفُوسُ زُوِّجَتْ﴾<br>
+                            • الِانْفِطَارِ ٤: ﴿وَإِذَا الْقُبُورُ بُعْثِرَتْ﴾
+                        </td>
+                        <td><span class="diff">فُجِّرَتْ</span> فِيهَا حَرْفُ الفَاءِ مِثْلُ سُورَةِ <span class="diff">الِانْفِطَارِ</span>، أَمَّا سُجِّرَتْ فَفِي التَّكْوِيرِ!</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- الشريحة 5: هل أتاك، فلينظر، يا أيها، ألم تر، أرأيت -->
+    <div class="slide c-purple">
+        <h1>🗣️ ٣. «هَلْ أَتَاكَ»، «فَلْيَنظُرِ»، «يَا أَيُّهَا»، «أَلَمْ تَرَ»، وَ«أَرَأَيْتَ»</h1>
+        <div class="table-wrap">
+            <table class="kid-table">
+                <thead>
+                    <tr>
+                        <th>بِدَايَةُ الآيَةِ</th>
+                        <th>السُّورَةُ وَالآيَةُ</th>
+                        <th>تَكْمِلَةُ الآيَةِ / مَا بَعْدَهَا</th>
+                        <th>حِيلَةُ الحِفْظِ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="ayah-text">
+                            • ﴿هَلْ أَتَاكَ حَدِيثُ <span class="diff">مُوسَىٰ</span>﴾<br>
+                            • ﴿هَلْ أَتَاكَ حَدِيثُ <span class="diff">الْجُنُودِ</span>﴾<br>
+                            • ﴿هَلْ أَتَاكَ حَدِيثُ <span class="diff">الْغَاشِيَةِ</span>﴾
+                        </td>
+                        <td>
+                            <span class="surah-tag">النَّازِعَاتِ: ١٥</span><br>
+                            <span class="surah-tag">البُرُوجِ: ١٧</span><br>
+                            <span class="surah-tag">الغَاشِيَةِ: ١</span>
+                        </td>
+                        <td>
+                            • النَّازِعَاتِ ١٦: ﴿إِذْ نَادَاهُ رَبُّهُ بِالْوَادِ الْمُقَدَّسِ طُوًى﴾<br>
+                            • البُرُوجِ ١٨: ﴿فِرْعَوْنَ وَثَمُودَ﴾<br>
+                            • الغَاشِيَةِ ٢: ﴿وُجُوهٌ يَوْمَئِذٍ خَاشِعَةٌ﴾
+                        </td>
+                        <td>فِي الغَاشِيَةِ (١) تَبْدَأُ السُّورَةُ بِاسْمِهَا، وَفِي النَّازِعَاتِ قِصَّةُ مُوسَىٰ، وَفِي البُرُوجِ قَبْلَ فِرْعَوْنَ وَثَمُودَ.</td>
+                    </tr>
+                    <tr>
+                        <td class="ayah-text">
+                            • ﴿فَلْيَنظُرِ الْإِنسَانُ <span class="diff">إِلَىٰ طَعَامِهِ</span>﴾<br>
+                            • ﴿فَلْيَنظُرِ الْإِنسَانُ <span class="diff">مِمَّ خُلِقَ</span>﴾
+                        </td>
+                        <td>
+                            <span class="surah-tag">عَبَسَ: ٢٤</span><br>
+                            <span class="surah-tag">الطَّارِقِ: ٥</span>
+                        </td>
+                        <td>
+                            • عَبَسَ ٢٥: ﴿أَنَّا صَبَبْنَا الْمَاءَ صَبًّا﴾ (الزَّرْعُ)<br>
+                            • الطَّارِقِ ٦: ﴿خُلِقَ مِن مَّاءٍ دَافِقٍ﴾ (الإِنْسَانُ)
+                        </td>
+                        <td>فِي عَبَسَ نَبَاتٌ وَطَعَامٌ (٢٧-٣١)، وَفِي الطَّارِقِ خَلْقُ الإِنْسَانِ وَعِظَامُهُ.</td>
+                    </tr>
+                    <tr>
+                        <td class="ayah-text">
+                            • ﴿يَا أَيُّهَا الْإِنسَانُ <span class="diff">مَا غَرَّكَ...</span>﴾<br>
+                            • ﴿يَا أَيُّهَا الْإِنسَانُ <span class="diff">إِنَّكَ كَادِحٌ...</span>﴾
+                        </td>
+                        <td>
+                            <span class="surah-tag">الِانْفِطَارِ: ٦</span><br>
+                            <span class="surah-tag">الِانْشِقَاقِ: ٦</span>
+                        </td>
+                        <td>
+                            • الِانْفِطَارِ ٦: ﴿مَا غَرَّكَ بِرَبِّكَ الْكَرِيمِ﴾<br>
+                            • الِانْشِقَاقِ ٦: ﴿إِنَّكَ كَادِحٌ إِلَىٰ رَبِّكَ كَدْحًا فَمُلَاقِيهِ﴾
+                        </td>
+                        <td>فِي السُّورَتَيْنِ الآيَةُ رَقْمُ (٦)! فِي الِانْفِطَارِ: «الكَرِيمِ» (ثُمَّ «كِرَامًا كَاتِبِينَ»)، وَفِي الِانْشِقَاقِ حَرْفُ الكَافِ (كَادِحٌ كَدْحًا).</td>
+                    </tr>
+                    <tr>
+                        <td class="ayah-text">
+                            • ﴿أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ <span class="diff">بِعَادٍ</span>﴾<br>
+                            • ﴿أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ <span class="diff">بِأَصْحَابِ الْفِيلِ</span>﴾
+                        </td>
+                        <td>
+                            <span class="surah-tag">الفَجْرِ: ٦</span><br>
+                            <span class="surah-tag">الفِيلِ: ١</span>
+                        </td>
+                        <td>
+                            • الفَجْرِ ٧: ﴿إِرَمَ ذَاتِ الْعِمَادِ﴾<br>
+                            • الفِيلِ ٢: ﴿أَلَمْ يَجْعَلْ كَيْدَهُمْ فِي تَضْلِيلٍ﴾
+                        </td>
+                        <td>فِي الفِيلِ تَبْدَأُ السُّورَةُ بِاسْمِهَا مُبَاشَرَةً، وَفِي الفَجْرِ تَأْتِي قِصَّةُ عَادٍ ثُمَّ ثَمُودَ ثُمَّ فِرْعَوْنَ.</td>
+                    </tr>
+                    <tr>
+                        <td class="ayah-text">
+                            • ﴿أَرَأَيْتَ <span class="diff">الَّذِي يَنْهَىٰ</span>﴾<br>
+                            • ﴿أَرَأَيْتَ <span class="diff">إِن كَانَ عَلَى الْهُدَىٰ</span>﴾<br>
+                            • ﴿أَرَأَيْتَ <span class="diff">إِن كَذَّبَ وَتَوَلَّىٰ</span>﴾<br>
+                            • ﴿أَرَأَيْتَ <span class="diff">الَّذِي يُكَذِّبُ بِالدِّينِ</span>﴾
+                        </td>
+                        <td>
+                            <span class="surah-tag">العَلَقِ: ٩</span><br>
+                            <span class="surah-tag">العَلَقِ: ١١</span><br>
+                            <span class="surah-tag">العَلَقِ: ١٣</span><br>
+                            <span class="surah-tag">المَاعُونِ: ١</span>
+                        </td>
+                        <td>
+                            • العَلَقِ: ثَلَاثُ مَرَّاتٍ عَنْ أَبِي جَهْلٍ وَنَهْيِهِ عَنِ الصَّلَاةِ.<br>
+                            • المَاعُونِ ١: أَوَّلُ السُّورَةِ، وَيَلِيهَا: ﴿فَذَٰلِكَ الَّذِي يَدُعُّ الْيَتِيمَ﴾.
+                        </td>
+                        <td>فِي العَلَقِ «أَرَأَيْتَ» تَتَكَرَّرُ ٣ مَرَّاتٍ فِي الآيَاتِ الفَرْدِيَّةِ (٩، ١١، ١٣)، أَمَّا فِي المَاعُونِ فَهِيَ أَوَّلُ آيَةٍ.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- الشريحة 6: فإذا جاءت، وجوه يومئذ، لقد خلقنا، فأما وأما -->
+    <div class="slide c-green">
+        <h1>⚖️ ٤. «فَإِذَا جَاءَتِ»، «وُجُوهٌ يَوْمَئِذٍ»، «لَقَدْ خَلَقْنَا»، وَ«فَأَمَّا / وَأَمَّا»</h1>
+        <div class="table-wrap">
+            <table class="kid-table">
+                <thead>
+                    <tr>
+                        <th>بِدَايَةُ الآيَةِ</th>
+                        <th>السُّورَةُ وَالآيَةُ</th>
+                        <th>مَا يُمَيِّزُهَا أَوْ يَأْتِي بَعْدَهَا</th>
+                        <th>سِرُّ الحِفْظِ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="ayah-text">
+                            • ﴿فَإِذَا جَاءَتِ <span class="diff">الطَّامَّةُ الْكُبْرَىٰ</span>﴾<br>
+                            • ﴿فَإِذَا جَاءَتِ <span class="diff">الصَّاخَّةُ</span>﴾
+                        </td>
+                        <td>
+                            <span class="surah-tag">النَّازِعَاتِ: ٣٤</span><br>
+                            <span class="surah-tag">عَبَسَ: ٣٣</span>
+                        </td>
+                        <td>
+                            • النَّازِعَاتِ ٣٥: ﴿يَوْمَ يَتَذَكَّرُ الْإِنسَانُ مَا سَعَىٰ﴾<br>
+                            • عَبَسَ ٣٤: ﴿يَوْمَ يَفِرُّ الْمَرْءُ مِنْ أَخِيهِ﴾
+                        </td>
+                        <td>سَبَقَتْهُمَا آيَةٌ مُتَطَابِقَةٌ: ﴿مَتَاعًا لَّكُمْ وَلِأَنْعَامِكُمْ﴾! الإِنْسَانُ يَتَذَكَّرُ أَوَّلًا (النَّازِعَاتِ)، ثُمَّ يَفِرُّ مِنْ أَخِيهِ (عَبَسَ).</td>
+                    </tr>
+                    <tr>
+                        <td class="ayah-text">
+                            • ﴿وُجُوهٌ يَوْمَئِذٍ <span class="diff">مُّسْفِرَةٌ</span>﴾<br>
+                            • ﴿<span class="diff">وَ</span>وُجُوهٌ يَوْمَئِذٍ <span class="diff">عَلَيْهَا غَبَرَةٌ</span>﴾<br>
+                            • ﴿وُجُوهٌ يَوْمَئِذٍ <span class="diff">خَاشِعَةٌ</span>﴾<br>
+                            • ﴿وُجُوهٌ يَوْمَئِذٍ <span class="diff">نَّاعِمَةٌ</span>﴾
+                        </td>
+                        <td>
+                            <span class="surah-tag">عَبَسَ: ٣٨</span><br>
+                            <span class="surah-tag">عَبَسَ: ٤٠</span><br>
+                            <span class="surah-tag">الغَاشِيَةِ: ٢</span><br>
+                            <span class="surah-tag">الغَاشِيَةِ: ٨</span>
+                        </td>
+                        <td>
+                            • عَبَسَ: تَبْدَأُ بِـ المَسْرُورِينَ (مُسْفِرَةٌ) ثُمَّ الأَشْقِيَاءِ (وَوُجُوهٌ).<br>
+                            • الغَاشِيَةِ: تَبْدَأُ بِـ الخَاشِعَةِ فِي النَّارِ (٢) ثُمَّ النَّاعِمَةِ فِي الجَنَّةِ (٨).
+                        </td>
+                        <td>عَبَسَ: الجَنَّةُ أَوَّلًا وَبِالوَاوِ فِي الثَّانِيَةِ (<span class="diff">وَوُجُوهٌ</span>).<br>الغَاشِيَةُ: النَّارُ أَوَّلًا (خَاشِعَةٌ) وَبِدُونِ وَاوٍ فِي الثَّانِيَةِ.</td>
+                    </tr>
+                    <tr>
+                        <td class="ayah-text">
+                            • ﴿لَقَدْ خَلَقْنَا الْإِنسَانَ فِي <span class="diff">كَبَدٍ</span>﴾<br>
+                            • ﴿لَقَدْ خَلَقْنَا الْإِنسَانَ فِي <span class="diff">أَحْسَنِ تَقْوِيمٍ</span>﴾
+                        </td>
+                        <td>
+                            <span class="surah-tag">البَلَدِ: ٤</span><br>
+                            <span class="surah-tag">التِّينِ: ٤</span>
+                        </td>
+                        <td>
+                            • البَلَدِ ٥: ﴿أَيَحْسَبُ أَن لَّن يَقْدِرَ عَلَيْهِ أَحَدٌ﴾<br>
+                            • التِّينِ ٥: ﴿ثُمَّ رَدَدْنَاهُ أَسْفَلَ سَافِلِينَ﴾
+                        </td>
+                        <td><span class="diff">البَلَدِ</span> وَ <span class="diff">كَبَدٍ</span> عَلَى وَزْنٍ وَاحِدٍ وَنَفْسِ الحُرُوفِ تَقْرِيبًا (دَالٌ فِي الآخِرِ)، وَالتِّينُ: أَحْسَنُ تَقْوِيمٍ.</td>
+                    </tr>
+                    <tr>
+                        <td class="ayah-text">
+                            • ﴿فَأَمَّا مَن <span class="diff">طَغَىٰ</span>﴾ / ﴿وَأَمَّا مَنْ <span class="diff">خَافَ...</span>﴾<br>
+                            • ﴿<span class="diff">أَمَّا</span> مَنِ اسْتَغْنَىٰ﴾ / ﴿وَأَمَّا مَن جَاءَكَ يَسْعَىٰ﴾<br>
+                            • ﴿فَأَمَّا مَنْ <span class="diff">أُوتِيَ كِتَابَهُ بِيَمِينِهِ</span>﴾ / ﴿وَأَمَّا مَنْ... <span class="diff">وَرَاءَ ظَهْرِهِ</span>﴾<br>
+                            • ﴿فَأَمَّا الْإِنسَانُ إِذَا مَا ابْتَلَاهُ...﴾ / ﴿وَأَمَّا إِذَا مَا ابْتَلَاهُ...﴾<br>
+                            • ﴿فَأَمَّا مَنْ <span class="diff">أَعْطَىٰ</span>...﴾ / ﴿وَأَمَّا مَن <span class="diff">بَخِلَ</span>...﴾<br>
+                            • ﴿فَأَمَّا <span class="diff">الْيَتِيمَ</span>...﴾ / ﴿وَأَمَّا <span class="diff">السَّائِلَ</span>...﴾ / ﴿وَأَمَّا <span class="diff">بِنِعْمَةِ رَبِّكَ</span>...﴾<br>
+                            • ﴿فَأَمَّا مَن <span class="diff">ثَقُلَتْ مَوَازِينُهُ</span>﴾ / ﴿وَأَمَّا مَنْ <span class="diff">خَفَّتْ مَوَازِينُهُ</span>﴾
+                        </td>
+                        <td>
+                            <span class="surah-tag">النَّازِعَاتِ: ٣٧، ٤٠</span><br>
+                            <span class="surah-tag">عَبَسَ: ٥، ٨</span><br>
+                            <span class="surah-tag">الِانْشِقَاقِ: ٧، ١٠</span><br>
+                            <span class="surah-tag">الفَجْرِ: ١٥، ١٦</span><br>
+                            <span class="surah-tag">اللَّيْلِ: ٥، ٨</span><br>
+                            <span class="surah-tag">الضُّحَىٰ: ٩–١١</span><br>
+                            <span class="surah-tag">القَارِعَةِ: ٦، ٨</span>
+                        </td>
+                        <td>
+                            قَاعِدَةُ القُرْآنِ: التَّفْصِيلُ الأَوَّلُ يَبْدَأُ بِـ <span class="diff">فَأَمَّا</span> وَالثَّانِي بِـ <span class="diff">وَأَمَّا</span>، مَا عَدَا <span class="highlight">عَبَسَ (٥)</span> فَهِيَ بِدُونِ فَاءٍ (أَمَّا مَنِ اسْتَغْنَىٰ)!
+                        </td>
+                        <td>احْفَظِ الِاسْتِثْنَاءَ الوَحِيدَ: كُلُّهَا تَبْدَأُ بـ «فَأَمَّا» ثُمَّ «وَأَمَّا»، إِلَّا عَبَسَ آيَةُ (٥) فَبِدُونِ فَاءٍ (أَمَّا مَنِ اسْتَغْنَىٰ).</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- الشريحة 7: كلا، ويل/فويل، إلا/إن الذين، قل -->
+    <div class="slide c-orange">
+        <h1>🛡️ ٥. «كَلَّا»، «وَيْلٌ / فَوَيْلٌ»، «إِلَّا / إِنَّ الَّذِينَ»، «بَلِ»، وَ«قُلْ»</h1>
+        <div class="table-wrap">
+            <table class="kid-table">
+                <thead>
+                    <tr>
+                        <th>بِدَايَةُ الآيَةِ</th>
+                        <th>السُّورَةُ وَالآيَةُ</th>
+                        <th>التَّكْمِلَةُ</th>
+                        <th>سِرُّ التَّفْرِيقِ لِلْأَطْفَالِ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="ayah-text">
+                            • ﴿كَلَّا <span class="diff">سَيَعْلَمُونَ</span> * ثُمَّ كَلَّا <span class="diff">سَيَعْلَمُونَ</span>﴾<br>
+                            • ﴿كَلَّا <span class="diff">سَوْفَ تَعْلَمُونَ</span> * ثُمَّ كَلَّا <span class="diff">سَوْفَ تَعْلَمُونَ</span>﴾
+                        </td>
+                        <td>
+                            <span class="surah-tag">النَّبَإِ: ٤، ٥</span><br>
+                            <span class="surah-tag">التَّكَاثُرِ: ٣، ٤</span>
+                        </td>
+                        <td>
+                            • النَّبَإِ: ضَمِيرُ الغَائِبِ (سَيَعْلَمُونَ)<br>
+                            • التَّكَاثُرِ: مُخَاطَبٌ (سَوْفَ تَعْلَمُونَ) ثُمَّ ﴿كَلَّا لَوْ تَعْلَمُونَ عِلْمَ الْيَقِينِ﴾ (٥)
+                        </td>
+                        <td><span class="diff">النَّبَإُ</span> اسْمُهَا أَقْصَرُ مِنَ التَّكَاثُرِ، فَأَخَذَتِ الكَلِمَةَ الأَقْصَرَ (سَيَعْلَمُونَ)، وَالتَّكَاثُرُ أَخَذَتِ الأَطْوَلَ (سَوْفَ تَعْلَمُونَ).</td>
+                    </tr>
+                    <tr>
+                        <td class="ayah-text">
+                            • ﴿كَلَّا <span class="diff">بَلْ تُكَذِّبُونَ بِالدِّينِ</span>﴾<br>
+                            • ﴿كَلَّا <span class="diff">بَلْ رَانَ عَلَىٰ قُلُوبِهِم</span>﴾<br>
+                            • ﴿كَلَّا <span class="diff">بَل لَّا تُكْرِمُونَ الْيَتِيمَ</span>﴾
+                        </td>
+                        <td>
+                            <span class="surah-tag">الِانْفِطَارِ: ٩</span><br>
+                            <span class="surah-tag">المُطَفِّفِينَ: ١٤</span><br>
+                            <span class="surah-tag">الفَجْرِ: ١٧</span>
+                        </td>
+                        <td>
+                            • وَفِي المُطَفِّفِينَ: آيَةُ (٧) الفُجَّارُ فِي سِجِّينٍ، (١٥) لَمَحْجُوبُونَ، (١٨) الأَبْرَارُ فِي عِلِّيِّينَ.<br>
+                            • وَفِي العَلَقِ: (٦) لَيَطْغَىٰ، (١٥) لَئِن لَّمْ يَنتَهِ، (١٩) لَا تُطِعْهُ.
+                        </td>
+                        <td>انْتَبِهْ لـ «كَلَّا بَلْ»: فِي الِانْفِطَارِ (بِالدِّينِ)، فِي المُطَفِّفِينَ (رَانَ — وَفِيهَا سَكْتَةٌ لَطِيفَةٌ!)، فِي الفَجْرِ (الْيَتِيمَ).</td>
+                    </tr>
+                    <tr>
+                        <td class="ayah-text">
+                            • ﴿وَيْلٌ <span class="diff">لِّلْمُطَفِّفِينَ</span>﴾ / ﴿وَيْلٌ <span class="diff">يَوْمَئِذٍ لِّلْمُكَذِّبِينَ</span>﴾<br>
+                            • ﴿وَيْلٌ <span class="diff">لِّكُلِّ هُمَزَةٍ لُّمَزَةٍ</span>﴾<br>
+                            • ﴿<span class="diff">فَ</span>وَيْلٌ <span class="diff">لِّلْمُصَلِّينَ</span>﴾
+                        </td>
+                        <td>
+                            <span class="surah-tag">المُطَفِّفِينَ: ١، ١٠</span><br>
+                            <span class="surah-tag">الهُمَزَةِ: ١</span><br>
+                            <span class="surah-tag">المَاعُونِ: ٤</span>
+                        </td>
+                        <td>
+                            • المُطَفِّفِينَ (١) وَالهُمَزَةِ (١): أَوَّلُ السُّورَةِ بِلَا فَاءٍ.<br>
+                            • المَاعُونِ (٤): فِي وَسَطِ السُّورَةِ فَبَدَأَتْ بِالفَاءِ (فَوَيْلٌ).
+                        </td>
+                        <td><span class="diff">فَوَيْلٌ</span> بِالفَاءِ تَأْتِي فِي وَسَطِ المَاعُونِ فَقَطْ، أَمَّا البَاقِي فَبِدُونِ فَاءٍ (وَيْلٌ).</td>
+                    </tr>
+                    <tr>
+                        <td class="ayah-text">
+                            • ﴿إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ <span class="diff">لَهُمْ</span> أَجْرٌ غَيْرُ مَمْنُونٍ﴾<br>
+                            • ﴿إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ <span class="diff">فَلَهُمْ</span> أَجْرٌ غَيْرُ مَمْنُونٍ﴾<br>
+                            • ﴿إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ <span class="diff">وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ</span>﴾
+                        </td>
+                        <td>
+                            <span class="surah-tag">الِانْشِقَاقِ: ٢٥</span><br>
+                            <span class="surah-tag">التِّينِ: ٦</span><br>
+                            <span class="surah-tag">العَصْرِ: ٣</span>
+                        </td>
+                        <td>
+                            • وَفِي البُرُوجِ (١١): ﴿<span class="diff">إِنَّ</span> الَّذِينَ آمَنُوا... ذَٰلِكَ الْفَوْزُ الْكَبِيرُ﴾<br>
+                            • وَفِي البَيِّنَةِ (٧): ﴿<span class="diff">إِنَّ</span> الَّذِينَ آمَنُوا... خَيْرُ الْبَرِيَّةِ﴾<br>
+                            • وَقَارِنْ البَلَدَ (١٧): ﴿...وَتَوَاصَوْا <span class="diff">بِالصَّبْرِ</span> وَتَوَاصَوْا <span class="diff">بِالْمَرْحَمَةِ</span>﴾
+                        </td>
+                        <td>
+                            الِانْشِقَاقُ بِدُونِ فَاءٍ (<span class="diff">لَهُمْ</span>)، وَالتِّينُ بِالفَاءِ (<span class="diff">فَلَهُمْ</span>)!<br>
+                            وَفِي البَلَدِ (١٧) الصَّبْرُ أَوَّلًا ثُمَّ المَرْحَمَةُ، وَفِي العَصْرِ (٣) الحَقُّ أَوَّلًا ثُمَّ الصَّبْرُ!
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="ayah-text">
+                            • ﴿بَلِ الَّذِينَ كَفَرُوا <span class="diff">يُكَذِّبُونَ</span>﴾<br>
+                            • ﴿بَلِ الَّذِينَ كَفَرُوا <span class="diff">فِي تَكْذِيبٍ</span>﴾
+                        </td>
+                        <td>
+                            <span class="surah-tag">الِانْشِقَاقِ: ٢٢</span><br>
+                            <span class="surah-tag">البُرُوجِ: ١٩</span>
+                        </td>
+                        <td>
+                            • الِانْشِقَاقِ ٢٣: ﴿وَاللَّهُ أَعْلَمُ بِمَا يُوعُونَ﴾<br>
+                            • البُرُوجِ ٢٠: ﴿وَاللَّهُ مِن وَرَائِهِم مُّحِيطٌ﴾
+                        </td>
+                        <td>فِي الِانْشِقَاقِ فِعْلٌ (يُكَذِّبُونَ) يَنْتَهِي بـ «ون» مِثْلَ (يُوعُونَ)، وَفِي البُرُوجِ اسْمٌ (فِي تَكْذِيبٍ).</td>
+                    </tr>
+                    <tr>
+                        <td class="ayah-text">
+                            • ﴿قُلْ <span class="diff">يَا أَيُّهَا الْكَافِرُونَ</span>﴾ • ﴿قُلْ <span class="diff">هُوَ اللَّهُ أَحَدٌ</span>﴾<br>
+                            • ﴿قُلْ <span class="diff">أَعُوذُ بِرَبِّ الْفَلَقِ</span>﴾ • ﴿قُلْ <span class="diff">أَعُوذُ بِرَبِّ النَّاسِ</span>﴾
+                        </td>
+                        <td>
+                            <span class="surah-tag">الكَافِرُونَ: ١</span><br>
+                            <span class="surah-tag">الإِخْلَاصِ: ١</span><br>
+                            <span class="surah-tag">الفَلَقِ: ١</span><br>
+                            <span class="surah-tag">النَّاسِ: ١</span>
+                        </td>
+                        <td>
+                            • القَلَاقِلُ الأَرْبَعُ: السُّوَرُ الَّتِي تَبْدَأُ بِالأَمْرِ ﴿قُلْ...﴾ فِي آخِرِ المُصْحَفِ، وَفِي الفَلَقِ وَالنَّاسِ تَشْتَرِكَانِ فِي ﴿قُلْ أَعُوذُ بِرَبِّ...﴾.
+                        </td>
+                        <td>سُورَتَا الوِقَايَةِ (المُعَوِّذَتَانِ): الفَلَقُ (رَبُّ الصُّبْحِ) ثُمَّ النَّاسُ (رَبُّ النَّاسِ وَمَلِكُهُمْ وَإِلَٰهُهُمْ).</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- الشريحة 8: عنوان القسم الثاني -->
+    <div class="slide c-crimson">
+        <div class="section-title-slide">
+            <span class="section-badge">القِسْمُ الثَّانِي</span>
+            <h2>🏁 مُتَشَابِهَاتُ نِهَايَاتِ الآيَاتِ</h2>
+            <p>
+                خَوَاتِيمُ الآيَاتِ المُتَشَابِهَةُ فِي السُّوَرِ مِنَ النَّبَإِ (٧٨) إِلَى النَّاسِ (١١٤)، وَالأَلْفَاظُ الدَّقِيقَةُ الَّتِي يَنْبَغِي الِانْتِبَاهُ لَهَا عِنْدَ التَّسْمِيعِ
+            </p>
+        </div>
+    </div>
+
+    <!-- الشريحة 9: علمت نفس، فذكر، قد أفلح، ما أدراك ما -->
+    <div class="slide c-crimson">
+        <h1>💡 ٦. «عَلِمَتْ نَفْسٌ»، «فَذَكِّرْ»، «قَدْ أَفْلَحَ»، وَ«مَا أَدْرَاكَ مَا»</h1>
+        <div class="table-wrap">
+            <table class="kid-table">
+                <thead>
+                    <tr>
+                        <th>الآيَةُ أَوِ الخَاتِمَةُ</th>
+                        <th>السُّورَةُ وَالآيَةُ</th>
+                        <th>مَا قَبْلَهَا أَوْ بَعْدَهَا</th>
+                        <th>سِرُّ التَّفْرِيقِ لِلْأَطْفَالِ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="ayah-text">
+                            • ﴿عَلِمَتْ نَفْسٌ <span class="diff">مَّا أَحْضَرَتْ</span>﴾<br>
+                            • ﴿عَلِمَتْ نَفْسٌ <span class="diff">مَّا قَدَّمَتْ وَأَخَّرَتْ</span>﴾
+                        </td>
+                        <td>
+                            <span class="surah-tag">التَّكْوِيرِ: ١٤</span><br>
+                            <span class="surah-tag">الِانْفِطَارِ: ٥</span>
+                        </td>
+                        <td>
+                            • التَّكْوِيرِ: بَعْدَ ١٢ شَرْطًا بـ «إِذَا»<br>
+                            • الِانْفِطَارِ: بَعْدَ ٤ شُرُوطٍ بـ «إِذَا»
+                        </td>
+                        <td>فِي التَّكْوِيرِ فَوَاصِلُهَا تَنْتَهِي بـ «تْ» بَعْدَ التَّاءِ المَفْتُوحَةِ قَصِيرَةً (<span class="diff">أَحْضَرَتْ</span>)، وَفِي الِانْفِطَارِ: قَدَّمَتْ وَأَخَّرَتْ.</td>
+                    </tr>
+                    <tr>
+                        <td class="ayah-text">
+                            • ﴿فَذَكِّرْ <span class="diff">إِن نَّفَعَتِ الذِّكْرَىٰ</span>﴾<br>
+                            • ﴿فَذَكِّرْ <span class="diff">إِنَّمَا أَنتَ مُذَكِّرٌ</span>﴾
+                        </td>
+                        <td>
+                            <span class="surah-tag">الأَعْلَىٰ: ٩</span><br>
+                            <span class="surah-tag">الغَاشِيَةِ: ٢١</span>
+                        </td>
+                        <td>
+                            • الأَعْلَىٰ ١٠: ﴿سَيَذَّكَّرُ مَن يَخْشَىٰ﴾<br>
+                            • الغَاشِيَةِ ٢٢: ﴿لَّسْتَ عَلَيْهِم بِمُصَيْطِرٍ﴾
+                        </td>
+                        <td>فِي الأَعْلَىٰ قَافِيَةُ الأَلِفِ المَقْصُورَةِ (<span class="diff">الذِّكْرَىٰ</span>)، وَفِي الغَاشِيَةِ قَافِيَةُ الرَّاءِ (<span class="diff">مُذَكِّرٌ</span> ← بِمُصَيْطِرٍ).</td>
+                    </tr>
+                    <tr>
+                        <td class="ayah-text">
+                            • ﴿قَدْ أَفْلَحَ مَن <span class="diff">تَزَكَّىٰ</span>﴾<br>
+                            • ﴿قَدْ أَفْلَحَ مَن <span class="diff">زَكَّاهَا</span>﴾
+                        </td>
+                        <td>
+                            <span class="surah-tag">الأَعْلَىٰ: ١٤</span><br>
+                            <span class="surah-tag">الشَّمْسِ: ٩</span>
+                        </td>
+                        <td>
+                            • الأَعْلَىٰ ١٥: ﴿وَذَكَرَ اسْمَ رَبِّهِ فَصَلَّىٰ﴾<br>
+                            • الشَّمْسِ ١٠: ﴿وَقَدْ خَابَ مَن دَسَّاهَا﴾
+                        </td>
+                        <td>الأَعْلَىٰ قَافِيَتُهَا (ـىٰ): <span class="diff">تَزَكَّىٰ</span>، وَالشَّمْسُ قَافِيَتُهَا (ـهَا): <span class="diff">زَكَّاهَا</span>.</td>
+                    </tr>
+                    <tr>
+                        <td class="ayah-text">
+                            • ﴿وَمَا أَدْرَاكَ مَا <span class="diff">يَوْمُ الدِّينِ</span>﴾ (مَرَّتَيْنِ)<br>
+                            • ﴿وَمَا أَدْرَاكَ مَا <span class="diff">سِجِّينٌ</span>﴾ / ﴿...مَا <span class="diff">عِلِّيُّونَ</span>﴾<br>
+                            • ﴿وَمَا أَدْرَاكَ مَا <span class="diff">الطَّارِقُ</span>﴾<br>
+                            • ﴿وَمَا أَدْرَاكَ مَا <span class="diff">الْعَقَبَةُ</span>﴾<br>
+                            • ﴿وَمَا أَدْرَاكَ مَا <span class="diff">لَيْلَةُ الْقَدْرِ</span>﴾<br>
+                            • ﴿وَمَا أَدْرَاكَ مَا <span class="diff">الْقَارِعَةُ</span>﴾ / ﴿...مَا <span class="diff">هِيَهْ</span>﴾<br>
+                            • ﴿وَمَا أَدْرَاكَ مَا <span class="diff">الْحُطَمَةُ</span>﴾
+                        </td>
+                        <td>
+                            <span class="surah-tag">الِانْفِطَارِ: ١٧، ١٨</span><br>
+                            <span class="surah-tag">المُطَفِّفِينَ: ٨، ١٩</span><br>
+                            <span class="surah-tag">الطَّارِقِ: ٢</span><br>
+                            <span class="surah-tag">البَلَدِ: ١٢</span><br>
+                            <span class="surah-tag">القَدْرِ: ٢</span><br>
+                            <span class="surah-tag">القَارِعَةِ: ٣، ١٠</span><br>
+                            <span class="surah-tag">الهُمَزَةِ: ٥</span>
+                        </td>
+                        <td>
+                            ١٠ مَوَاضِعَ فِي جُزْءِ عَمَّ! تُسْتَعْمَلُ لِتَعْظِيمِ أَمْرِ مَا بَعْدَهَا ثُمَّ تَفْسِيرِهِ فِي الآيَةِ التَّالِيَةِ.
+                        </td>
+                        <td>كُلُّهَا بِـ «وَمَا أَدْرَاكَ»، مَا عَدَا الثَّانِيَةَ فِي الِانْفِطَارِ (١٨): <span class="diff">﴿ثُمَّ مَا أَدْرَاكَ مَا يَوْمُ الدِّينِ﴾</span>.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- الشريحة 10: الجنة والنار والدين والملائكة -->
+    <div class="slide c-purple">
+        <h1>🔥 ٧. خَوَاتِيمُ النَّارِ وَالجَنَّةِ وَالمَلَائِكَةِ وَالدِّينِ</h1>
+        <div class="table-wrap">
+            <table class="kid-table">
+                <thead>
+                    <tr>
+                        <th>الآيَةُ أَوِ الخَاتِمَةُ</th>
+                        <th>السُّورَةُ وَالآيَةُ</th>
+                        <th>الفَرْقُ الدَّقِيقُ</th>
+                        <th>حِيلَةُ الحِفْظِ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="ayah-text">
+                            • ﴿تَصْلَىٰ <span class="diff">نَارًا حَامِيَةً</span>﴾<br>
+                            • ﴿<span class="diff">نَارٌ حَامِيَةٌ</span>﴾<br>
+                            • ﴿<span class="diff">عَلَيْهِمْ نَارٌ مُّؤْصَدَةٌ</span>﴾<br>
+                            • ﴿<span class="diff">إِنَّهَا عَلَيْهِم مُّؤْصَدَةٌ</span>﴾
+                        </td>
+                        <td>
+                            <span class="surah-tag">الغَاشِيَةِ: ٤</span><br>
+                            <span class="surah-tag">القَارِعَةِ: ١١</span><br>
+                            <span class="surah-tag">البَلَدِ: ٢٠</span><br>
+                            <span class="surah-tag">الهُمَزَةِ: ٨</span>
+                        </td>
+                        <td>
+                            • الغَاشِيَةِ ٤: فِيهَا «تَصْلَىٰ» فالنَّارُ مَنْصُوبَةٌ (نَارًا حَامِيَةً).<br>
+                            • القَارِعَةِ ١١: إِجَابَةٌ عَنْ «مَا هِيَهْ» فَمَرْفُوعَةٌ (نَارٌ حَامِيَةٌ).<br>
+                            • البَلَدِ ٢٠: ذَكَرَتْ كَلِمَةَ «نَارٌ» لِأَنَّهَا لَمْ تُذْكَرْ قَبْلَهَا.<br>
+                            • الهُمَزَةِ ٨: ضَمِيرٌ (إِنَّهَا) لِأَنَّ «نَارُ اللَّهِ الْمُوقَدَةُ» ذُكِرَتْ فِي آيَةِ (٦)!
+                        </td>
+                        <td>«نَارًا» فِي الغَاشِيَةِ، وَ«نَارٌ» فِي القَارِعَةِ وَالبَلَدِ، وَ«إِنَّهَا» فِي الهُمَزَةِ لِأَنَّ النَّارَ ذُكِرَتْ قَبْلَهَا بِآيَتَيْنِ!</td>
+                    </tr>
+                    <tr>
+                        <td class="ayah-text">
+                            • ﴿كِرَامٍ <span class="diff">بَرَرَةٍ</span>﴾<br>
+                            • ﴿كِرَامًا <span class="diff">كَاتِبِينَ</span>﴾
+                        </td>
+                        <td>
+                            <span class="surah-tag">عَبَسَ: ١٦</span><br>
+                            <span class="surah-tag">الِانْفِطَارِ: ١١</span>
+                        </td>
+                        <td>
+                            • عَبَسَ: بَعْدَ «بِأَيْدِي سَفَرَةٍ»<br>
+                            • الِانْفِطَارِ: بَعْدَ «وَإِنَّ عَلَيْكُمْ لَحَافِظِينَ»
+                        </td>
+                        <td>حَفَظَةُ القُرْآنِ فِي عَبَسَ «كِرَامٍ بَرَرَةٍ»، وَالحَفَظَةُ الَّذِينَ يَكْتُبُونَ أَعْمَالَنَا فِي الِانْفِطَارِ «كِرَامًا كَاتِبِينَ».</td>
+                    </tr>
+                    <tr>
+                        <td class="ayah-text">
+                            • ﴿إِنَّ الْأَبْرَارَ لَفِي نَعِيمٍ * <span class="diff">وَإِنَّ الْفُجَّارَ لَفِي جَحِيمٍ</span>﴾<br>
+                            • ﴿إِنَّ الْأَبْرَارَ لَفِي نَعِيمٍ * <span class="diff">عَلَى الْأَرَائِكِ يَنظُرُونَ</span>﴾
+                        </td>
+                        <td>
+                            <span class="surah-tag">الِانْفِطَارِ: ١٣، ١٤</span><br>
+                            <span class="surah-tag">المُطَفِّفِينَ: ٢٢، ٢٣</span>
+                        </td>
+                        <td>
+                            • الِانْفِطَارِ: تَنْتَقِلُ بَعْدَهَا مُبَاشَرَةً إِلَى الفُجَّارِ.<br>
+                            • المُطَفِّفِينَ: تَصِفُ نَعِيمَ الأَبْرَارِ عَلَى الأَرَائِكِ (لِأَنَّ الفُجَّارَ ذُكِرُوا أَوَّلًا فِي الآيَاتِ ٧–١٧).
+                        </td>
+                        <td>فِي الِانْفِطَارِ ذَكَرَ الأَبْرَارَ ثُمَّ الفُجَّارَ، أَمَّا فِي المُطَفِّفِينَ فَقَدِ انْتَهَى مِنْ ذِكْرِ الفُجَّارِ فَأَكْمَلَ وَصْفَ الجَنَّةِ!</td>
+                    </tr>
+                    <tr>
+                        <td class="ayah-text">
+                            • ﴿ذَٰلِكَ <span class="diff">الْفَوْزُ الْكَبِيرُ</span>﴾<br>
+                            • ﴿لِيَوْمٍ <span class="diff">عَظِيمٍ</span>﴾
+                        </td>
+                        <td>
+                            <span class="surah-tag">البُرُوجِ: ١١</span><br>
+                            <span class="surah-tag">المُطَفِّفِينَ: ٥</span>
+                        </td>
+                        <td>
+                            فِي كُلِّ القُرْآنِ «الفَوْزُ العَظِيمُ» مَا عَدَا <span class="highlight">البُرُوجِ (١١)</span> فَهِيَ «الفَوْزُ الْكَبِيرُ»!
+                        </td>
+                        <td>قَافِيَةُ سُورَةِ البُرُوجِ هِيَ اليَاءُ السَّاكِنَةُ (شَهِيدٌ، الحَرِيقِ، الكَبِيرُ، شَدِيدٌ) لِذَا لَمْ تَأْتِ «العَظِيمُ» وَجَاءَتْ «الكَبِيرُ»!</td>
+                    </tr>
+                    <tr>
+                        <td class="ayah-text">
+                            • ﴿كَلَّا بَلْ تُكَذِّبُونَ <span class="diff">بِالدِّينِ</span>﴾<br>
+                            • ﴿فَمَا يُكَذِّبُكَ بَعْدُ <span class="diff">بِالدِّينِ</span>﴾<br>
+                            • ﴿أَرَأَيْتَ الَّذِي يُكَذِّبُ <span class="diff">بِالدِّينِ</span>﴾<br>
+                            • ﴿الَّذِينَ يُكَذِّبُونَ <span class="diff">بِيَوْمِ الدِّينِ</span>﴾
+                        </td>
+                        <td>
+                            <span class="surah-tag">الِانْفِطَارِ: ٩</span><br>
+                            <span class="surah-tag">التِّينِ: ٧</span><br>
+                            <span class="surah-tag">المَاعُونِ: ١</span><br>
+                            <span class="surah-tag">المُطَفِّفِينَ: ١١</span>
+                        </td>
+                        <td>
+                            ثَلَاثُ سُوَرٍ تَنْتَهِي بِـ «بِالدِّينِ»، وَالمُطَفِّفِينَ (١١) تَزِيدُ كَلِمَةَ «يَوْمِ» (بِيَوْمِ الدِّينِ).
+                        </td>
+                        <td>تَذَكَّرْ: فِي المُطَفِّفِينَ سَبَقَتْهَا «لِيَوْمٍ عَظِيمٍ» (٥) وَ«يَوْمَ يَقُومُ النَّاسُ» (٦) وَ«يَوْمَئِذٍ» (١٠)، لِذَا جَاءَتْ «بِيَوْمِ الدِّينِ»!</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- الشريحة 11: خواتيم متشابهة في النبإ والنازعات والضحى والعاديات -->
+    <div class="slide c-teal">
+        <h1>✨ ٨. خَوَاتِيمُ مُتَقَابِلَةٌ فِي النَّبَإِ وَالنَّازِعَاتِ وَالشَّرْحِ وَالضُّحَى وَالعَادِيَاتِ</h1>
+        <div class="table-wrap">
+            <table class="kid-table">
+                <thead>
+                    <tr>
+                        <th>الخَوَاتِيمُ المُتَقَابِلَةُ</th>
+                        <th>السُّورَةُ وَالآيَةُ</th>
+                        <th>المَعْنَى وَالفَرْقُ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="ayah-text">
+                            • ﴿لِّلطَّاغِينَ <span class="diff">مَآبًا</span>﴾ / ﴿فَمَن شَاءَ اتَّخَذَ إِلَىٰ رَبِّهِ <span class="diff">مَآبًا</span>﴾<br>
+                            • ﴿جَزَاءً <span class="diff">وِفَاقًا</span>﴾ / ﴿جَزَاءً مِّن رَّبِّكَ عَطَاءً <span class="diff">حِسَابًا</span>﴾
+                        </td>
+                        <td>
+                            <span class="surah-tag">النَّبَإِ: ٢٢، ٣٩</span><br>
+                            <span class="surah-tag">النَّبَإِ: ٢٦، ٣٦</span>
+                        </td>
+                        <td>الطَّاغُونَ لَهُمْ مَآبٌ فِي جَهَنَّمَ وَجَزَاءٌ وِفَاقٌ (عَلَى قَدْرِ ذَنْبِهِمْ)، وَالمُتَّقُونَ لَهُمْ مَآبٌ إِلَى رَبِّهِمْ وَعَطَاءٌ حِسَابًا (كَثِيرٌ)!</td>
+                    </tr>
+                    <tr>
+                        <td class="ayah-text">
+                            • ﴿فَإِنَّ <span class="diff">الْجَحِيمَ</span> هِيَ الْمَأْوَىٰ﴾<br>
+                            • ﴿فَإِنَّ <span class="diff">الْجَنَّةَ</span> هِيَ الْمَأْوَىٰ﴾
+                        </td>
+                        <td>
+                            <span class="surah-tag">النَّازِعَاتِ: ٣٩</span><br>
+                            <span class="surah-tag">النَّازِعَاتِ: ٤١</span>
+                        </td>
+                        <td>جَوَابُ «فَأَمَّا مَن طَغَىٰ» (٣٧) ← الجَحِيمُ، وَجَوَابُ «وَأَمَّا مَنْ خَافَ مَقَامَ رَبِّهِ» (٤٠) ← الجَنَّةُ.</td>
+                    </tr>
+                    <tr>
+                        <td class="ayah-text">
+                            • ﴿إِلَىٰ رَبِّكَ <span class="diff">فَتَخْشَىٰ</span>﴾ • ﴿عِبْرَةً <span class="diff">لِّمَن يَخْشَىٰ</span>﴾<br>
+                            • ﴿وَهُوَ <span class="diff">يَخْشَىٰ</span>﴾ • ﴿سَيَذَّكَّرُ <span class="diff">مَن يَخْشَىٰ</span>﴾ • ﴿مُنذِرُ <span class="diff">مَن يَخْشَاهَا</span>﴾
+                        </td>
+                        <td>
+                            <span class="surah-tag">النَّازِعَاتِ: ١٩، ٢٦، ٤٥</span><br>
+                            <span class="surah-tag">عَبَسَ: ٩</span> • <span class="surah-tag">الأَعْلَىٰ: ١٠</span>
+                        </td>
+                        <td>سُورَةُ النَّازِعَاتِ وَالأَعْلَىٰ وَعَبَسَ تَشْتَرِكُ فِي الخَتْمِ بـ «يَخْشَىٰ»، وَفِي خَاتِمَةِ النَّازِعَاتِ (٤٥): «مَن يَخْشَاهَا» (أَيِ السَّاعَةَ).</td>
+                    </tr>
+                    <tr>
+                        <td class="ayah-text">
+                            • ﴿<span class="diff">فَإِنَّ</span> مَعَ الْعُسْرِ يُسْرًا﴾<br>
+                            • ﴿<span class="diff">إِنَّ</span> مَعَ الْعُسْرِ يُسْرًا﴾
+                        </td>
+                        <td>
+                            <span class="surah-tag">الشَّرْحِ: ٥</span><br>
+                            <span class="surah-tag">الشَّرْحِ: ٦</span>
+                        </td>
+                        <td>الأُولَى بِالفَاءِ (<span class="diff">فَإِنَّ</span>) نَتِيجَةً لِلتَّخْفِيفِ عَنِ النَّبِيِّ ﷺ، وَالثَّانِيَةُ بِلَا فَاءٍ (<span class="diff">إِنَّ</span>) لِلتَّأْكِيدِ أَنَّ العُسْرَ الوَاحِدَ مَعَهُ يُسْرَانِ!</td>
+                    </tr>
+                    <tr>
+                        <td class="ayah-text">
+                            • ﴿وَلَسَوْفَ يُعْطِيكَ رَبُّكَ <span class="diff">فَتَرْضَىٰ</span>﴾<br>
+                            • ﴿وَلَسَوْفَ <span class="diff">يَرْضَىٰ</span>﴾
+                        </td>
+                        <td>
+                            <span class="surah-tag">الضُّحَىٰ: ٥</span><br>
+                            <span class="surah-tag">اللَّيْلِ: ٢١</span>
+                        </td>
+                        <td>فِي الضُّحَىٰ خِطَابٌ لِلنَّبِيِّ ﷺ (فَتَرْضَىٰ)، وَفِي اللَّيْلِ خِتَامُهَا عَنِ الأَتْقَى الغَائِبِ (وَلَسَوْفَ يَرْضَىٰ).</td>
+                    </tr>
+                    <tr>
+                        <td class="ayah-text">
+                            • ﴿إِنَّ رَبَّهُم بِهِمْ يَوْمَئِذٍ <span class="diff">لَّخَبِيرٌ</span>﴾<br>
+                            • ﴿بَلَىٰ إِنَّ رَبَّهُ كَانَ بِهِ <span class="diff">بَصِيرًا</span>﴾<br>
+                            • ﴿وَاللَّهُ عَلَىٰ كُلِّ شَيْءٍ <span class="diff">شَهِيدٌ</span>﴾<br>
+                            • ﴿أَلَمْ يَعْلَم بِأَنَّ اللَّهَ <span class="diff">يَرَىٰ</span>﴾ / ﴿أَيَحْسَبُ أَن لَّمْ <span class="diff">يَرَهُ أَحَدٌ</span>﴾
+                        </td>
+                        <td>
+                            <span class="surah-tag">العَادِيَاتِ: ١١</span><br>
+                            <span class="surah-tag">الِانْشِقَاقِ: ١٥</span><br>
+                            <span class="surah-tag">البُرُوجِ: ٩</span><br>
+                            <span class="surah-tag">العَلَقِ: ١٤</span> • <span class="surah-tag">البَلَدِ: ٧</span>
+                        </td>
+                        <td>
+                            • العَادِيَاتِ ١١: بَعْدَ «وَحُصِّلَ مَا فِي الصُّدُورِ» ← نَاسَبَهَا (لَّخَبِيرٌ) بِالبَاطِنِ.<br>
+                            • الِانْشِقَاقِ ١٥: أَعْمَالُ الكَافِرِ ← (بَصِيرًا).<br>
+                            • العَلَقِ وَالبَلَدِ: تَنْتَهِي بـ «يَرَىٰ» (العَلَقِ) و«لَمْ يَرَهُ أَحَدٌ» (البَلَدِ).
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="ayah-text">
+                            • ﴿فَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ <span class="diff">خَيْرًا يَرَهُ</span>﴾<br>
+                            • ﴿وَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ <span class="diff">شَرًّا يَرَهُ</span>﴾
+                        </td>
+                        <td>
+                            <span class="surah-tag">الزَّلْزَلَةِ: ٧</span><br>
+                            <span class="surah-tag">الزَّلْزَلَةِ: ٨</span>
+                        </td>
+                        <td>خَاتِمَتَا الزَّلْزَلَةِ: الخَيْرُ أَوَّلًا (٧: فَمَن...)، ثُمَّ الشَّرُّ (٨: وَمَن...).</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- الشريحة 12: تنبيه المتشابهات بين جزء عم وجزء تبارك -->
+    <div class="slide c-blue">
+        <h1>🔗 ٩. تَنْبِيهٌ مُهِمٌّ: مُتَشَابِهَاتُ جُزْءِ عَمَّ مَعَ جُزْءِ تَبَارَكَ!</h1>
+        <div class="table-wrap">
+            <table class="kid-table">
+                <thead>
+                    <tr>
+                        <th>الآيَةُ فِي جُزْءِ عَمَّ (٧٨–١١٤)</th>
+                        <th>شَبِيهَتُهَا فِي جُزْءِ تَبَارَكَ (٦٧–٧٧)</th>
+                        <th>سِرُّ التَّفْرِيقِ لِئَلَّا يَخْتَلِطَا</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="ayah-text">﴿وَالسَّمَاءِ ذَاتِ <span class="diff">الْبُرُوجِ</span>﴾ <span class="surah-tag">البُرُوجِ: ١</span></td>
+                        <td class="ayah-text">﴿تَبَارَكَ الَّذِي جَعَلَ فِي السَّمَاءِ <span class="diff">بُرُوجًا</span>﴾ <span class="surah-tag alt">الفُرْقَانِ: ٦١</span></td>
+                        <td>فِي البُرُوجِ قَسَمٌ فِي أَوَّلِ السُّورَةِ (وَالسَّمَاءِ ذَاتِ الْبُرُوجِ).</td>
+                    </tr>
+                    <tr>
+                        <td class="ayah-text">﴿وَمَن يَتَّقِ...﴾ / ﴿لَا أُقْسِمُ <span class="diff">بِهَٰذَا الْبَلَدِ</span>﴾ <span class="surah-tag">البَلَدِ: ١</span></td>
+                        <td class="ayah-text">﴿لَا أُقْسِمُ <span class="diff">بِيَوْمِ الْقِيَامَةِ</span>﴾ <span class="surah-tag alt">القِيَامَةِ: ١</span></td>
+                        <td>كِلْتَاهُمَا تَبْدَأُ السُّورَةُ بِـ «لَا أُقْسِمُ»؛ القِيَامَةُ بِيَوْمِ القِيَامَةِ، وَالبَلَدُ بِهَٰذَا البَلَدِ (مَكَّةَ).</td>
+                    </tr>
+                    <tr>
+                        <td class="ayah-text">﴿فَمَن شَاءَ <span class="diff">ذَكَرَهُ</span>﴾ <span class="surah-tag">عَبَسَ: ١٢</span><br>﴿فَمَن شَاءَ <span class="diff">اتَّخَذَ إِلَىٰ رَبِّهِ مَآبًا</span>﴾ <span class="surah-tag">النَّبَإِ: ٣٩</span></td>
+                        <td class="ayah-text">﴿فَمَن شَاءَ <span class="diff">ذَكَرَهُ</span>﴾ <span class="surah-tag alt">المُدَّثِّرِ: ٥٥</span><br>﴿فَمَن شَاءَ <span class="diff">اتَّخَذَ إِلَىٰ رَبِّهِ سَبِيلًا</span>﴾ <span class="surah-tag alt">المُزَّمِّلِ: ١٩ / الإِنسَانِ: ٢٩</span></td>
+                        <td>
+                            • «ذَكَرَهُ» تَكَرَّرَتْ فِي المُدَّثِّرِ وَعَبَسَ بَعْدَ «كَلَّا إِنَّهُ/إِنَّهَا تَذْكِرَةٌ»!<br>
+                            • «مَآبًا» فِي النَّبَإِ (قَافِيَةُ البَاءِ)، أَمَّا «سَبِيلًا» فَفِي المُزَّمِّلِ وَالإِنْسَانِ.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="ayah-text">﴿وُجُوهٌ يَوْمَئِذٍ <span class="diff">مُّسْفِرَةٌ</span> / <span class="diff">خَاشِعَةٌ</span>﴾ <span class="surah-tag">عَبَسَ: ٣٨ / الغَاشِيَةِ: ٢</span></td>
+                        <td class="ayah-text">﴿وُجُوهٌ يَوْمَئِذٍ <span class="diff">نَّاضِرَةٌ</span>﴾ / ﴿وَوُجُوهٌ يَوْمَئِذٍ <span class="diff">بَاسِرَةٌ</span>﴾ <span class="surah-tag alt">القِيَامَةِ: ٢٢، ٢٤</span></td>
+                        <td>فِي القِيَامَةِ (نَاضِرَةٌ ← بَاسِرَةٌ)، وَفِي عَبَسَ (مُسْفِرَةٌ ← عَلَيْهَا غَبَرَةٌ)، وَفِي الغَاشِيَةِ (خَاشِعَةٌ ← نَاعِمَةٌ).</td>
+                    </tr>
+                    <tr>
+                        <td class="ayah-text">﴿إِذَا <span class="diff">تُتْلَىٰ عَلَيْهِ آيَاتُنَا قَالَ أَسَاطِيرُ الْأَوَّلِينَ</span>﴾ <span class="surah-tag">المُطَفِّفِينَ: ١٣</span></td>
+                        <td class="ayah-text">﴿إِذَا <span class="diff">تُتْلَىٰ عَلَيْهِ آيَاتُنَا قَالَ أَسَاطِيرُ الْأَوَّلِينَ</span>﴾ <span class="surah-tag alt">القَلَمِ: ١٥</span></td>
+                        <td>آيَةٌ <span class="highlight">مُتَطَابِقَةٌ تَمَامًا</span> بَيْنَ القَلَمِ (١٥) وَالمُطَفِّفِينَ (١٣)!</td>
+                    </tr>
+                    <tr>
+                        <td class="ayah-text">﴿أَلَمْ تَرَ...﴾ / ﴿فَسَبِّحْ بِحَمْدِ رَبِّكَ <span class="diff">وَاسْتَغْفِرْهُ</span>﴾ <span class="surah-tag">النَّصْرِ: ٣</span></td>
+                        <td class="ayah-text">﴿فَسَبِّحْ بِاسْمِ رَبِّكَ الْعَظِيمِ﴾ <span class="surah-tag alt">الحَاقَّةِ: ٥٢ / الوَاقِعَةِ: ٧٤، ٩٦</span></td>
+                        <td>فِي سُورَةِ النَّصْرِ «فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ»، وَفِي الأَعْلَىٰ «سَبِّحِ اسْمَ رَبِّكَ الْأَعْلَىٰ».</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- الشريحة 13: عنوان القسم الثالث -->
+    <div class="slide c-green">
+        <div class="section-title-slide">
+            <span class="section-badge">القِسْمُ الثَّالِثُ</span>
+            <h2>🔁 الآيَاتُ المُتَكَرِّرَةُ وَأَرْقَامُهَا</h2>
+            <p>
+                دَلِيلٌ شَامِلٌ لِكُلِّ الآيَاتِ الَّتِي تَكَرَّرَتْ بِنَصِّهَا أَوْ بِإِيقَاعٍ مُتَمَاثِلٍ دَاخِلَ سُوَرِ جُزْءِ عَمَّ (٧٨ – ١١٤) أَوْ بَيْنَ سُورَتَيْنِ مَعَ أَرْقَامِ الآيَاتِ
+            </p>
+        </div>
+    </div>
+
+    <!-- الشريحة 14: جدول الآيات المتكررة (78 - 91) -->
+    <div class="slide c-green">
+        <h1>📋 ١٠. الآيَاتُ المُتَكَرِّرَةُ وَأَرْقَامُهَا (٧٨ النَّبَإِ – ٩١ الشَّمْسِ)</h1>
+        <div class="table-wrap">
+            <table class="kid-table">
+                <thead>
+                    <tr>
+                        <th>السُّورَةُ</th>
+                        <th>الآيَاتُ المُتَكَرِّرَةُ</th>
+                        <th>أَرْقَامُ الآيَاتِ</th>
+                        <th>فَائِدَةٌ لِلْحِفْظِ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="surah-tag">٧٨. النَّبَإِ</span></td>
+                        <td class="ayah-text">
+                            • ﴿كَلَّا سَيَعْلَمُونَ﴾ / ﴿<span class="diff">ثُمَّ</span> كَلَّا سَيَعْلَمُونَ﴾<br>
+                            • تكرار بِدَايَةِ النِّعَمِ: ﴿وَجَعَلْنَا...﴾
+                        </td>
+                        <td>
+                            <span class="surah-tag rep">٤، ٥</span><br>
+                            <span class="surah-tag">٩، ١٠، ١١، ١٣</span>
+                        </td>
+                        <td>التَّكْرَارُ فِي (٤ و٥) لِلتَّأْكِيدِ عَلَى قُرْبِ يَوْمِ القِيَامَةِ، مَعَ زِيَادَةِ «ثُمَّ» فِي الثَّانِيَةِ.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="surah-tag">٧٩. النَّازِعَاتِ</span></td>
+                        <td class="ayah-text">
+                            • ﴿مَتَاعًا لَّكُمْ وَلِأَنْعَامِكُمْ﴾ <span class="diff">(نَفْسُ النَّصِّ فِي عَبَسَ!)</span><br>
+                            • ﴿فَإِنَّ الْجَحِيمَ هِيَ الْمَأْوَىٰ﴾ / ﴿فَإِنَّ الْجَنَّةَ هِيَ الْمَأْوَىٰ﴾
+                        </td>
+                        <td>
+                            <span class="surah-tag rep">٣٣</span> (وَعَبَسَ <span class="surah-tag rep">٣٢</span>)<br>
+                            <span class="surah-tag">٣٩، ٤١</span>
+                        </td>
+                        <td>آيَةُ (٣٣) تَتَطَابَقُ حَرْفًا بِحَرْفٍ مَعَ آيَةِ (٣٢) فِي السُّورَةِ التَّالِيَةِ «عَبَسَ»!</td>
+                    </tr>
+                    <tr>
+                        <td><span class="surah-tag">٨٠. عَبَسَ</span></td>
+                        <td class="ayah-text">
+                            • ﴿مَتَاعًا لَّكُمْ وَلِأَنْعَامِكُمْ﴾ <span class="diff">(مِثْلُ النَّازِعَاتِ!)</span><br>
+                            • ﴿وُجُوهٌ يَوْمَئِذٍ مُّسْفِرَةٌ﴾ / ﴿وَوُجُوهٌ يَوْمَئِذٍ عَلَيْهَا غَبَرَةٌ﴾
+                        </td>
+                        <td>
+                            <span class="surah-tag rep">٣٢</span> (وَالنَّازِعَاتِ <span class="surah-tag rep">٣٣</span>)<br>
+                            <span class="surah-tag">٣٨، ٤٠</span>
+                        </td>
+                        <td>تَوْأَمُ النَّازِعَاتِ (٣٣)، وَبَعْدَهَا مُبَاشَرَةً «فَإِذَا جَاءَتِ الصَّاخَّةُ» (٣٣).</td>
+                    </tr>
+                    <tr>
+                        <td><span class="surah-tag">٨١. التَّكْوِيرِ</span></td>
+                        <td class="ayah-text">تكرار ﴿إِذَا...﴾ / ﴿وَإِذَا...﴾ (١٢ مَرَّةً مُتَتَالِيَةً)</td>
+                        <td><span class="surah-tag">١–٨، ١٠–١٣</span></td>
+                        <td>أَطْوَلُ سِلْسِلَةٍ لِـ «إِذَا» فِي القُرْآنِ (١٢ آيَةً، مَا عَدَا ٩ فَهِيَ تَابِعَةٌ لِـ ٨).</td>
+                    </tr>
+                    <tr>
+                        <td><span class="surah-tag">٨٢. الِانْفِطَارِ</span></td>
+                        <td class="ayah-text">
+                            • ﴿إِنَّ الْأَبْرَارَ لَفِي نَعِيمٍ﴾ <span class="diff">(نَفْسُ النَّصِّ فِي المُطَفِّفِينَ!)</span><br>
+                            • ﴿وَمَا أَدْرَاكَ مَا يَوْمُ الدِّينِ﴾ / ﴿<span class="diff">ثُمَّ</span> مَا أَدْرَاكَ مَا يَوْمُ الدِّينِ﴾
+                        </td>
+                        <td>
+                            <span class="surah-tag rep">١٣</span> (وَالمُطَفِّفِينَ <span class="surah-tag rep">٢٢</span>)<br>
+                            <span class="surah-tag rep">١٧، ١٨</span>
+                        </td>
+                        <td>تَتَكَرَّرُ ﴿وَمَا أَدْرَاكَ مَا يَوْمُ الدِّينِ﴾ مَرَّتَيْنِ مُتَتَالِيَتَيْنِ فِي خِتَامِهَا مَعَ إِبْدَالِ الوَاوِ بِـ «ثُمَّ».</td>
+                    </tr>
+                    <tr>
+                        <td><span class="surah-tag">٨٣. المُطَفِّفِينَ</span></td>
+                        <td class="ayah-text">
+                            • ﴿كِتَابٌ مَّرْقُومٌ﴾ <span class="diff">(مَرَّتَيْنِ بِنَفْسِ اللَّفْظِ!)</span><br>
+                            • ﴿عَلَى الْأَرَائِكِ يَنظُرُونَ﴾ <span class="diff">(مَرَّتَيْنِ بِنَفْسِ اللَّفْظِ!)</span><br>
+                            • ﴿إِنَّ الْأَبْرَارَ لَفِي نَعِيمٍ﴾ <span class="diff">(مِثْلُ الِانْفِطَارِ!)</span>
+                        </td>
+                        <td>
+                            <span class="surah-tag rep">٩ وَ ٢٠</span><br>
+                            <span class="surah-tag rep">٢٣ وَ ٣٥</span><br>
+                            <span class="surah-tag rep">٢٢</span> (وَالِانْفِطَارِ <span class="surah-tag rep">١٣</span>)
+                        </td>
+                        <td>
+                            سُورَةُ التَّكْرَارِ الكُبْرَىٰ! فِي (٩) عَنِ الفُجَّارِ بَعْدَهَا «وَيْلٌ يَوْمَئِذٍ...»، وَفِي (٢٠) عَنِ الأَبْرَارِ بَعْدَهَا «يَشْهَدُهُ الْمُقَرَّبُونَ»!<br>
+                            وَ(٢٣) بَعْدَهَا «تَعْرِفُ فِي وُجُوهِهِمْ...» وَ(٣٥) بَعْدَهَا «هَلْ ثُوِّبَ الْكُفَّارُ...».
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><span class="surah-tag">٨٤. الِانْشِقَاقِ</span></td>
+                        <td class="ayah-text">﴿وَأَذِنَتْ لِرَبِّهَا وَحُقَّتْ﴾ <span class="diff">(مَرَّتَيْنِ بِنَفْسِ اللَّفْظِ!)</span></td>
+                        <td><span class="surah-tag rep">٢ وَ ٥</span></td>
+                        <td>مَرَّةً بَعْدَ طَاعَةِ السَّمَاءِ (١)، وَمَرَّةً بَعْدَ طَاعَةِ الأَرْضِ (٣–٤).</td>
+                    </tr>
+                    <tr>
+                        <td><span class="surah-tag">٨٨. الغَاشِيَةِ</span></td>
+                        <td class="ayah-text">
+                            • تكرار ﴿فِيهَا...﴾ (عَيْنٌ، سُرُرٌ، أَكْوَابٌ)<br>
+                            • ﴿أَفَلَا يَنظُرُونَ إِلَى... كَيْفَ...﴾
+                        </td>
+                        <td>
+                            <span class="surah-tag">١١، ١٢، ١٣</span><br>
+                            <span class="surah-tag">١٧–٢٠</span>
+                        </td>
+                        <td>أَرْبَعُ مَخْلُوقَاتٍ مُتَتَالِيَةٍ لِلتَّأَمُّلِ (الإِبِلِ، السَّمَاءِ، الجِبَالِ، الأَرْضِ).</td>
+                    </tr>
+                    <tr>
+                        <td><span class="surah-tag">٨٩. الفَجْرِ</span></td>
+                        <td class="ayah-text">
+                            • تكرار الكَلِمَةِ مَرَّتَيْنِ: ﴿دَكًّا دَكًّا﴾ / ﴿صَفًّا صَفًّا﴾<br>
+                            • ﴿فَيَوْمَئِذٍ لَّا يُعَذِّبُ عَذَابَهُ أَحَدٌ﴾ / ﴿وَلَا يُوثِقُ وَثَاقَهُ أَحَدٌ﴾
+                        </td>
+                        <td>
+                            <span class="surah-tag">٢١، ٢٢</span><br>
+                            <span class="surah-tag">٢٥، ٢٦</span>
+                        </td>
+                        <td>تَكْرَارُ الكَلِمَةِ لِتَصْوِيرِ عَظَمَةِ يَوْمِ القِيَامَةِ، ثُمَّ خَتْمُ (٢٥، ٢٦) بـ «أَحَدٌ».</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- الشريحة 15: جدول الآيات المتكررة (92 - 114) -->
+    <div class="slide c-teal">
+        <h1>📋 ١١. الآيَاتُ المُتَكَرِّرَةُ وَأَرْقَامُهَا (٩٢ اللَّيْلِ – ١١٤ النَّاسِ)</h1>
+        <div class="table-wrap">
+            <table class="kid-table">
+                <thead>
+                    <tr>
+                        <th>السُّورَةُ</th>
+                        <th>الآيَاتُ المُتَكَرِّرَةُ</th>
+                        <th>أَرْقَامُ الآيَاتِ</th>
+                        <th>فَائِدَةٌ لِلْحِفْظِ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="surah-tag">٩٢. اللَّيْلِ</span></td>
+                        <td class="ayah-text">﴿فَأَمَّا مَنْ... فَسَنُيَسِّرُهُ لِلْيُسْرَىٰ﴾ / ﴿وَأَمَّا مَن... فَسَنُيَسِّرُهُ لِلْعُسْرَىٰ﴾</td>
+                        <td><span class="surah-tag">٥–٧</span> و <span class="surah-tag">٨–١٠</span></td>
+                        <td>مَقْطَعَانِ مُتَقَابِلَانِ (٣ آيَاتٍ لِلْمُحْسِنِ + ٣ آيَاتٍ لِلْبَخِيلِ).</td>
+                    </tr>
+                    <tr>
+                        <td><span class="surah-tag">٩٣. الضُّحَىٰ</span></td>
+                        <td class="ayah-text">﴿فَأَمَّا الْيَتِيمَ...﴾ / ﴿وَأَمَّا السَّائِلَ...﴾ / ﴿وَأَمَّا بِنِعْمَةِ رَبِّكَ...﴾</td>
+                        <td><span class="surah-tag">٩، ١٠، ١١</span></td>
+                        <td>ثَلَاثُ وَصَايَا مُتَتَالِيَةٍ فِي خِتَامِ السُّورَةِ تُقَابِلُ ثَلَاثَ نِعَمٍ فِي (٦–٨).</td>
+                    </tr>
+                    <tr>
+                        <td><span class="surah-tag">٩٤. الشَّرْحِ</span></td>
+                        <td class="ayah-text">﴿<span class="diff">فَإِنَّ</span> مَعَ الْعُسْرِ يُسْرًا﴾ / ﴿<span class="diff">إِنَّ</span> مَعَ الْعُسْرِ يُسْرًا﴾</td>
+                        <td><span class="surah-tag rep">٥ وَ ٦</span></td>
+                        <td>آيَتَانِ مُتَتَالِيَتَانِ لِطَمْأَنَةِ القَلْبِ: لَنْ يَغْلِبَ عُسْرٌ يُسْرَيْنِ!</td>
+                    </tr>
+                    <tr>
+                        <td><span class="surah-tag">٩٦. العَلَقِ</span></td>
+                        <td class="ayah-text">
+                            • ﴿اقْرَأْ...﴾ (مَرَّتَيْنِ)<br>
+                            • ﴿كَلَّا...﴾ (٣ مَرَّاتٍ) • ﴿أَرَأَيْتَ...﴾ (٣ مَرَّاتٍ)
+                        </td>
+                        <td>
+                            <span class="surah-tag">١، ٣</span><br>
+                            <span class="surah-tag">٦، ١٥، ١٩</span> • <span class="surah-tag">٩، ١١، ١٣</span>
+                        </td>
+                        <td>أَرْقَامُ «أَرَأَيْتَ» فَرْدِيَّةٌ مُتَتَالِيَةٌ (٩، ١١، ١٣) لِتَسْهِيلِ حِفْظِهَا!</td>
+                    </tr>
+                    <tr>
+                        <td><span class="surah-tag">٩٩. الزَّلْزَلَةِ</span></td>
+                        <td class="ayah-text">﴿فَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ﴾ / ﴿وَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ شَرًّا يَرَهُ﴾</td>
+                        <td><span class="surah-tag">٧ وَ ٨</span></td>
+                        <td>تَقَابُلٌ دَقِيقٌ: «خَيْرًا» فِي (٧) ثُمَّ «شَرًّا» فِي (٨).</td>
+                    </tr>
+                    <tr>
+                        <td><span class="surah-tag">١٠١. القَارِعَةِ</span></td>
+                        <td class="ayah-text">
+                            • تكرار ﴿الْقَارِعَةُ﴾ (٣ مَرَّاتٍ فِي ٣ آيَاتٍ!)<br>
+                            • ﴿فَأَمَّا مَن ثَقُلَتْ مَوَازِينُهُ﴾ / ﴿وَأَمَّا مَنْ خَفَّتْ مَوَازِينُهُ﴾
+                        </td>
+                        <td>
+                            <span class="surah-tag">١، ٢، ٣</span><br>
+                            <span class="surah-tag">٦ وَ ٨</span>
+                        </td>
+                        <td>ثَقُلَتْ (٦) جَوَابُهَا «فَهُوَ فِي عِيشَةٍ رَّاضِيَةٍ» (٧)، خَفَّتْ (٨) جَوَابُهَا «فَأُمُّهُ هَاوِيَةٌ» (٩).</td>
+                    </tr>
+                    <tr>
+                        <td><span class="surah-tag">١٠٢. التَّكَاثُرِ</span></td>
+                        <td class="ayah-text">
+                            • ﴿كَلَّا سَوْفَ تَعْلَمُونَ﴾ / ﴿<span class="diff">ثُمَّ</span> كَلَّا سَوْفَ تَعْلَمُونَ﴾<br>
+                            • ﴿لَتَرَوُنَّ الْجَحِيمَ﴾ / ﴿ثُمَّ لَتَرَوُنَّهَا عَيْنَ الْيَقِينِ﴾
+                        </td>
+                        <td>
+                            <span class="surah-tag rep">٣ وَ ٤</span><br>
+                            <span class="surah-tag">٦ وَ ٧</span>
+                        </td>
+                        <td>كُلُّ تَكْرَارٍ فِي السُّورَةِ مَسْبُوقٌ بِكَلِمَةِ «ثُمَّ» لِلتَّأْكِيدِ وَالتَّدَرُّجِ!</td>
+                    </tr>
+                    <tr>
+                        <td><span class="surah-tag">١٠٩. الكَافِرُونَ</span></td>
+                        <td class="ayah-text">
+                            • ﴿وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ﴾ <span class="diff">(مَرَّتَيْنِ بِنَفْسِ اللَّفْظِ!)</span><br>
+                            • ﴿لَا أَعْبُدُ مَا تَعْبُدُونَ﴾ / ﴿وَلَا أَنَا عَابِدٌ مَّا عَبَدتُّمْ﴾
+                        </td>
+                        <td>
+                            <span class="surah-tag rep">٣ وَ ٥</span><br>
+                            <span class="surah-tag">٢ وَ ٤</span>
+                        </td>
+                        <td>الآيَةُ (٣) وَالآيَةُ (٥) مُتَطَابِقَتَانِ تَمَامًا؛ الأُولَى لِلْحَاضِرِ وَالثَّانِيَةُ لِلْمُسْتَقْبَلِ.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="surah-tag">١١٣. الفَلَقِ</span></td>
+                        <td class="ayah-text">﴿مِن شَرِّ...﴾ (٢) ثُمَّ ﴿<span class="diff">وَمِن شَرِّ...</span>﴾ (٣ مَرَّاتٍ مُتَتَالِيَةٍ)</td>
+                        <td><span class="surah-tag">٢، ٣، ٤، ٥</span></td>
+                        <td>الآيَةُ (٢) بِدُونِ وَاوٍ، ثُمَّ (٣، ٤، ٥) كُلُّهَا تَبْدَأُ بـ «وَمِن شَرِّ».</td>
+                    </tr>
+                    <tr>
+                        <td><span class="surah-tag">١١٤. النَّاسِ</span></td>
+                        <td class="ayah-text">تكرار الخَاتِمَةِ ﴿...النَّاسِ﴾ <span class="diff">(٥ مَرَّاتٍ فِي السُّورَةِ!)</span></td>
+                        <td><span class="surah-tag rep">١، ٢، ٣، ٥، ٦</span></td>
+                        <td>٥ آيَاتٍ تَنْتَهِي بـ «النَّاسِ»، وَالآيَةُ (٤) وَحْدَهَا تَنْتَهِي بـ «الْخَنَّاسِ»!</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="tip-box">
+            💡 <span class="highlight">مُلَاحَظَةٌ ذَكِيَّةٌ:</span> الآيَاتُ المُتَطَابِقَةُ حَرْفِيًّا فِي جُزْءِ عَمَّ هِيَ: <span class="diff">مَتَاعًا لَّكُمْ وَلِأَنْعَامِكُمْ</span> (النَّازِعَاتِ ٣٣ / عَبَسَ ٣٢) • <span class="diff">إِنَّ الْأَبْرَارَ لَفِي نَعِيمٍ</span> (الِانْفِطَارِ ١٣ / المُطَفِّفِينَ ٢٢) • <span class="diff">كِتَابٌ مَّرْقُومٌ</span> (المُطَفِّفِينَ ٩، ٢٠) • <span class="diff">عَلَى الْأَرَائِكِ يَنظُرُونَ</span> (المُطَفِّفِينَ ٢٣، ٣٥) • <span class="diff">وَأَذِنَتْ لِرَبِّهَا وَحُقَّتْ</span> (الِانْشِقَاقِ ٢، ٥) • <span class="diff">وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ</span> (الكَافِرُونَ ٣، ٥)!
+        </div>
+    </div>
+
+    <!-- الشريحة 16: 6 مفاتيح سحرية للأطفال -->
+    <div class="slide c-purple">
+        <h1>🔑 ٦ مَفَاتِيحَ سِحْرِيَّةٍ لِتَثْبِيتِ سُوَرِ جُزْءِ عَمَّ (٧٨ – ١١٤)</h1>
+        <div class="cards-grid">
+            <div class="card-item">
+                <span class="highlight">١️⃣ مِفْتَاحُ الفَاءِ المَفْقُودَةِ:</span><br>
+                • كُلُّ «فَأَمَّا» فِي البِدَايَةِ بِالفَاءِ إِلَّا عَبَسَ (٥): <span class="diff">أَمَّا مَنِ اسْتَغْنَىٰ</span>.<br>
+                • كُلُّ «وَيْلٌ» فِي أَوَّلِ السُّورَةِ بِدُونِ فَاءٍ إِلَّا المَاعُونِ (٤): <span class="diff">فَوَيْلٌ لِّلْمُصَلِّينَ</span>.
+            </div>
+            <div class="card-item">
+                <span class="highlight">٢️⃣ مِفْتَاحُ اسْمِ السُّورَةِ:</span><br>
+                • <span class="diff">الِانْفِطَارِ</span> (١): السَّمَاءُ انفَطَرَتْ + البِحَارُ <span class="diff">فُجِّرَتْ</span> (بِالفَاءِ!)<br>
+                • <span class="diff">الِانْشِقَاقِ</span> (١): السَّمَاءُ انشَقَّتْ.<br>
+                • <span class="diff">الفِيلِ</span> (١): بِأَصْحَابِ الفِيلِ.
+            </div>
+            <div class="card-item">
+                <span class="highlight">٣️⃣ مِفْتَاحُ حَرْفِ القَافِ وَالسِّينِ:</span><br>
+                • التَّكْوِيرُ (سِين): عَسْعَسَ ← تَنَفَّسَ.<br>
+                • الِانْشِقَاقُ (قَاف): الشَّفَقِ ← وَسَقَ ← اتَّسَقَ.<br>
+                • البُرُوجُ (يَاء): <span class="diff">الفَوْزُ الكَبِيرُ</span>!
+            </div>
+            <div class="card-item">
+                <span class="highlight">٤️⃣ مِفْتَاحُ النَّارِ الأَرْبَعَةِ:</span><br>
+                • الغَاشِيَةِ (٤): تَصْلَىٰ <span class="diff">نَارًا حَامِيَةً</span><br>
+                • القَارِعَةِ (١١): <span class="diff">نَارٌ حَامِيَةٌ</span><br>
+                • البَلَدِ (٢٠): عَلَيْهِمْ <span class="diff">نَارٌ مُّؤْصَدَةٌ</span><br>
+                • الهُمَزَةِ (٨): <span class="diff">إِنَّهَا</span> عَلَيْهِم مُّؤْصَدَةٌ
+            </div>
+            <div class="card-item">
+                <span class="highlight">٥️⃣ مِفْتَاحُ التَّوْأَمَيْنِ:</span><br>
+                تَذَكَّرْ أَنَّ النَّازِعَاتِ وَعَبَسَ تَشْتَرِكَانِ فِي (٣٣/٣٢) ثُمَّ: النَّازِعَاتُ (الطَّامَّةُ ← يَتَذَكَّرُ)، وَعَبَسَ (الصَّاخَّةُ ← يَفِرُّ)!
+            </div>
+            <div class="card-item" style="background: #f4ecf7; border-color: #d2b4de; text-align: center;">
+                🌟 <span class="highlight">مَبْرُوكٌ يَا حَافِظَ جُزْءِ عَمَّ!</span><br>
+                رَاجِعْ هَٰذِهِ الجَدَاوِلَ قَبْلَ التَّسْمِيعِ وَسَتُصْبِحُ مُتْقِنًا لِلسُّوَرِ السَّبْعِ وَالثَّلَاثِينَ بِإِذْنِ اللَّهِ!
+            </div>
+        </div>
+    </div>
+
+    <!-- أزرار التنقل -->
+    <a class="next" onclick="plusSlides(1)" title="الشريحة التالية">❮</a>
+    <a class="prev" onclick="plusSlides(-1)" title="الشريحة السابقة">❯</a>
+
+    <!-- نقاط التنقل السفلية -->
+    <div class="dots-container" id="dotsContainer"></div>
+</div>
+
+<script>
+    let slideIndex = 1;
+    const slides = document.getElementsByClassName("slide");
+    const dotsContainer = document.getElementById("dotsContainer");
+    const slideCounter = document.getElementById("slideCounter");
+
+    const slideTitles = [
+        "المقدمة وفهرس التنقل",
+        "القسم ١: بدايات الآيات",
+        "١. القسم بالليل والنهار والسماء والقمر",
+        "٢. لا أقسم، باسم ربك، وإذا السماء والبحار",
+        "٣. هل أتاك، فلينظر، يا أيها، ألم تر، أرأيت",
+        "٤. فإذا جاءت، وجوه يومئذ، لقد خلقنا، فأما/وأما",
+        "٥. كلا، ويل/فويل، إلا/إن الذين، بل، قل",
+        "القسم ٢: نهايات الآيات",
+        "٦. علمت نفس، فذكر، قد أفلح، ما أدراك ما",
+        "٧. الجنة والنار، الفوز الكبير، الأبرار، كرام، بالدين",
+        "٨. خواتيم النبإ والنازعات والشرح والضحى والعاديات",
+        "٩. متشابهات جزء عم مع جزء تبارك",
+        "القسم ٣: الآيات المتكررة وأرقامها",
+        "١٠. الآيات المتكررة (النبإ ٧٨ – الشمس ٩١)",
+        "١١. الآيات المتكررة (الليل ٩٢ – الناس ١١٤)",
+        "٦ مفاتيح سحرية للأطفال"
+    ];
+
+    // تحويل الأرقام إلى الأرقام العربية الشرقية
+    function toArabicDigits(num) {
+        return String(num).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+    }
+
+    // إنشاء نقاط التنقل ديناميكيًا بعدد الشرائح
+    for (let i = 0; i < slides.length; i++) {
+        let dot = document.createElement("span");
+        dot.className = "dot";
+        dot.title = `${toArabicDigits(i + 1)}. ${slideTitles[i] || ""}`;
+        dot.setAttribute("onclick", `currentSlide(${i + 1})`);
+        dotsContainer.appendChild(dot);
+    }
+
+    const dots = document.getElementsByClassName("dot");
+
+    showSlides(slideIndex);
+
+    function plusSlides(n) {
+        showSlides(slideIndex += n);
+    }
+
+    function currentSlide(n) {
+        showSlides(slideIndex = n);
+    }
+
+    function showSlides(n) {
+        if (n > slides.length) { slideIndex = 1; }
+        if (n < 1) { slideIndex = slides.length; }
+
+        for (let i = 0; i < slides.length; i++) {
+            slides[i].style.display = "none";
+        }
+
+        for (let i = 0; i < dots.length; i++) {
+            dots[i].className = dots[i].className.replace(" active", "");
+        }
+
+        slides[slideIndex - 1].style.display = "block";
+        slides[slideIndex - 1].scrollTop = 0;
+        if (dots[slideIndex - 1]) {
+            dots[slideIndex - 1].className += " active";
+        }
+        slideCounter.textContent = `${toArabicDigits(slideIndex)} / ${toArabicDigits(slides.length)}`;
+    }
+
+    // التنقل باستخدام لوحة المفاتيح
+    document.addEventListener('keydown', function(event) {
+        if (event.key === "ArrowRight") {
+            plusSlides(-1);
+        } else if (event.key === "ArrowLeft") {
+            plusSlides(1);
+        }
+    });
+
+    // وضع ملء الشاشة عند النقر المزدوج (Double Click)
+    document.addEventListener('dblclick', function() {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(err => {
+                console.log(err.message);
+            });
+        } else {
+            if (document.exitFullscreen) {
+                document.exitFullscreen();
+            }
+        }
+    });
+
+    // السحب باللمس على الأجهزة المحمولة (Touch Gestures)
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchEndX = 0;
+    let touchEndY = 0;
+
+    const slideshowBox = document.getElementById('slideshowBox');
+
+    slideshowBox.addEventListener('touchstart', function(e) {
+        touchStartX = e.changedTouches[0].screenX;
+        touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    slideshowBox.addEventListener('touchend', function(e) {
+        touchEndX = e.changedTouches[0].screenX;
+        touchEndY = e.changedTouches[0].screenY;
+        handleGesture();
+    }, { passive: true });
+
+    function handleGesture() {
+        let deltaX = touchEndX - touchStartX;
+        let deltaY = touchEndY - touchStartY;
+        if (Math.abs(deltaX) > 45 && Math.abs(deltaX) > Math.abs(deltaY)) {
+            if (deltaX > 0) {
+                plusSlides(1);
+            } else {
+                plusSlides(-1);
+            }
+        }
+    }
+</script>
+
+</body>
+</html>
