@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مسابقة سورة الأحقاف</title>
+    <style>
+        /* --- GitHub Light Theme & Fonts --- */
+        :root {
+            --bg-color: #ffffff;
+            --panel-bg: #f6f8fa;
+            --border-color: #d0d7de;
+            --text-primary: #24292f;
+            --text-secondary: #57606a;
+            --btn-primary: #2da44e;
+            --btn-primary-hover: #2c974b;
+            --btn-secondary: #f6f8fa;
+            --btn-secondary-hover: #f3f4f6;
+            --btn-secondary-border: rgba(27, 31, 36, 0.15);
+            --color-correct: #2da44e;
+            --color-wrong: #cf222e;
+            --color-ayah-bg: #f0f8ff;
+            --color-ayah-border: #0969da;
+            --link-color: #0969da;
+        }
+
+        /* Same Font Stack as GitHub */
+        * {
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+        }
+
+        /* Header & Tabs */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        .tab-btn {
+            background-color: transparent;
+            color: var(--text-secondary);
+            border: 1px solid transparent;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .tab-btn.active {
+            background-color: var(--bg-color);
+            border-color: var(--border-color);
+            color: var(--text-primary);
+            box-shadow: 0 1px 0 rgba(27,31,36,0.04);
+        }
+
+        .tab-btn:hover:not(.active) {
+            background-color: rgba(208, 215, 222, 0.32);
+        }
+
+        /* Main Panels */
+        .panel {
+            background-color: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 30px;
+            box-shadow: 0 3px 6px rgba(140, 149, 159, 0.15);
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Buttons & Options */
+        button {
+            cursor: pointer;
+        }
+        
+        .btn-large {
+            background-color: var(--btn-primary);
+            color: #fff;
+            border: 1px solid rgba(27, 31, 36, 0.15);
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 1.1em;
+            font-weight: 500;
+            display: block;
+            margin: 20px auto 0;
+            transition: 0.2s;
+        }
+
+        .btn-large:hover {
+            background-color: var(--btn-primary-hover);
+        }
+
+        /* Reading Feature Button */
+        .btn-read {
+            background-color: var(--btn-secondary);
+            color: var(--link-color);
+            border: 1px solid var(--btn-secondary-border);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.9em;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+        }
+
+        .btn-read:hover {
+            background-color: var(--btn-secondary-hover);
+            border-color: var(--text-secondary);
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .option-btn {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: 6px;
+            font-size: 1.1em;
+            text-align: right;
+            transition: 0.2s;
+            font-weight: 500;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background-color: var(--btn-secondary-hover);
+            border-color: var(--text-secondary);
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        .option-correct {
+            background-color: var(--color-correct) !important;
+            border-color: rgba(27, 31, 36, 0.15) !important;
+            color: #fff !important;
+        }
+
+        .option-wrong {
+            background-color: var(--color-wrong) !important;
+            border-color: rgba(27, 31, 36, 0.15) !important;
+            color: #fff !important;
+        }
+
+        /* Feedbacks & Ayah */
+        .feedback {
+            margin-top: 20px;
+            font-size: 1.2em;
+            text-align: center;
+            font-weight: 600;
+            display: none;
+        }
+
+        .feedback.cheer { color: var(--color-correct); display: block; animation: bounce 0.5s; }
+        .feedback.oops { color: var(--color-wrong); display: block; }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .ayah-box {
+            background-color: var(--color-ayah-bg);
+            border-right: 4px solid var(--color-ayah-border);
+            padding: 15px 20px;
+            margin-top: 20px;
+            border-radius: 6px;
+            font-size: 1.2em;
+            color: var(--text-primary);
+            display: none;
+        }
+
+        /* Utilities */
+        .text-center { text-align: center; }
+        .text-secondary { color: var(--text-secondary); }
+        .mt-3 { margin-top: 20px; }
+        .mb-2 { margin-bottom: 15px; }
+        
+        .level-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 2em;
+            font-size: 0.85em;
+            font-weight: 500;
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        .header-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        /* Slides Controls */
+        .slider-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-top: 30px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+        }
+
+        .slider-controls button {
+            background-color: var(--btn-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--btn-secondary-border);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 500;
+            flex-shrink: 0;
+        }
+        .slider-controls button:hover {
+            background-color: var(--btn-secondary-hover);
+        }
+
+        .slide-answer {
+            background-color: var(--color-correct);
+            padding: 12px;
+            border-radius: 6px;
+            color: #fff;
+            margin: 15px 0;
+            font-size: 1.1em;
+            font-weight: 500;
+        }
+        /* النقاط (Dots) لشاشة المراجعة */
+        .dots-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+        .dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            cursor: pointer;
+            opacity: 0.3;
+            transition: all 0.2s;
+        }
+        .dot:hover {
+            opacity: 0.8;
+            transform: scale(1.2);
+        }
+        .dot.active {
+            opacity: 1;
+            transform: scale(1.4);
+            border: 2px solid #000;
+        }
+        /* ألوان النقاط حسب الصعوبة */
+        .dot-easy { background-color: #2da44e; } /* أخضر للسهل */
+        .dot-medium { background-color: #d4a72c; } /* أصفر/برتقالي للمتوسط */
+        .dot-hard { background-color: #cf222e; } /* أحمر للصعب */
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>📖 مَسَابَقَةُ سُورَةِ الْأَحْقَافِ</h1>
+        <div class="tabs">
+            <button class="tab-btn active" id="btn-tab-quiz" onclick="switchTab('quiz')">المسابقة (20 سؤال)</button>
+            <button class="tab-btn" id="btn-tab-revision" onclick="switchTab('revision')">المراجعة (شرائح)</button>
+        </div>
+    </div>
+
+    <!-- Tab 1: Quiz -->
+    <div id="tab-quiz" class="panel active">
+        <!-- Start Screen -->
+        <div id="quiz-start" class="text-center">
+            <h2>مَرْحَباً بِكَ فِي مُسَابَقَةِ سُورَةِ الْأَحْقَافِ</h2>
+            <p class="text-secondary mt-3">تَتَكَوَّنُ الْمُسَابَقَةُ مِنْ 20 سُؤَالاً مُخْتَارَةً عَشْوَائِيّاً (مِنْ كُلِّ مُسْتَوَيَاتِ الصُّعُوبَةِ) مِنْ أَصْلِ 30 سُؤَالاً.</p>
+            <button class="btn-large" onclick="startQuiz()">ابْدَأِ الْمُسَابَقَةَ الْآنَ</button>
+        </div>
+
+        <!-- Question Screen -->
+        <div id="quiz-question" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span id="q-counter" class="text-secondary">السؤال 1 من 20</span>
+                <span id="q-level" class="level-badge">مستوى</span>
+            </div>
+            <h2 id="q-text" class="mt-3">نص السؤال</h2>
+            <div id="q-options" class="options-grid">
+                <!-- Options will be generated here -->
+            </div>
+            <div id="q-feedback" class="feedback"></div>
+            <div id="q-ayah" class="ayah-box"></div>
+            <button id="btn-next" class="btn-large" style="display: none;" onclick="nextQuestion()">السُّؤَالُ التَّالِي</button>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="quiz-result" class="text-center" style="display: none;">
+            <h2>انْتَهَتِ الْمُسَابَقَةُ! 🎉</h2>
+            <h1 style="font-size: 4em; color: var(--color-correct); margin: 20px 0;" id="final-score">20 / 20</h1>
+            <p id="score-msg" style="font-size: 1.2em;"></p>
+            <button class="btn-large" onclick="startQuiz()">إِعَادَةُ الْمُسَابَقَةِ</button>
+        </div>
+    </div>
+
+    <!-- Tab 2: Revision Slides -->
+    <div id="tab-revision" class="panel">
+        <div style="text-align: center; margin-bottom: 20px;">
+            <span id="slide-counter" class="text-secondary">الشريحة 1 من 30</span>
+            <span id="slide-level" class="level-badge" style="margin-right: 15px;">مستوى</span>
+        </div>
+        <h2 id="slide-q-text">نص السؤال</h2>
+        <div class="slide-answer" id="slide-a-text">الإجابة الصحيحة</div>
+        <div class="ayah-box" id="slide-ayah" style="display: block;">الآية / التفسير</div>
+        
+        <div class="slider-controls">
+            <button onclick="prevSlide()">السَّابِقُ</button>
+            <div id="slide-dots" class="dots-container"></div>
+            <button onclick="nextSlide()">التَّالِي</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 30 Questions covering Surah Al-Ahqaf verses and Tafsir with full Tashkeel
+    const allQuestions = [
+        // Level 1: سهل (Easy) - 10 Questions
+        {
+            level: "سَهْل",
+            q: "مَا مَعْنَى اسْمِ السُّورَةِ «الْأَحْقَافِ»؟",
+            options: ["الْجِبَالُ مِنَ الرَّمْلِ", "الْأَوْدِيَةُ الْعَمِيقَةُ", "الْقُصُورُ الْمُشَيَّدَةُ", "الْبِحَارُ الْمُحِيطَةُ"],
+            correct: 0,
+            ayah: "﴿وَاذْكُرْ أَخَا عَادٍ إِذْ أَنذَرَ قَوْمَهُ بِالْأَحْقَافِ﴾ [الأحقاف: 21]؛ الْأَحْقَافُ جَمْعُ حِقْفٍ، وَهُوَ الْجَبَلُ مِنَ الرَّمْلِ."
+        },
+        {
+            level: "سَهْل",
+            q: "مَنْ هُوَ النَّبِيُّ الْمَقْصُودُ بِقَوْلِهِ تَعَالَى: ﴿وَاذْكُرْ أَخَا عَادٍ﴾؟",
+            options: ["هُودٌ عَلَيْهِ السَّلَامُ", "صَالِحٌ عَلَيْهِ السَّلَامُ", "شُعَيْبٌ عَلَيْهِ السَّلَامُ", "نُوحٌ عَلَيْهِ السَّلَامُ"],
+            correct: 0,
+            ayah: "﴿وَاذْكُرْ أَخَا عَادٍ إِذْ أَنذَرَ قَوْمَهُ بِالْأَحْقَافِ﴾ [الأحقاف: 21]، وَهُوَ نَبِيُّ اللَّهِ هُودٌ عَلَيْهِ السَّلَامُ الَّذِي أُرْسِلَ إِلَى قَوْمِ عَادٍ."
+        },
+        {
+            level: "سَهْل",
+            q: "بِأَيِّ شَيْءٍ أَهْلَكَ اللَّهُ قَوْمَ عَادٍ فِي سُورَةِ الْأَحْقَافِ؟",
+            options: ["بِرِيحٍ فِيهَا عَذَابٌ أَلِيمٌ دَمَّرَتْ كُلَّ شَيْءٍ", "بِالطُّوفَانِ وَالْغَرَقِ", "بِحِجَارَةٍ مِنْ سِجِّيلٍ", "بِالْخَسْفِ فِي الْأَرْضِ"],
+            correct: 0,
+            ayah: "﴿بَلْ هُوَ مَا اسْتَعْجَلْتُم بِهِ ۖ رِيحٌ فِيهَا عَذَابٌ أَلِيمٌ * تُدَمِّرُ كُلَّ شَيْءٍ بِأَمْرِ رَبِّهَا﴾ [الأحقاف: 24-25]"
+        },
+        {
+            level: "سَهْل",
+            q: "مَاذَا ظَنَّ قَوْمُ عَادٍ عِنْدَمَا رَأَوُا الْعَذَابَ مُقْبِلاً نَحْوَ أَوْدِيَتِهِمْ؟",
+            options: ["ظَنُّوهُ سَحَاباً عَارِضاً يَحْمِلُ الْمَطَرَ لَهُمْ", "ظَنُّوهُ جَيْشاً قَادِماً لِحَرْبِهِمْ", "ظَنُّوهُ قَافِلَةً تِجَارِيَّةً", "ظَنُّوهُ دُخَاناً مِنْ بُرْكَانٍ"],
+            correct: 0,
+            ayah: "﴿فَلَمَّا رَأَوْهُ عَارِضًا مُّسْتَقْبِلَ أَوْدِيَتِهِمْ قَالُوا هَٰذَا عَارِضٌ مُّمْطِرُنَا﴾ [الأحقاف: 24]"
+        },
+        {
+            level: "سَهْل",
+            q: "مَنْ هُمُ الَّذِينَ صَرَفَهُمُ اللَّهُ إِلَى النَّبِيِّ ﷺ لِيَسْتَمِعُوا الْقُرْآنَ فِي أَوَاخِرِ السُّورَةِ؟",
+            options: ["نَفَرٌ مِنَ الْجِنِّ", "وَفْدٌ مِنْ نَجْرَانَ", "مَلَائِكَةٌ مِنَ السَّمَاءِ", "رَهْطٌ مِنْ بَنِي إِسْرَائِيلَ"],
+            correct: 0,
+            ayah: "﴿وَإِذْ صَرَفْنَا إِلَيْكَ نَفَرًا مِّنَ الْجِنِّ يَسْتَمِعُونَ الْقُرْآنَ فَلَمَّا حَضَرُوهُ قَالُوا أَنصِتُوا﴾ [الأحقاف: 29]"
+        },
+        {
+            level: "سَهْل",
+            q: "بِمَاذَا وَصَّى اللَّهُ الْإِنْسَانَ تِجَاهَ وَالِدَيْهِ فِي سُورَةِ الْأَحْقَافِ؟",
+            options: ["بِالْإِحْسَانِ إِلَيْهِمَا وَشُكْرِ نِعْمَةِ اللَّهِ عَلَيْهِ وَعَلَيْهِمَا", "بِتَرْكِهِمَا إِذَا بَلَغَ الْأَرْبَعِينَ", "بِإِعْطَائِهِمَا نِصْفَ مَالِهِ فَقَطْ", "بِالسَّفَرِ مَعَهُمَا إِلَى مَكَّةَ"],
+            correct: 0,
+            ayah: "﴿وَوَصَّيْنَا الْإِنسَانَ بِوَالِدَيْهِ إِحْسَانًا ۖ حَمَلَتْهُ أُمُّهُ كُرْهًا وَوَضَعَتْهُ كُرْهًا﴾ [الأحقاف: 15]"
+        },
+        {
+            level: "سَهْل",
+            q: "مَا الْعُمُرُ الَّذِي ذُكِرَ فِي دُعَاءِ الْعَبْدِ الصَّالِحِ بِسُورَةِ الْأَحْقَافِ عِنْدَ اكْتِمَالِ رُشْدِهِ؟",
+            options: ["أَرْبَعُونَ سَنَةً", "ثَلَاثُونَ سَنَةً", "خَمْسُونَ سَنَةً", "سِتُّونَ سَنَةً"],
+            correct: 0,
+            ayah: "﴿حَتَّىٰ إِذَا بَلَغَ أَشُدَّهُ وَبَلَغَ أَرْبَعِينَ سَنَةً قَالَ رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ﴾ [الأحقاف: 15]"
+        },
+        {
+            level: "سَهْل",
+            q: "بِمَاذَا خُتِمَ وَصْفُ الْمُؤْمِنِينَ الَّذِينَ قَالُوا «رَبُّنَا اللَّهُ ثُمَّ اسْتَقَامُوا»؟",
+            options: ["فَلَا خَوْفٌ عَلَيْهِمْ وَلَا هُمْ يَحْزَنُونَ", "فَأُولَئِكَ هُمُ الْمُفْلِحُونَ", "لَهُمْ دَرَجَاتٌ فِي الدُّنْيَا", "أُولَئِكَ هُمُ السَّابِقُونَ"],
+            correct: 0,
+            ayah: "﴿إِنَّ الَّذِينَ قَالُوا رَبُّنَا اللَّهُ ثُمَّ اسْتَقَامُوا فَلَا خَوْفٌ عَلَيْهِمْ وَلَا هُمْ يَحْزَنُونَ﴾ [الأحقاف: 13]"
+        },
+        {
+            level: "سَهْل",
+            q: "بِمَاذَا وَصَفَ الْكَافِرُونَ آيَاتِ اللَّهِ الْبَيِّنَاتِ عِنْدَمَا تُتْلَى عَلَيْهِمْ فِي بِدَايَةِ السُّورَةِ؟",
+            options: ["هَٰذَا سِحْرٌ مُبِينٌ", "هَٰذَا شِعْرٌ بَلِيغٌ", "هَٰذَا قَوْلُ الْكُهَّانِ", "هَٰذَا مِثْلُ التَّوْرَاةِ"],
+            correct: 0,
+            ayah: "﴿وَإِذَا تُتْلَىٰ عَلَيْهِمْ آيَاتُنَا بَيِّنَاتٍ قَالَ الَّذِينَ كَفَرُوا لِلْحَقِّ لَمَّا جَاءَهُمْ هَٰذَا سِحْرٌ مُّبِينٌ﴾ [الأحقاف: 7]"
+        },
+        {
+            level: "سَهْل",
+            q: "مَا الْأَمْرُ الَّذِي وُجِّهَ لِلنَّبِيِّ ﷺ فِي الْآيَةِ الْأَخِيرَةِ مِنْ سُورَةِ الْأَحْقَافِ؟",
+            options: ["الصَّبْرُ كَمَا صَبَرَ أُولُو الْعَزْمِ مِنَ الرُّسُلِ وَعَدَمُ الِاسْتِعْجَالِ", "الْهِجْرَةُ إِلَى الْيَمَنِ فَوْراً", "الْإِعْرَاضُ عَنْ تِلَاوَةِ الْقُرْآنِ", "قِتَالُ الْمُشْرِكِينَ فِي الْأَشْهُرِ الْحُرُمِ"],
+            correct: 0,
+            ayah: "﴿فَاصْبِرْ كَمَا صَبَرَ أُولُو الْعَزْمِ مِنَ الرُّسُلِ وَلَا تَسْتَعْجِل لَّهُمْ﴾ [الأحقاف: 35]"
+        },
+
+        // Level 2: متوسط (Medium) - 10 Questions
+        {
+            level: "مُتَوَسِّط",
+            q: "مَنْ هُوَ الصَّحَابِيُّ الَّذِي نَزَلَتْ فِيهِ الْآيَةُ: ﴿وَشَهِدَ شَاهِدٌ مِّن بَنِي إِسْرَائِيلَ عَلَىٰ مِثْلِهِ فَآمَنَ﴾ كَمَا ثَبَتَ فِي الصَّحِيحِ؟",
+            options: ["عَبْدُ اللَّهِ بْنُ سَلَامٍ رَضِيَ اللَّهُ عَنْهُ", "سَلْمَانُ الْفَارِسِيُّ رَضِيَ اللَّهُ عَنْهُ", "وَرَقَةُ بْنُ نَوْفَلٍ", "تَمِيمٌ الدَّارِيُّ رَضِيَ اللَّهُ عَنْهُ"],
+            correct: 0,
+            ayah: "رَوَى مَالِكٌ وَالْبُخَارِيُّ وَمُسْلِمٌ عَنْ سَعْدِ بْنِ أَبِي وَقَّاصٍ أَنَّهُ قَالَ: نَزَلَتْ ﴿وَشَهِدَ شَاهِدٌ مِّن بَنِي إِسْرَائِيلَ عَلَىٰ مِثْلِهِ﴾ [الأحقاف: 10] فِي عَبْدِ اللَّهِ بْنِ سَلَامٍ."
+        },
+        {
+            level: "مُتَوَسِّط",
+            q: "كَمْ مُدَّةُ الْحَمْلِ وَالْفِصَالِ (الرَّضَاعَةِ) مَعاً كَمَا ذُكِرَتْ فِي سُورَةِ الْأَحْقَافِ؟",
+            options: ["ثَلَاثُونَ شَهْراً", "أَرْبَعَةٌ وَعِشْرُونَ شَهْراً", "سِتَّةٌ وَثَلَاثُونَ شَهْراً", "تِسْعَةُ أَشْهُرٍ"],
+            correct: 0,
+            ayah: "﴿وَحَمْلُهُ وَفِصَالُهُ ثَلَاثُونَ شَهْرًا﴾ [الأحقاف: 15]"
+        },
+        {
+            level: "مُتَوَسِّط",
+            q: "مَا الَّذِي اسْتَنْبَطَهُ عَلِيُّ بْنُ أَبِي طَالِبٍ رَضِيَ اللَّهُ عَنْهُ مِنْ جَمْعِ آيَةِ الْأَحْقَافِ مَعَ آيَةِ ﴿وَفِصَالُهُ فِي عَامَيْنِ﴾؟",
+            options: ["أَنَّ أَقَلَّ مُدَّةِ الْحَمْلِ سِتَّةُ أَشْهُرٍ", "أَنَّ أَقَلَّ مُدَّةِ الرَّضَاعَةِ سَنَةٌ وَاحِدَةٌ", "أَنَّ أَكْثَرَ مُدَّةِ الْحَمْلِ عَامَانِ", "أَنَّ الرَّضَاعَةَ تَجِبُ ثَلَاثِينَ شَهْراً كَامِلَةً"],
+            correct: 0,
+            ayah: "طَرَحَ عَلِيٌّ رَضِيَ اللَّهُ عَنْهُ مُدَّةَ الْفِصَالِ (عَامَيْنِ = ٢٤ شَهْراً) مِنْ ﴿ثَلَاثُونَ شَهْرًا﴾ [الأحقاف: 15]، فَبَقِيَ سِتَّةُ أَشْهُرٍ أَقَلُّ مُدَّةِ الْحَمْلِ."
+        },
+        {
+            level: "مُتَوَسِّط",
+            q: "مَا مَعْنَى قَوْلِهِ تَعَالَى: ﴿قُلْ مَا كُنتُ بِدْعًا مِّنَ الرُّسُلِ﴾؟",
+            options: ["لَسْتُ بِأَوَّلِ رَسُولٍ بُعِثَ إِلَى النَّاسِ بَلْ قَدْ جَاءَتِ الرُّسُلُ مِنْ قَبْلِي", "لَسْتُ أَبْتَدِعُ فِي الدِّينِ شَيْئاً مِنْ عِنْدِي", "لَسْتُ رَسُولاً مُخْتَلِفاً فِي الصُّورَةِ عَنِ الْبَشَرِ", "لَسْتُ قَادِراً عَلَى الْإِتْيَانِ بِالْمُعْجِزَاتِ"],
+            correct: 0,
+            ayah: "﴿قُلْ مَا كُنتُ بِدْعًا مِّنَ الرُّسُلِ﴾ [الأحقاف: 9]؛ قَالَ ابْنُ عَبَّاسٍ وَمُجَاهِدٌ: مَا أَنَا بِأَوَّلِ رَسُولٍ بُعِثَ إِلَى النَّاسِ."
+        },
+        {
+            level: "مُتَوَسِّط",
+            q: "بِمَاذَا تَعَلَّلَ الْمُشْرِكُونَ حِينَ رَأَوُا الضُّعَفَاءَ وَالْمَسَاكِينَ يُؤْمِنُونَ بِالْقُرْآنِ قَبْلَهُمْ؟",
+            options: ["قَالُوا: لَوْ كَانَ خَيْراً مَا سَبَقُونَا إِلَيْهِ", "قَالُوا: إِنَّمَا آمَنُوا طَلَباً لِلْمَالِ", "قَالُوا: هُمْ أَعْلَمُ مِنَّا بِالْكُتُبِ السَّابِقَةِ", "قَالُوا: سَنُؤْمِنُ بَعْدَهُمْ بِقَلِيلٍ"],
+            correct: 0,
+            ayah: "﴿وَقَالَ الَّذِينَ كَفَرُوا لِلَّذِينَ آمَنُوا لَوْ كَانَ خَيْرًا مَّا سَبَقُونَا إِلَيْهِ﴾ [الأحقاف: 11]"
+        },
+        {
+            level: "مُتَوَسِّط",
+            q: "مَا حَالُ الْآلِهَةِ الَّتِي عَبَدَهَا الْمُشْرِكُونَ مِنْ دُونِ اللَّهِ يَوْمَ الْقِيَامَةِ كَمَا ذُكِرَ فِي أَوَائِلِ السُّورَةِ؟",
+            options: ["يَكُونُونَ لَهُمْ أَعْدَاءً وَيَكْفُرُونَ بِعِبَادَتِهِمْ", "يَشْفَعُونَ لَهُمْ عِنْدَ اللَّهِ", "يَغِيبُونَ عَنِ الْحَشْرِ وَلَا يَظْهَرُونَ", "يَعْتَذِرُونَ لَهُمْ وَيُنْجُونَهُمْ مِنَ النَّارِ"],
+            correct: 0,
+            ayah: "﴿وَإِذَا حُشِرَ النَّاسُ كَانُوا لَهُمْ أَعْدَاءً وَكَانُوا بِعِبَادَتِهِمْ كَافِرِينَ﴾ [الأحقاف: 6]"
+        },
+        {
+            level: "مُتَوَسِّط",
+            q: "كَيْفَ تَحَدَّى الْقُرْآنُ الْمُشْرِكِينَ فِي عِبَادَتِهِمْ لِغَيْرِ اللَّهِ فِي الْآيَةِ الرَّابِعَةِ؟",
+            options: ["طَلَبَ مِنْهُمْ دَلِيلاً مَنْقُولاً (كِتَاباً) أَوْ عَقْلِيّاً وَأَنْ يُرُوهُ مَاذَا خَلَقُوا مِنَ الْأَرْضِ", "طَلَبَ مِنْهُمْ أَنْ يَأْتُوا بِجَيْشٍ يُقَاتِلُ الْمُسْلِمِينَ", "طَلَبَ مِنْهُمْ تَرْكَ مَكَّةَ وَالْهِجْرَةَ", "طَلَبَ مِنْهُمْ هَدْمَ الْأَصْنَامِ فَوْراً"],
+            correct: 0,
+            ayah: "﴿قُلْ أَرَأَيْتُم مَّا تَدْعُونَ مِن دُونِ اللَّهِ أَرُونِي مَاذَا خَلَقُوا مِنَ الْأَرْضِ أَمْ لَهُمْ شِرْكٌ فِي السَّمَاوَاتِ ۖ ائْتُونِي بِكِتَابٍ مِّن قَبْلِ هَٰذَا أَوْ أَثَارَةٍ مِّنْ عِلْمٍ﴾ [الأحقاف: 4]"
+        },
+        {
+            level: "مُتَوَسِّط",
+            q: "بِمَاذَا يُوَبَّخُ الَّذِينَ كَفَرُوا عِنْدَمَا يُعْرَضُونَ عَلَى النَّارِ فِي الْآيَةِ الْعِشْرِينَ؟",
+            options: ["أَذْهَبْتُمْ طَيِّبَاتِكُمْ فِي حَيَاتِكُمُ الدُّنْيَا وَاسْتَمْتَعْتُمْ بِهَا", "لِمَاذَا لَمْ تَبْنُوا الْمَسَاجِدَ فِي قُرَاكُمْ", "أَيْنَ أَمْوَالُكُمُ الَّتِي أَنْفَقْتُمُوهَا فِي التِّجَارَةِ", "مَا غَرَّكُمْ بِرَبِّكُمُ الْكَرِيمِ فِي الْآخِرَةِ"],
+            correct: 0,
+            ayah: "﴿وَيَوْمَ يُعْرَضُ الَّذِينَ كَفَرُوا عَلَى النَّارِ أَذْهَبْتُمْ طَيِّبَاتِكُمْ فِي حَيَاتِكُمُ الدُّنْيَا وَاسْتَمْتَعْتُمْ بِهَا فَالْيَوْمَ تُجْزَوْنَ عَذَابَ الْهُونِ﴾ [الأحقاف: 20]"
+        },
+        {
+            level: "مُتَوَسِّط",
+            q: "مَا الَّذِي قَالَهُ الْجِنُّ لِقَوْمِهِمْ بَعْدَ سَمَاعِهِمُ الْقُرْآنَ عَنْ تَوْقِيتِ نُزُولِهِ؟",
+            options: ["إِنَّا سَمِعْنَا كِتَاباً أُنْزِلَ مِنْ بَعْدِ مُوسَىٰ", "إِنَّا سَمِعْنَا كِتَاباً أُنْزِلَ قَبْلَ إِبْرَاهِيمَ", "إِنَّا سَمِعْنَا كِتَاباً لَمْ يُسْبَقْ بِمِثْلِهِ لِبَشَرٍ", "إِنَّا سَمِعْنَا كِتَاباً نَزَلَ عَلَى دَاوُدَ"],
+            correct: 0,
+            ayah: "﴿قَالُوا يَا قَوْمَنَا إِنَّا سَمِعْنَا كِتَابًا أُنزِلَ مِن بَعْدِ مُوسَىٰ مُصَدِّقًا لِّمَا بَيْنَ يَدَيْهِ﴾ [الأحقاف: 30]"
+        },
+        {
+            level: "مُتَوَسِّط",
+            q: "كَيْفَ اسْتَدَلَّتِ السُّورَةُ فِي خِتَامِهَا عَلَى قُدْرَةِ اللَّهِ عَلَى إِحْيَاءِ الْمَوْتَى؟",
+            options: ["بِأَنَّ الَّذِي خَلَقَ السَّمَاوَاتِ وَالْأَرْضَ وَلَمْ يَعْيَ بِخَلْقِهِنَّ قَادِرٌ عَلَى إِحْيَاءِ الْمَوْتَى", "بِقِصَّةِ إِحْيَاءِ الطُّيُورِ لِإِبْرَاهِيمَ عَلَيْهِ السَّلَامُ", "بِنُزُولِ الْمَطَرِ عَلَى الْأَرْضِ الْمَيْتَةِ فَقَطْ", "بِقِصَّةِ أَصْحَابِ الْكَهْفِ بَعْدَ بَعْثِهِمْ"],
+            correct: 0,
+            ayah: "﴿أَوَلَمْ يَرَوْا أَنَّ اللَّهَ الَّذِي خَلَقَ السَّمَاوَاتِ وَالْأَرْضَ وَلَمْ يَعْيَ بِخَلْقِهِنَّ بِقَادِرٍ عَلَىٰ أَن يُحْيِيَ الْمَوْتَىٰ ۚ بَلَىٰ إِنَّهُ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ﴾ [الأحقاف: 33]"
+        },
+
+        // Level 3: صعب (Hard) - 10 Questions
+        {
+            level: "صَعْب",
+            q: "مَا مَعْنَى كَلِمَةِ (أَثَارَةٍ مِّنْ عِلْمٍ) فِي قَوْلِهِ تَعَالَى: ﴿ائْتُونِي بِكِتَابٍ مِّن قَبْلِ هَٰذَا أَوْ أَثَارَةٍ مِّنْ عِلْمٍ﴾؟",
+            options: ["بَقِيَّةٍ مِنْ عِلْمٍ مَأْثُورٍ وَدَلِيلٍ بَيِّنٍ", "رُؤْيَا مَنَامِيَّةٍ صَادِقَةٍ", "كَثْرَةٍ مِنَ الْمَالِ وَالْوَلَدِ", "مُعْجِزَةٍ خَارِقَةٍ فِي السَّمَاءِ"],
+            correct: 0,
+            ayah: "قَالَ ابْنُ كَثِيرٍ: ﴿أَوْ أَثَارَةٍ مِّنْ عِلْمٍ﴾ [الأحقاف: 4] أَيْ دَلِيلٍ بَيِّنٍ، وَقَالَ أَبُو بَكْرِ بْنُ عَيَّاشٍ: أَوْ بَقِيَّةٍ مِنْ عِلْمٍ، وَقَالَ مُجَاهِدٌ: أَوْ أَحَدٍ يَأْثُرُ عِلْماً."
+        },
+        {
+            level: "صَعْب",
+            q: "مَا مَعْنَى قَوْلِهِ تَعَالَى: ﴿أَجِئْتَنَا لِتَأْفِكَنَا عَنْ آلِهَتِنَا﴾؟",
+            options: ["لِتَصُدَّنَا وَتَصْرِفَنَا عَنْ عِبَادَةِ آلِهَتِنَا", "لِتُقَاتِلَنَا عَلَى آلِهَتِنَا", "لِتَسْرِقَ أَمْوَالَ آلِهَتِنَا", "لِتَكْسِرَ مَعَابِدَ آلِهَتِنَا"],
+            correct: 0,
+            ayah: "﴿قَالُوا أَجِئْتَنَا لِتَأْفِكَنَا عَنْ آلِهَتِنَا﴾ [الأحقاف: 22]؛ أَيْ لِتَصُدَّنَا وَتَصْرِفَنَا عَنْهَا."
+        },
+        {
+            level: "صَعْب",
+            q: "مَا الْمَقْصُودُ بِكَلِمَةِ (أَوْزِعْنِي) فِي الدُّعَاءِ: ﴿رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ﴾؟",
+            options: ["أَلْهِمْنِي وَوَفِّقْنِي", "ارْزُقْنِي وَوَسِّعْ عَلَيَّ", "احْفَظْنِي وَعَافِنِي", "زِدْنِي عِلْماً وَحِلْماً"],
+            correct: 0,
+            ayah: "﴿قَالَ رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ﴾ [الأحقاف: 15]؛ قَالَ ابْنُ كَثِيرٍ: أَيْ أَلْهِمْنِي أَنْ أَشْكُرَ نِعْمَتَكَ."
+        },
+        {
+            level: "صَعْب",
+            q: "مَا الْمَعْنَى الصَّحِيحُ لِقَوْلِهِ تَعَالَى: ﴿وَمَا أَدْرِي مَا يُفْعَلُ بِي وَلَا بِكُمْ﴾ كَمَا رَجَّحَهُ الْحَسَنُ الْبَصْرِيُّ وَابْنُ كَثِيرٍ؟",
+            options: ["لَا أَدْرِي مَا يُفْعَلُ بِي وَلَا بِكُمْ فِي الدُّنْيَا (مِنْ إِخْرَاجٍ أَوْ قَتْلٍ أَوْ عَذَابٍ)، مَعَ جَزْمِهِ ﷺ بِالْجَنَّةِ فِي الْآخِرَةِ", "أَنَّهُ ﷺ لَمْ يَكُنْ يَعْلَمُ بِوُجُودِ الْبَعْثِ وَالْجَنَّةِ", "أَنَّهُ ﷺ نَهَى عَنِ الدُّعَاءِ لِلْمُؤْمِنِينَ", "أَنَّهُ لَمْ يُؤْمَرْ بِإِبْلَاغِ الدَّعْوَةِ لِقُرَيْشٍ"],
+            correct: 0,
+            ayah: "قَالَ الْحَسَنُ الْبَصْرِيُّ فِي ﴿وَمَا أَدْرِي مَا يُفْعَلُ بِي وَلَا بِكُمْ﴾ [الأحقاف: 9]: أَمَّا فِي الْآخِرَةِ فَقَدْ عَلِمَ أَنَّهُ فِي الْجَنَّةِ، وَلَكِنْ لَا يَدْرِي مَا يُفْعَلُ بِهِ وَبِهِمْ فِي الدُّنْيَا."
+        },
+        {
+            level: "صَعْب",
+            q: "لِمَاذَا قَالَ الْجِنُّ ﴿كِتَابًا أُنزِلَ مِن بَعْدِ مُوسَىٰ﴾ وَلَمْ يَذْكُرُوا عِيسَى عَلَيْهِ السَّلَامُ فِي سُورَةِ الْأَحْقَافِ؟",
+            options: ["لِأَنَّ التَّوْرَاةَ هِيَ الْأَصْلُ وَالْعُمْدَةُ، وَكَانَ الْإِنْجِيلُ كَالْمُتَمِّمِ لِشَرِيعَةِ التَّوْرَاةِ", "لِأَنَّ الْجِنَّ لَمْ يَسْمَعُوا بِعِيسَى عَلَيْهِ السَّلَامُ قَطُّ", "لِأَنَّ الْإِنْجِيلَ نَزَلَ بَعْدَ الْقُرْآنِ", "لِأَنَّ عِيسَى عَلَيْهِ السَّلَامُ أُرْسِلَ لِلْجِنِّ فَقَطْ"],
+            correct: 0,
+            ayah: "ذَكَرَ ابْنُ كَثِيرٍ فِي تَفْسِيرِ ﴿أُنزِلَ مِن بَعْدِ مُوسَىٰ﴾ [الأحقاف: 30]: لِأَنَّ الْإِنْجِيلَ كَالْمُتَمِّمِ لِشَرِيعَةِ التَّوْرَاةِ، فَالْعُمْدَةُ هُوَ التَّوْرَاةُ."
+        },
+        {
+            level: "صَعْب",
+            q: "مَا الْعِبَارَةُ الَّتِي كَانَ عُمَرُ بْنُ الْخَطَّابِ رَضِيَ اللَّهُ عَنْهُ يَخَافُ مِنْهَا حِينَ يَتَوَرَّعُ عَنْ كَثِيرٍ مِنْ طَيِّبَاتِ الْمَآكِلِ وَالْمَشَارِبِ؟",
+            options: ["﴿أَذْهَبْتُمْ طَيِّبَاتِكُمْ فِي حَيَاتِكُمُ الدُّنْيَا وَاسْتَمْتَعْتُم بِهَا﴾", "﴿إِنَّهُمْ كَانُوا خَاسِرِينَ﴾", "﴿فَأَصْبَحُوا لَا يُرَىٰ إِلَّا مَسَاكِنُهُمْ﴾", "﴿أُولَٰئِكَ فِي ضَلَالٍ مُّبِينٍ﴾"],
+            correct: 0,
+            ayah: "تَوَرَّعَ عُمَرُ رَضِيَ اللَّهُ عَنْهُ عَنْ كَثِيرٍ مِنَ الطَّيِّبَاتِ وَقَالَ: أَخَافُ أَنْ أَكُونَ مِنَ الَّذِينَ قَالَ اللَّهُ لَهُمْ: ﴿أَذْهَبْتُمْ طَيِّبَاتِكُمْ فِي حَيَاتِكُمُ الدُّنْيَا وَاسْتَمْتَعْتُم بِهَا﴾ [الأحقاف: 20]."
+        },
+        {
+            level: "صَعْب",
+            q: "أَيْنَ كَانَ النَّبِيُّ ﷺ يَقْرَأُ الْقُرْآنَ حِينَ اسْتَمَعَ إِلَيْهِ نَفَرُ الْجِنِّ الْمَذْكُورُونَ فِي أَوَائِلِ قِصَّتِهِمْ؟",
+            options: ["بِبَطْنِ نَخْلَةَ (فِي طَرِيقِهِ إِلَى سُوقِ عُكَاظٍ)", "فِي الْمَسْجِدِ النَّبَوِيِّ بِالْمَدِينَةِ", "فِي غَارِ ثَوْرٍ لَيْلَةَ الْهِجْرَةِ", "فِي مَيْدَانِ غَزْوَةِ بَدْرٍ"],
+            correct: 0,
+            ayah: "ثَبَتَ فِي الصَّحِيحِ عَنِ ابْنِ عَبَّاسٍ وَابْنِ مَسْعُودٍ رَضِيَ اللَّهُ عَنْهُمَا أَنَّ النَّبِيَّ ﷺ كَانَ بِبَطْنِ نَخْلَةَ يَقْرَأُ الْقُرْآنَ فِي صَلَاتِهِ حِينَ مَرَّ بِهِ نَفَرُ الْجِنِّ."
+        },
+        {
+            level: "صَعْب",
+            q: "فِي أَيِّ صَحَابِيٍّ رَدَّتْ أُمُّ الْمُؤْمِنِينَ عَائِشَةُ رَضِيَ اللَّهُ عَنْهَا عَلَى مَرْوَانَ بْنِ الْحَكَمِ عِنْدَمَا زَعَمَ أَنَّ آيَةَ ﴿وَالَّذِي قَالَ لِوَالِدَيْهِ أُفٍّ لَّكُمَا﴾ نَزَلَتْ فِيهِ؟",
+            options: ["عَبْدُ الرَّحْمَنِ بْنُ أَبِي بَكْرٍ رَضِيَ اللَّهُ عَنْهُمَا", "عَبْدُ اللَّهِ بْنُ الزُّبَيْرِ رَضِيَ اللَّهُ عَنْهُمَا", "سَعْدُ بْنُ أَبِي وَقَّاصٍ رَضِيَ اللَّهُ عَنْهُ", "عُثْمَانُ بْنُ مَظْعُونٍ رَضِيَ اللَّهُ عَنْهُ"],
+            correct: 0,
+            ayah: "قَالَتْ عَائِشَةُ رَضِيَ اللَّهُ عَنْهَا لِمَرْوَانَ حِينَ زَعَمَ أَنَّهَا فِي عَبْدِ الرَّحْمَنِ بْنِ أَبِي بَكْرٍ: «كَذَبْتَ، مَا فِيهِ نَزَلَتْ»، وَهِيَ عَامَّةٌ فِي كُلِّ عَاقٍّ مُكَذِّبٍ بِالْبَعْثِ [الأحقاف: 17]."
+        },
+        {
+            level: "صَعْب",
+            q: "مَا الْفَرْقُ فِي الْمَعْنَى بَيْنَ (دَرَجَاتِ الْجَنَّةِ) وَ(دَرَجَاتِ النَّارِ) فِي قَوْلِهِ تَعَالَى: ﴿وَلِكُلٍّ دَرَجَاتٌ مِّمَّا عَمِلُوا﴾ كَمَا ذُكِرَ فِي التَّفْسِيرِ؟",
+            options: ["دَرَجَاتُ الْجَنَّةِ تَذْهَبُ عُلُوّاً، وَدَرَجَاتُ النَّارِ تَذْهَبُ سَفَالاً", "كِلْتَاهُمَا تَذْهَبَانِ عُلُوّاً فَقَطْ", "النَّارُ طَبَقَةٌ وَاحِدَةٌ بِدُونِ تَفَاوُتٍ", "أَهْلُ النَّارِ يُحَاسَبُونَ بِأَعْمَالِهِمُ الدُّنْيَوِيَّةِ الصَّالِحَةِ فَقَطْ"],
+            correct: 0,
+            ayah: "قَالَ عَبْدُ الرَّحْمَنِ بْنُ زَيْدٍ فِي تَفْسِيرِ ﴿وَلِكُلٍّ دَرَجَاتٌ مِّمَّا عَمِلُوا﴾ [الأحقاف: 19]: دَرَجَاتُ النَّارِ تَذْهَبُ سَفَالاً، وَدَرَجَاتُ الْجَنَّةِ تَذْهَبُ عُلُوّاً."
+        },
+        {
+            level: "صَعْب",
+            q: "مَا مُدَّةُ لُبْثِ الْكَافِرِينَ فِي الدُّنْيَا كَمَا يَتَصَوَّرُونَهَا يَوْمَ يَرَوْنَ مَا يُوعَدُونَ مِنَ الْعَذَابِ؟",
+            options: ["سَاعَةً مِنْ نَهَارٍ", "يَوْماً كَامِلاً وَلَيْلَةً", "أَلْفَ سَنَةٍ مِمَّا تَعُدُّونَ", "عَشْرَ سَنَوَاتٍ"],
+            correct: 0,
+            ayah: "﴿كَأَنَّهُمْ يَوْمَ يَرَوْنَ مَا يُوعَدُونَ لَمْ يَلْبَثُوا إِلَّا سَاعَةً مِّن نَّهَارٍ ۚ بَلَاغٌ ۚ فَهَلْ يُهْلَكُ إِلَّا الْقَوْمُ الْفَاسِقُونَ﴾ [الأحقاف: 35]"
+        }
+    ];
+
+    // --- State Variables ---
+    let currentQuizQuestions = [];
+    let currentQuestionIndex = 0;
+    let score = 0;
+    let currentSlideIndex = 0;
+
+    // --- Tab Switching ---
+    function switchTab(tabId) {
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        
+        document.getElementById('tab-' + tabId).classList.add('active');
+        document.getElementById('btn-tab-' + tabId).classList.add('active');
+
+        if (tabId === 'revision') {
+            currentSlideIndex = 0;
+            generateDots();
+            renderSlide();
+        }
+    }
+
+    // --- Shuffle Utility ---
+    function shuffleArray(array) {
+        let currentIndex = array.length, randomIndex;
+        while (currentIndex !== 0) {
+            randomIndex = Math.floor(Math.random() * currentIndex);
+            currentIndex--;
+            [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+        }
+        return array;
+    }
+
+    // --- Quiz Logic ---
+    function startQuiz() {
+        document.getElementById('quiz-start').style.display = 'none';
+        document.getElementById('quiz-result').style.display = 'none';
+        document.getElementById('quiz-question').style.display = 'block';
+
+        // Filter by levels
+        let easyQ = allQuestions.filter(q => q.level === 'سَهْل');
+        let medQ = allQuestions.filter(q => q.level === 'مُتَوَسِّط');
+        let hardQ = allQuestions.filter(q => q.level === 'صَعْب');
+
+        shuffleArray(easyQ);
+        shuffleArray(medQ);
+        shuffleArray(hardQ);
+
+        // Select 20 questions (7 easy, 7 med, 6 hard)
+        currentQuizQuestions = [
+            ...easyQ.slice(0, 7),
+            ...medQ.slice(0, 7),
+            ...hardQ.slice(0, 6)
+        ];
+
+        shuffleArray(currentQuizQuestions);
+
+        currentQuestionIndex = 0;
+        score = 0;
+        renderQuestion();
+    }
+
+    function renderQuestion() {
+        const qData = currentQuizQuestions[currentQuestionIndex];
+        
+        document.getElementById('q-counter').innerText = `السؤال ${currentQuestionIndex + 1} من 20`;
+        document.getElementById('q-level').innerText = qData.level;
+        document.getElementById('q-text').innerText = qData.q;
+        
+        const optionsBox = document.getElementById('q-options');
+        optionsBox.innerHTML = '';
+
+        // Create options mapping to keep track of correct index after shuffle
+        let optionsObj = qData.options.map((opt, index) => ({ text: opt, isCorrect: index === qData.correct }));
+        shuffleArray(optionsObj);
+
+        optionsObj.forEach((opt) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.innerText = opt.text;
+            btn.onclick = () => selectOption(btn, opt.isCorrect, optionsObj);
+            optionsBox.appendChild(btn);
+        });
+
+        document.getElementById('q-feedback').className = 'feedback';
+        document.getElementById('q-ayah').style.display = 'none';
+        document.getElementById('btn-next').style.display = 'none';
+    }
+
+    function selectOption(selectedBtn, isCorrect, optionsObj) {
+        // Disable all buttons
+        const allBtns = document.querySelectorAll('.option-btn');
+        allBtns.forEach(btn => btn.disabled = true);
+
+        const feedback = document.getElementById('q-feedback');
+        const ayahBox = document.getElementById('q-ayah');
+        const nextBtn = document.getElementById('btn-next');
+
+        if (isCorrect) {
+            selectedBtn.classList.add('option-correct');
+            feedback.innerText = "أَحْسَنْتَ! إِجَابَةٌ صَحِيحَةٌ 🌟";
+            feedback.className = 'feedback cheer';
+            score++;
+        } else {
+            selectedBtn.classList.add('option-wrong');
+            feedback.innerText = "إِجَابَةٌ خَاطِئَةٌ! ❌";
+            feedback.className = 'feedback oops';
+            
+            // Highlight the correct one
+            allBtns.forEach(btn => {
+                let correctObj = optionsObj.find(o => o.text === btn.innerText);
+                if (correctObj && correctObj.isCorrect) {
+                    btn.classList.add('option-correct');
+                }
+            });
+        }
+
+        // Show Ayah/Tafsir
+        ayahBox.innerText = currentQuizQuestions[currentQuestionIndex].ayah;
+        ayahBox.style.display = 'block';
+        nextBtn.style.display = 'block';
+    }
+
+    function nextQuestion() {
+        currentQuestionIndex++;
+        if (currentQuestionIndex < currentQuizQuestions.length) {
+            renderQuestion();
+        } else {
+            showResult();
+        }
+    }
+
+    function showResult() {
+        document.getElementById('quiz-question').style.display = 'none';
+        document.getElementById('quiz-result').style.display = 'block';
+        
+        document.getElementById('final-score').innerText = `${score} / 20`;
+        
+        let msg = "";
+        if (score >= 18) msg = "مَا شَاءَ اللَّهُ! أَنْتَ مُتَمَيِّزٌ فِي حِفْظِ وَفَهْمِ السُّورَةِ. 🏆";
+        else if (score >= 12) msg = "جَيِّدٌ جِدّاً! تَسْتَحِقُّ الْمُمَارَسَةَ أَكْثَرَ. 👍";
+        else msg = "عَلَيْكَ بِمُرَاجَعَةِ السُّورَةِ، اسْتَعِنْ بِعَلَامَةِ التَّبْوِيبِ (الْمُرَاجَعَة). 📚";
+
+        document.getElementById('score-msg').innerText = msg;
+    }
+
+    // --- Slides Logic ---
+    function renderSlide() {
+        const qData = allQuestions[currentSlideIndex];
+        
+        document.getElementById('slide-counter').innerText = `الشريحة ${currentSlideIndex + 1} من ${allQuestions.length}`;
+        document.getElementById('slide-level').innerText = qData.level;
+        document.getElementById('slide-q-text').innerText = qData.q;
+        document.getElementById('slide-a-text').innerText = "الْإِجَابَةُ الصَّحِيحَةُ: " + qData.options[qData.correct];
+        document.getElementById('slide-ayah').innerText = qData.ayah;
+        const dots = document.querySelectorAll('.dot');
+        if (dots.length > 0) {
+            dots.forEach((dot, idx) => {
+                if (idx === currentSlideIndex) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+    }
+
+    function nextSlide() {
+        if (currentSlideIndex < allQuestions.length - 1) {
+            currentSlideIndex++;
+            renderSlide();
+        }
+    }
+
+    function prevSlide() {
+        if (currentSlideIndex > 0) {
+            currentSlideIndex--;
+            renderSlide();
+        }
+    }
+
+    function generateDots() {
+        const dotsContainer = document.getElementById('slide-dots');
+        if (dotsContainer.innerHTML !== '') return; // تم إنشاؤها مسبقاً
+        
+        allQuestions.forEach((q, index) => {
+            const dot = document.createElement('div');
+            dot.classList.add('dot');
+            
+            // تحديد اللون حسب المستوى
+            if (q.level === "سَهْل") dot.classList.add('dot-easy');
+            else if (q.level === "مُتَوَسِّط") dot.classList.add('dot-medium');
+            else if (q.level === "صَعْب") dot.classList.add('dot-hard');
+            
+            dot.onclick = () => {
+                currentSlideIndex = index;
+                renderSlide();
+            };
+            dotsContainer.appendChild(dot);
+        });
+    }
+
+</script>
+
+</body>
+</html>
