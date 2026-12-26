@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مُسَابَقَةُ رَمَضَانَ ١٤٤٨ هـ • بَوَّابَةُ الِاسْتِعْدَادِ وَالْمُرَاجَعَةِ (Arresalah e.V.)</title>
+  <title>مُسَابَقَةُ رَمَضَانَ ١٤٤٨ هـ • Ramadan-Wettbewerb (Arresalah e.V.)</title>
 
   <!-- تَحْمِيلُ مَكْتَبَةِ Tailwind CSS لِلتَّنْسِيقِ الْمُتَجَاوِبِ -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- تَحْمِيلُ الْخُطُوطِ الْعَرَبِيَّةِ الْأَصِيلَةِ (Amiri لِلْعَنَاوِينِ الْقُرْآنِيَّةِ وَ Cairo لِلنُّصُوصِ) -->
+  <!-- تَحْمِيلُ الْخُطُوطِ الْمُطَابِقَةِ لِلْإِعْلَانِ: Montserrat لِلَّاتِينِيَّةِ، وَ Cairo لِلْعَرَبِيَّةِ الْحَدِيثَةِ، وَ Amiri لِلْقُرْآنِ -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- تَخْصِيصُ إِعْدَادَاتِ Tailwind وَالْأَلْوَانِ وَالْخُطُوطِ -->
+  <!-- تَخْصِيصُ إِعْدَادَاتِ Tailwind وَأَلْوَانِ الْمُلْصَقِ -->
   <script>
     tailwind.config = {
       theme: {
@@ -21,16 +21,18 @@
           fontFamily: {
             amiri: ['"Amiri"', 'serif'],
             cairo: ['"Cairo"', 'sans-serif'],
+            latin: ['"Montserrat"', 'sans-serif'],
           },
           colors: {
-            cream: '#FAF8F5',
-            emeraldDeep: '#0F5132',
-            emeraldMid: '#146C43',
-            emeraldSoft: '#E8F3EE',
-            goldAccent: '#B8860B',
-            goldLight: '#F9F3E3',
-            sageBorder: '#D1E7DD',
-            charcoal: '#1E293B',
+            navyDeep: '#040C1E',
+            navyBase: '#081530',
+            navyCard: '#0D1F42',
+            navyHeader: '#1A2B4C',
+            goldBright: '#F5D061',
+            goldMain: '#E5B84B',
+            goldDark: '#B8862D',
+            skyLine: '#4E74A6',
+            iceText: '#E2E8F0',
           },
         },
       },
@@ -38,11 +40,11 @@
   </script>
 
   <style>
-    /* ضَبْطُ ارْتِفَاعِ الْأَسْطُرِ لِضَمَانِ وُضُوحِ التَّشْكِيلِ دُونَ تَدَاخُلٍ أَوْ قَصٍّ */
+    /* ضَبْطُ ارْتِفَاعِ الْأَسْطُرِ لِضَمَانِ وُضُوحِ التَّشْكِيلِ دُونَ تَدَاخُلٍ */
     body {
       font-family: 'Cairo', sans-serif;
-      background-color: #FAF8F5;
-      color: #1E293B;
+      background-color: #050E22;
+      color: #F8FAFC;
       line-height: 2;
       overflow-x: hidden;
     }
@@ -52,21 +54,36 @@
       line-height: 2.1;
     }
 
-    /* زَخْرَفَةٌ إِسْلَامِيَّةٌ هَنْدَسِيَّةٌ خَفِيفَةٌ فِي الْخَلْفِيَّةِ */
-    .islamic-pattern {
-      background-color: #FAF8F5;
-      background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%230F5132' stroke-width='0.8' stroke-opacity='0.055'%3E%3Cpath d='M40 0L49.5 16.5L68.3 11.7L63.5 30.5L80 40L63.5 49.5L68.3 68.3L49.5 63.5L40 80L30.5 63.5L11.7 68.3L16.5 49.5L0 40L16.5 30.5L11.7 11.7L30.5 16.5Z'/%3E%3Ccircle cx='40' cy='40' r='14'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3C/g%3E%3C/svg%3E");
+    .font-latin {
+      font-family: 'Montserrat', sans-serif;
     }
 
-    /* تَأْثِيرَاتٌ حَرَكِيَّةٌ نَاعِمَةٌ لِلْبِطَاقَاتِ وَالْأَزْرَارِ */
+    /* خَلْفِيَّةُ السَّمَاءِ اللَّيْلِيَّةِ النَّجْمِيَّةِ الْمُسْتَوْحَاةُ مِنَ الْإِعْلَانِ */
+    .starry-bg {
+      background-color: #040C1E;
+      background-image:
+        radial-gradient(ellipse at 50% 0%, rgba(36, 65, 118, 0.45) 0%, rgba(8, 21, 48, 0.85) 45%, #040C1E 100%),
+        url("data:image/svg+xml,%3Csvg width='240' height='240' viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='22' cy='34' r='1.1' fill-opacity='0.55'/%3E%3Ccircle cx='78' cy='18' r='0.7' fill-opacity='0.4'/%3E%3Ccircle cx='145' cy='46' r='1.4' fill-opacity='0.65'/%3E%3Ccircle cx='205' cy='25' r='0.8' fill-opacity='0.45'/%3E%3Ccircle cx='48' cy='96' r='0.8' fill-opacity='0.35'/%3E%3Ccircle cx='112' cy='82' r='1.2' fill-opacity='0.6'/%3E%3Ccircle cx='188' cy='98' r='0.7' fill-opacity='0.5'/%3E%3Ccircle cx='230' cy='74' r='1.1' fill-opacity='0.45'/%3E%3Ccircle cx='16' cy='162' r='1.3' fill-opacity='0.5'/%3E%3Ccircle cx='86' cy='148' r='0.7' fill-opacity='0.4'/%3E%3Ccircle cx='158' cy='175' r='1' fill-opacity='0.55'/%3E%3Ccircle cx='215' cy='145' r='1.3' fill-opacity='0.65'/%3E%3Ccircle cx='54' cy='214' r='1' fill-opacity='0.45'/%3E%3Ccircle cx='124' cy='222' r='0.8' fill-opacity='0.35'/%3E%3Ccircle cx='192' cy='210' r='1.2' fill-opacity='0.5'/%3E%3Ccircle cx='35' cy='130' r='0.6' fill-opacity='0.35'/%3E%3Ccircle cx='168' cy='125' r='0.6' fill-opacity='0.45'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* إِطَارُ اللَّافِتَةِ الذَّهَبِيَّةِ الْمُزْدَوَجَةِ */
+    .poster-gold-frame {
+      background: linear-gradient(180deg, rgba(16, 35, 72, 0.92) 0%, rgba(10, 23, 50, 0.95) 100%);
+      border: 1.5px solid rgba(229, 184, 75, 0.65);
+      box-shadow: 0 0 24px rgba(229, 184, 75, 0.08), inset 0 0 18px rgba(229, 184, 75, 0.06);
+    }
+
+    /* تَأْثِيرَاتٌ حَرَكِيَّةٌ لِلْبِطَاقَاتِ وَالْأَزْرَارِ */
     .surah-card {
+      background: linear-gradient(160deg, rgba(16, 36, 74, 0.88) 0%, rgba(9, 21, 46, 0.94) 100%);
+      backdrop-filter: blur(8px);
       transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
 
     .surah-card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 14px 28px -8px rgba(15, 81, 50, 0.12);
-      border-color: #146C43;
+      box-shadow: 0 16px 32px -8px rgba(229, 184, 75, 0.18), 0 0 0 1px rgba(229, 184, 75, 0.45);
+      border-color: #E5B84B;
     }
 
     .btn-action {
@@ -76,102 +93,151 @@
     .btn-action:hover {
       transform: translateY(-1px);
     }
+
+    /* تَدَرُّجُ الْأَزْرَارِ الذَّهَبِيَّةِ */
+    .gold-gradient-btn {
+      background: linear-gradient(135deg, #F5D061 0%, #E5B84B 55%, #C9942A 100%);
+    }
+    .gold-gradient-btn:hover {
+      background: linear-gradient(135deg, #F9DC7D 0%, #ECC359 55%, #D49E32 100%);
+      box-shadow: 0 6px 20px -4px rgba(229, 184, 75, 0.45);
+    }
   </style>
 </head>
-<body class="islamic-pattern min-h-screen flex flex-col antialiased selection:bg-emeraldSoft selection:text-emeraldDeep">
+<body class="starry-bg min-h-screen flex flex-col antialiased selection:bg-goldMain selection:text-navyDeep">
+
+  <!-- الشَّرِيطُ الْعُلْوِيُّ الرَّسْمِيُّ (مُطَابِقٌ لِرَأْسِ الْإِعْلَانِ) -->
+  <div class="bg-[#1C2C4D]/90 border-b border-skyLine/40 py-3 px-4">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-center gap-3 text-sm sm:text-base font-bold text-white">
+      <!-- أَيْقُونَةُ الشِّعَارِ الدَّائِرِيَّةُ -->
+      <span class="w-9 h-9 rounded-full border-2 border-goldMain bg-navyDeep flex items-center justify-center text-goldBright font-quran text-xs shadow-sm">
+        الرسالة
+      </span>
+      <span class="font-latin tracking-wide text-white" dir="ltr">Arresalah e.V.</span>
+      <span class="font-latin text-slate-300 font-medium" dir="ltr">lädt ein zum</span>
+      <span class="text-goldBright">•</span>
+      <span class="text-white">يَدْعُوكُمْ إِلَى</span>
+    </div>
+  </div>
 
   <!-- الرَّأْسُ وَالْقِسْمُ التَّرْحِيبِيُّ (Hero Section) -->
-  <header class="relative bg-gradient-to-b from-[#F2EFE9] via-[#FAF8F5] to-transparent border-b border-sageBorder/80 pt-8 pb-10 px-4 sm:px-6 lg:px-8">
+  <header class="relative pt-8 pb-10 px-4 sm:px-6 lg:px-8 border-b border-skyLine/30">
     <div class="max-w-6xl mx-auto text-center">
 
-      <!-- الْبَسْمَلَةُ الشَّرِيفَةُ وَشِعَارُ الْجَمْعِيَّةِ -->
-      <div class="flex flex-wrap items-center justify-center gap-3 mb-5">
-        <div class="inline-block bg-white/90 border border-goldAccent/30 rounded-full px-6 py-2 shadow-sm">
-          <p class="font-quran text-xl sm:text-2xl text-emeraldDeep font-bold tracking-wide">
-            بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+      <!-- الْبَسْمَلَةُ الشَّرِيفَةُ -->
+      <div class="inline-block bg-navyCard/80 border border-goldMain/40 rounded-full px-6 py-1.5 mb-6 shadow-sm">
+        <p class="font-quran text-lg sm:text-xl text-goldBright font-bold tracking-wide">
+          بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+        </p>
+      </div>
+
+      <!-- الْعُنْوَانُ الرَّئِيسِيُّ مَعَ أَيْقُونَةِ الْمُصْحَفِ الذَّهَبِيَّةِ -->
+      <div class="flex flex-col md:flex-row items-center justify-center gap-5 mb-6">
+        <div class="text-center md:text-right">
+          <h1 class="font-latin text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight mb-2" dir="ltr">
+            Ramadan-Wettbewerb
+          </h1>
+          <p class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white">
+            مُسَابَقَةُ رَمَضَانَ <span class="text-goldBright font-latin">١٤٤٨ هـ</span>
           </p>
         </div>
-        <div class="inline-flex items-center gap-2 bg-emeraldDeep text-white rounded-full px-5 py-2 shadow-sm text-sm font-bold">
-          <span>جَمْعِيَّةُ الرِّسَالَةِ</span>
-          <span class="text-goldLight">•</span>
-          <span dir="ltr">Arresalah e.V.</span>
+
+        <!-- أَيْقُونَةُ الْمُصْحَفِ الْمَفْتُوحِ الذَّهَبِيَّةُ الْمُسْتَوْحَاةُ مِنَ الْمُلْصَقِ -->
+        <div class="shrink-0 w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center drop-shadow-[0_0_18px_rgba(229,184,75,0.35)]" aria-hidden="true">
+          <svg viewBox="0 0 120 100" class="w-full h-full">
+            <defs>
+              <linearGradient id="goldBook" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFF0A8"/>
+                <stop offset="45%" stop-color="#E5B84B"/>
+                <stop offset="100%" stop-color="#9E6D17"/>
+              </linearGradient>
+            </defs>
+            <!-- الْكِتَابُ الْمَفْتُوحُ -->
+            <path d="M12 22 C28 18, 48 28, 60 44 C72 28, 92 18, 108 22 L102 42 C86 38, 70 46, 60 58 C50 46, 34 38, 18 42 Z" fill="url(#goldBook)"/>
+            <!-- حَامِلُ الْمُصْحَفِ (الرَّحْلُ) -->
+            <path d="M18 48 L60 72 L102 48 L106 56 L68 78 L98 92 L86 96 L60 83 L34 96 L22 92 L52 78 L14 56 Z" fill="url(#goldBook)"/>
+          </svg>
         </div>
       </div>
 
-      <!-- الْعُنْوَانُ الرَّئِيسِيُّ -->
-      <h1 class="font-quran text-3xl sm:text-4xl lg:text-5xl font-bold text-emeraldDeep mb-2 leading-relaxed">
-        مُسَابَقَةُ رَمَضَانَ ١٤٤٨ هـ
-      </h1>
-      <p class="text-lg sm:text-xl font-extrabold text-goldAccent tracking-wide mb-4" dir="ltr">
-        Ramadan-Wettbewerb 1448 AH
-      </p>
+      <!-- اللَّافِتَةُ الْمُزْدَوَجَةُ: نِطَاقُ الْمُسَابَقَةِ وَالْآيَةُ الشِّعَارُ (مُطَابِقَةٌ لِلْمُلْصَقِ) -->
+      <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4 mb-7">
+        <!-- الْيَمِينُ: حِفْظٌ وَفَهْمٌ -->
+        <div class="poster-gold-frame rounded-2xl px-6 py-4 flex items-center justify-center">
+          <div class="text-center">
+            <p class="text-lg sm:text-xl font-extrabold text-white">
+              حِفْظٌ <span class="text-goldBright">&amp;</span> فَهْمٌ
+            </p>
+            <p class="font-latin text-base sm:text-lg font-bold text-slate-200 tracking-wide" dir="ltr">
+              Auswendiglernen &amp; Verstehen
+            </p>
+          </div>
+        </div>
 
-      <!-- الْآيَةُ الشِّعَارُ وَنَوْعُ الْمُسَابَقَةِ -->
-      <div class="max-w-3xl mx-auto bg-white/90 border border-goldAccent/30 rounded-2xl px-6 py-4 mb-6 shadow-sm">
-        <p class="font-quran text-xl sm:text-2xl text-emeraldDeep font-bold mb-1">
-          ﴿نَحْنُ نَقُصُّ عَلَيْكَ أَحْسَنَ الْقَصَصِ﴾ <span class="text-sm font-cairo text-slate-500">[يُوسُفَ: ٣]</span>
-        </p>
-        <p class="text-sm sm:text-base font-bold text-charcoal">
-          مُسَابَقَةُ الْحِفْظِ وَالْفَهْمِ • <span dir="ltr" class="text-emeraldMid">Auswendiglernen &amp; Verstehen</span>
-        </p>
+        <!-- الْيَسَارُ: الْآيَةُ الْكَرِيمَةُ -->
+        <div class="poster-gold-frame rounded-2xl px-6 py-4 flex items-center justify-center">
+          <p class="font-quran text-xl sm:text-2xl text-goldBright font-bold">
+            ﴿نَحْنُ نَقُصُّ عَلَيْكَ أَحْسَنَ الْقَصَصِ [...]﴾ <span class="text-base text-goldMain">﴿٣﴾</span>
+          </p>
+        </div>
       </div>
 
       <!-- بَيَانَاتُ الْمَوْعِدِ وَالْمَكَانِ مِنَ الْإِعْلَانِ -->
-      <div class="max-w-3xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-3 mb-7">
-        <div class="bg-white rounded-2xl border border-sageBorder px-4 py-3 flex items-center justify-center gap-3 shadow-sm">
-          <span class="w-9 h-9 rounded-xl bg-goldLight text-goldAccent flex items-center justify-center shrink-0">
+      <div class="max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-3 mb-7">
+        <div class="bg-navyCard/85 rounded-2xl border border-skyLine/35 px-5 py-3 flex items-center justify-center gap-3 shadow-sm">
+          <span class="w-9 h-9 rounded-xl bg-goldMain/15 border border-goldMain/40 text-goldBright flex items-center justify-center shrink-0">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
             </svg>
           </span>
           <div class="text-right">
-            <p class="text-xs text-slate-500 font-bold">مَوْعِدُ الْمُسَابَقَةِ</p>
-            <p class="text-sm font-bold text-charcoal">٢٠ وَ ٢١ فِبْرَايِر ٢٠٢٧ م <span class="text-xs text-emeraldMid" dir="ltr">(20.+ 21.2.2027)</span></p>
+            <p class="text-xs text-slate-400 font-bold">مَوْعِدُ الْمُسَابَقَةِ</p>
+            <p class="text-sm sm:text-base font-extrabold text-goldBright font-latin" dir="ltr">20. + 21.2.2027</p>
           </div>
         </div>
 
-        <div class="bg-white rounded-2xl border border-sageBorder px-4 py-3 flex items-center justify-center gap-3 shadow-sm">
-          <span class="w-9 h-9 rounded-xl bg-emeraldSoft text-emeraldDeep flex items-center justify-center shrink-0">
+        <div class="bg-navyCard/85 rounded-2xl border border-skyLine/35 px-5 py-3 flex items-center justify-center gap-3 shadow-sm">
+          <span class="w-9 h-9 rounded-xl bg-skyLine/20 border border-skyLine/45 text-white flex items-center justify-center shrink-0">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
             </svg>
           </span>
           <div class="text-right">
-            <p class="text-xs text-slate-500 font-bold">مَقَرُّ الْمُسَابَقَةِ</p>
-            <p class="text-sm font-bold text-charcoal" dir="ltr">Arresalah e.V. • Turmstraße 83, 10551 Berlin</p>
+            <p class="text-xs text-slate-400 font-bold">مَقَرُّ الْمُسَابَقَةِ</p>
+            <p class="text-sm font-bold text-white font-latin" dir="ltr">Arresalah e.V. • Turmstraße 83, 10551 Berlin</p>
           </div>
         </div>
       </div>
 
       <!-- شَرِيطُ مُتَابَعَةِ الْإِنْجَازِ التَّفَاعُلِيُّ -->
-      <div class="max-w-3xl mx-auto bg-white rounded-2xl border border-sageBorder p-5 sm:p-6 shadow-sm">
+      <div class="max-w-4xl mx-auto bg-navyCard/90 rounded-2xl border border-goldMain/40 p-5 sm:p-6 shadow-lg">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
           <div class="flex items-center gap-2.5 text-right">
-            <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-emeraldSoft text-emeraldDeep">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-goldMain/20 border border-goldMain/40 text-goldBright">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
             </span>
             <div>
-              <h2 class="text-base sm:text-lg font-bold text-charcoal">
+              <h2 class="text-base sm:text-lg font-bold text-white">
                 مُؤَشِّرُ الْإِنْجَازِ وَالْمُرَاجَعَةِ الشَّامِلِ
               </h2>
-              <p id="progress-subtitle" class="text-xs sm:text-sm text-slate-500">
+              <p id="progress-subtitle" class="text-xs sm:text-sm text-slate-300">
                 تَمَّ إِتْمَامُ ٠ مِنْ أَصْلِ ١٢ مَوْرِدًا تَعْلِيمِيًّا
               </p>
             </div>
           </div>
 
           <div class="flex items-center justify-between sm:justify-end gap-3">
-            <span id="progress-percentage" class="text-xl sm:text-2xl font-extrabold text-emeraldMid bg-emeraldSoft px-4 py-1 rounded-xl border border-sageBorder">
+            <span id="progress-percentage" class="text-xl sm:text-2xl font-extrabold text-goldBright bg-navyDeep/80 px-4 py-1 rounded-xl border border-goldMain/40">
               ٠٪
             </span>
             <button
               id="reset-progress-btn"
               type="button"
               title="إِعَادَةُ تَعْيِينِ سِجِلِّ التَّقَدُّمِ"
-              class="text-xs sm:text-sm text-slate-600 hover:text-red-700 bg-slate-100 hover:bg-red-50 border border-slate-200 hover:border-red-200 rounded-xl px-3.5 py-2 font-semibold transition-colors cursor-pointer"
+              class="text-xs sm:text-sm text-slate-300 hover:text-red-300 bg-navyDeep/70 hover:bg-red-950/60 border border-skyLine/35 hover:border-red-400/50 rounded-xl px-3.5 py-2 font-semibold transition-colors cursor-pointer"
             >
               إِعَادَةُ الضَّبْطِ
             </button>
@@ -179,10 +245,10 @@
         </div>
 
         <!-- شَرِيطُ التَّقَدُّمِ الْمَرْئِيُّ -->
-        <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200/70">
+        <div class="w-full h-3.5 bg-navyDeep rounded-full overflow-hidden border border-skyLine/30">
           <div
             id="progress-bar-fill"
-            class="h-full bg-gradient-to-l from-emeraldDeep via-emeraldMid to-goldAccent rounded-full transition-all duration-500"
+            class="h-full bg-gradient-to-l from-goldBright via-goldMain to-amber-500 rounded-full transition-all duration-500 shadow-[0_0_12px_rgba(229,184,75,0.6)]"
             style="width: 0%"
           ></div>
         </div>
@@ -194,7 +260,7 @@
   <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
 
     <!-- شَرِيطُ التَّصْفِيَةِ وَالتَّنَقُّلِ السَّرِيعِ -->
-    <section aria-label="تَصْفِيَةُ السُّوَرِ" class="bg-white rounded-2xl border border-sageBorder p-4 sm:p-5 mb-8 shadow-sm">
+    <section aria-label="تَصْفِيَةُ السُّوَرِ" class="bg-navyCard/85 rounded-2xl border border-skyLine/35 p-4 sm:p-5 mb-8 shadow-md backdrop-blur-md">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
 
         <!-- أَزْرَارُ اخْتِيَارِ السُّورَةِ وَالْفِئَةِ الْعُمْرِيَّةِ -->
@@ -202,63 +268,63 @@
           <button
             type="button"
             data-filter="all"
-            class="filter-pill active-pill px-4 py-2 rounded-xl text-sm font-bold bg-emeraldDeep text-white shadow-sm cursor-pointer transition-all"
+            class="filter-pill active-pill px-4 py-2 rounded-xl text-sm font-bold bg-goldMain text-navyDeep shadow-sm cursor-pointer transition-all"
           >
             الْكُلُّ (٦ سُوَرٍ)
           </button>
           <button
             type="button"
             data-filter="85"
-            class="filter-pill px-4 py-2 rounded-xl text-sm font-semibold bg-cream text-charcoal hover:bg-emeraldSoft hover:text-emeraldDeep border border-sageBorder/70 cursor-pointer transition-all"
+            class="filter-pill px-4 py-2 rounded-xl text-sm font-semibold bg-navyDeep/80 text-slate-200 hover:bg-navyHeader hover:text-goldBright border border-skyLine/30 cursor-pointer transition-all"
           >
             ١. الْبُرُوجُ (حَتَّى ٦ سَنَوَاتٍ)
           </button>
           <button
             type="button"
             data-filter="68"
-            class="filter-pill px-4 py-2 rounded-xl text-sm font-semibold bg-cream text-charcoal hover:bg-emeraldSoft hover:text-emeraldDeep border border-sageBorder/70 cursor-pointer transition-all"
+            class="filter-pill px-4 py-2 rounded-xl text-sm font-semibold bg-navyDeep/80 text-slate-200 hover:bg-navyHeader hover:text-goldBright border border-skyLine/30 cursor-pointer transition-all"
           >
             ٢. الْقَلَمُ (حَتَّى ١٠ سَنَوَاتٍ)
           </button>
           <button
             type="button"
             data-filter="60"
-            class="filter-pill px-4 py-2 rounded-xl text-sm font-semibold bg-cream text-charcoal hover:bg-emeraldSoft hover:text-emeraldDeep border border-sageBorder/70 cursor-pointer transition-all"
+            class="filter-pill px-4 py-2 rounded-xl text-sm font-semibold bg-navyDeep/80 text-slate-200 hover:bg-navyHeader hover:text-goldBright border border-skyLine/30 cursor-pointer transition-all"
           >
             ٣. الْمُمْتَحِنَةُ (حَتَّى ١٤ سَنَةً)
           </button>
           <button
             type="button"
             data-filter="46"
-            class="filter-pill px-4 py-2 rounded-xl text-sm font-semibold bg-cream text-charcoal hover:bg-emeraldSoft hover:text-emeraldDeep border border-sageBorder/70 cursor-pointer transition-all"
+            class="filter-pill px-4 py-2 rounded-xl text-sm font-semibold bg-navyDeep/80 text-slate-200 hover:bg-navyHeader hover:text-goldBright border border-skyLine/30 cursor-pointer transition-all"
           >
             ٤. الْأَحْقَافُ (حَتَّى ١٨ سَنَةً)
           </button>
           <button
             type="button"
             data-filter="36"
-            class="filter-pill px-4 py-2 rounded-xl text-sm font-semibold bg-cream text-charcoal hover:bg-emeraldSoft hover:text-emeraldDeep border border-sageBorder/70 cursor-pointer transition-all"
+            class="filter-pill px-4 py-2 rounded-xl text-sm font-semibold bg-navyDeep/80 text-slate-200 hover:bg-navyHeader hover:text-goldBright border border-skyLine/30 cursor-pointer transition-all"
           >
             ٥. يس (حَتَّى ٢٤ سَنَةً)
           </button>
           <button
             type="button"
             data-filter="12"
-            class="filter-pill px-4 py-2 rounded-xl text-sm font-semibold bg-cream text-charcoal hover:bg-emeraldSoft hover:text-emeraldDeep border border-sageBorder/70 cursor-pointer transition-all"
+            class="filter-pill px-4 py-2 rounded-xl text-sm font-semibold bg-navyDeep/80 text-slate-200 hover:bg-navyHeader hover:text-goldBright border border-skyLine/30 cursor-pointer transition-all"
           >
             ٦. يُوسُفُ (لِلْجَمِيعِ)
           </button>
         </div>
 
         <!-- خِيَارُ عَرْضِ السُّوَرِ غَيْرِ الْمُكْتَمِلَةِ فَقَطْ -->
-        <div class="flex items-center justify-end border-t lg:border-t-0 pt-3 lg:pt-0 border-slate-100 shrink-0">
-          <label class="inline-flex items-center gap-2.5 cursor-pointer select-none bg-goldLight/70 hover:bg-goldLight border border-goldAccent/30 px-4 py-2 rounded-xl transition-colors">
+        <div class="flex items-center justify-end border-t lg:border-t-0 pt-3 lg:pt-0 border-skyLine/25 shrink-0">
+          <label class="inline-flex items-center gap-2.5 cursor-pointer select-none bg-navyDeep/80 hover:bg-navyDeep border border-goldMain/40 px-4 py-2 rounded-xl transition-colors">
             <input
               type="checkbox"
               id="incomplete-only-toggle"
-              class="w-4 h-4 rounded text-emeraldMid focus:ring-emeraldMid border-goldAccent cursor-pointer"
+              class="w-4 h-4 rounded accent-goldMain cursor-pointer"
             />
-            <span class="text-sm font-bold text-charcoal">
+            <span class="text-sm font-bold text-goldBright">
               عَرْضُ غَيْرِ الْمُكْتَمِلِ فَقَطْ
             </span>
           </label>
@@ -273,22 +339,22 @@
       </div>
 
       <!-- رِسَالَةٌ تَظْهَرُ عِنْدَ اكْتِمَالِ جَمِيعِ السُّوَرِ وَتَفْعِيلِ خِيَارِ غَيْرِ الْمُكْتَمِلِ -->
-      <div id="empty-state-message" class="hidden text-center bg-white rounded-2xl border border-sageBorder p-10 my-6 shadow-sm">
-        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-emeraldSoft text-emeraldDeep flex items-center justify-center">
+      <div id="empty-state-message" class="hidden text-center bg-navyCard/90 rounded-2xl border border-goldMain/40 p-10 my-6 shadow-lg">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-goldMain/20 border border-goldMain/50 text-goldBright flex items-center justify-center">
           <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
           </svg>
         </div>
-        <h3 class="font-quran text-2xl font-bold text-emeraldDeep mb-2">
+        <h3 class="font-quran text-2xl font-bold text-goldBright mb-2">
           مَا شَاءَ اللَّهُ! لَقَدْ أَتْمَمْتَ مُرَاجَعَةَ جَمِيعِ سُوَرِ الْمُسَابَقَةِ
         </h3>
-        <p class="text-slate-600 mb-5">
+        <p class="text-slate-300 mb-5">
           نَسْأَلُ اللَّهَ لَكَ التَّوْفِيقَ وَالسَّدَادَ وَالْفَوْزَ فِي مُسَابَقَةِ رَمَضَانَ. يُمْكِنُكَ إِلْغَاءُ التَّصْفِيَةِ لِمُرَاجَعَةِ جَمِيعِ السُّوَرِ مَرَّةً أُخْرَى.
         </p>
         <button
           type="button"
           id="show-all-from-empty"
-          class="px-5 py-2.5 rounded-xl bg-emeraldDeep text-white font-bold text-sm hover:bg-emeraldMid transition-colors cursor-pointer"
+          class="px-5 py-2.5 rounded-xl gold-gradient-btn text-navyDeep font-bold text-sm transition-all cursor-pointer"
         >
           عَرْضُ جَمِيعِ السُّوَرِ
         </button>
@@ -296,55 +362,55 @@
     </section>
 
     <!-- قِسْمُ خُطَّةِ الْمُرَاجَعَةِ وَالِاسْتِعْدَادِ (٣ خُطُوَاتٍ عَمَلِيَّةٍ) -->
-    <section aria-labelledby="methodology-heading" class="mt-14 bg-white rounded-3xl border border-sageBorder p-6 sm:p-8 lg:p-10 shadow-sm">
+    <section aria-labelledby="methodology-heading" class="mt-14 bg-navyCard/85 rounded-3xl border border-skyLine/35 p-6 sm:p-8 lg:p-10 shadow-lg backdrop-blur-md">
       <div class="text-center max-w-2xl mx-auto mb-8">
-        <span class="inline-block text-xs font-bold text-goldAccent bg-goldLight border border-goldAccent/30 rounded-full px-4 py-1 mb-3">
+        <span class="inline-block text-xs font-bold text-goldBright bg-navyDeep border border-goldMain/45 rounded-full px-4 py-1 mb-3">
           مَنْهَجِيَّةُ التَّفَوُّقِ وَالْإِتْقَانِ
         </span>
-        <h2 id="methodology-heading" class="font-quran text-2xl sm:text-3xl font-bold text-emeraldDeep mb-2">
+        <h2 id="methodology-heading" class="text-2xl sm:text-3xl font-extrabold text-white mb-2">
           خُطَّةُ الْمُرَاجَعَةِ وَالِاسْتِعْدَادِ الْمُقْتَرَحَةُ
         </h2>
-        <p class="text-sm sm:text-base text-slate-600">
+        <p class="text-sm sm:text-base text-slate-300">
           لِتَحْقِيقِ أَقْصَى اسْتِفَادَةٍ قَبْلَ مَوْعِدِ الْمُسَابَقَةِ، نَنْصَحُ بِاتِّبَاعِ هَذِهِ الْخُطُوَاتِ لِلسُّورَةِ الْمُقَرَّرَةِ لِفِئَتِكَ:
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <!-- الْخُطْوَةُ الْأُولَى -->
-        <div class="rounded-2xl bg-cream/80 border border-sageBorder/80 p-6 relative">
-          <div class="w-11 h-11 rounded-xl bg-emeraldDeep text-white font-bold text-lg flex items-center justify-center mb-4 shadow-sm">
+        <div class="rounded-2xl bg-navyDeep/80 border border-skyLine/30 p-6 relative">
+          <div class="w-11 h-11 rounded-full border-2 border-goldMain bg-navyCard text-goldBright font-bold text-lg flex items-center justify-center mb-4 shadow-sm">
             ١
           </div>
-          <h3 class="text-lg font-bold text-emeraldDeep mb-2">
+          <h3 class="text-lg font-bold text-goldBright mb-2">
             فَهْمُ الْمَحَاوِرِ عَبْرَ الْخَرِيطَةِ الذِّهْنِيَّةِ
           </h3>
-          <p class="text-sm text-slate-700 leading-loose">
+          <p class="text-sm text-slate-300 leading-loose">
             ابْدَأْ بِتَصَفُّحِ الْخَرِيطَةِ الذِّهْنِيَّةِ لِلسُّورَةِ لِتَكْوِينِ صُورَةٍ إِجْمَالِيَّةٍ وَاضِحَةٍ عَنْ مَوْضُوعَاتِهَا الرَّئِيسِيَّةِ وَقِصَصِهَا وَتَرَابُطِ آيَاتِهَا.
           </p>
         </div>
 
         <!-- الْخُطْوَةُ الثَّانِيَةُ -->
-        <div class="rounded-2xl bg-cream/80 border border-sageBorder/80 p-6 relative">
-          <div class="w-11 h-11 rounded-xl bg-goldAccent text-white font-bold text-lg flex items-center justify-center mb-4 shadow-sm">
+        <div class="rounded-2xl bg-navyDeep/80 border border-skyLine/30 p-6 relative">
+          <div class="w-11 h-11 rounded-full border-2 border-goldMain bg-navyCard text-goldBright font-bold text-lg flex items-center justify-center mb-4 shadow-sm">
             ٢
           </div>
-          <h3 class="text-lg font-bold text-emeraldDeep mb-2">
+          <h3 class="text-lg font-bold text-goldBright mb-2">
             الْحِفْظُ الْمُتْقَنُ وَالتَّلَاوَةُ الصَّحِيحَةُ
           </h3>
-          <p class="text-sm text-slate-700 leading-loose">
+          <p class="text-sm text-slate-300 leading-loose">
             رَاجِعْ حِفْظَ السُّورَةِ مَعَ مُرَاعَاةِ أَحْكَامِ التَّجْوِيدِ وَمَخَارِجِ الْحُرُوفِ وَتَثْبِيتِ الْمُتَشَابِهَاتِ وَرَبْطِ الْآيَاتِ بِمَعَانِيهَا.
           </p>
         </div>
 
         <!-- الْخُطْوَةُ الثَّالِثَةُ -->
-        <div class="rounded-2xl bg-cream/80 border border-sageBorder/80 p-6 relative">
-          <div class="w-11 h-11 rounded-xl bg-emeraldMid text-white font-bold text-lg flex items-center justify-center mb-4 shadow-sm">
+        <div class="rounded-2xl bg-navyDeep/80 border border-skyLine/30 p-6 relative">
+          <div class="w-11 h-11 rounded-full border-2 border-goldMain bg-navyCard text-goldBright font-bold text-lg flex items-center justify-center mb-4 shadow-sm">
             ٣
           </div>
-          <h3 class="text-lg font-bold text-emeraldDeep mb-2">
+          <h3 class="text-lg font-bold text-goldBright mb-2">
             قِيَاسُ الْإِتْقَانِ عَبْرَ الِاخْتِبَارِ التَّفَاعُلِيِّ
           </h3>
-          <p class="text-sm text-slate-700 leading-loose">
+          <p class="text-sm text-slate-300 leading-loose">
             اخْتَبِرْ حِفْظَكَ وَفَهْمَكَ مِنْ خِلَالِ الِاخْتِبَارِ التَّفَاعُلِيِّ لِتَثْبِيتِ الْمَعْلُومَاتِ، وَاكْتِشَافِ نِقَاطِ الْقُوَّةِ، وَمُرَاجَعَةِ مَا يَحْتَاجُ إِلَى مَزِيدٍ مِنَ التَّرْكِيزِ.
           </p>
         </div>
@@ -352,39 +418,52 @@
     </section>
   </main>
 
-  <!-- التَّذْيِيلُ (Footer) -->
-  <footer class="mt-12 bg-emeraldDeep text-white py-8 px-4 sm:px-6 lg:px-8 border-t-4 border-goldAccent">
+  <!-- التَّذْيِيلُ (مُصَمَّمٌ بِوَحْيٍ مِنْ أَسْفَلِ الْمُلْصَقِ) -->
+  <footer class="mt-12 bg-[#162544]/95 text-white py-8 px-4 sm:px-6 lg:px-8 border-t border-skyLine/40">
     <div class="max-w-5xl mx-auto text-center">
-      <p class="font-quran text-xl sm:text-2xl text-goldLight mb-3 leading-relaxed">
+      <p class="font-quran text-xl sm:text-2xl text-goldBright mb-6 leading-relaxed">
         «اللَّهُمَّ اجْعَلِ الْقُرْآنَ الْعَظِيمَ رَبِيعَ قُلُوبِنَا، وَنُورَ صُدُورِنَا، وَجَلَاءَ أَحْزَانِنَا، وَذَهَابَ هُمُومِنَا وَغُمُومِنَا»
       </p>
-      <p class="text-xs sm:text-sm text-emerald-100/90 mb-1">
-        مُسَابَقَةُ رَمَضَانَ ١٤٤٨ هـ لِحِفْظِ وَفَهْمِ الْقُرْآنِ الْكَرِيمِ • جَمْعِيَّةُ الرِّسَالَةِ (<span dir="ltr">Arresalah e.V.</span>)
-      </p>
-      <p class="text-xs text-goldLight/90" dir="ltr">
-        Turmstraße 83, 10551 Berlin • 20. + 21.02.2027
-      </p>
+
+      <!-- شَرِيطُ الْبَيَانَاتِ الثُّلَاثِيُّ كَمَا فِي الْمُلْصَقِ -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center border-t border-skyLine/30 pt-6">
+        <div class="text-center md:border-l md:border-skyLine/40 px-4">
+          <p class="text-xs text-slate-300 font-bold mb-1">التَّسْجِيلُ • <span class="font-latin">ANMELDUNG</span></p>
+          <p class="text-sm font-bold text-white">مُسَابَقَةُ رَمَضَانَ ١٤٤٨ هـ</p>
+        </div>
+
+        <div class="text-center md:border-l md:border-skyLine/40 px-4">
+          <p class="font-latin text-xl sm:text-2xl font-extrabold text-goldBright tracking-wide" dir="ltr">
+            20. + 21.2.2027
+          </p>
+        </div>
+
+        <div class="text-center px-4">
+          <p class="font-latin text-sm font-bold text-white" dir="ltr">Arresalah e.V.</p>
+          <p class="font-latin text-xs text-slate-300" dir="ltr">Turmstraße 83 • 10551 Berlin</p>
+        </div>
+      </div>
     </div>
   </footer>
 
   <!-- نَافِذَةُ تَأْكِيدِ إِعَادَةِ الضَّبْطِ الْمُخَصَّصَةُ -->
   <div
     id="reset-modal"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-navyDeep/80 backdrop-blur-sm p-4"
     role="dialog"
     aria-modal="true"
     aria-labelledby="reset-modal-title"
   >
-    <div class="bg-white rounded-2xl border border-sageBorder max-w-md w-full p-6 shadow-xl text-center">
-      <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-red-50 text-red-600 flex items-center justify-center">
+    <div class="bg-navyCard rounded-2xl border border-goldMain/45 max-w-md w-full p-6 shadow-2xl text-center">
+      <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-red-950/70 border border-red-400/40 text-red-400 flex items-center justify-center">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
         </svg>
       </div>
-      <h3 id="reset-modal-title" class="text-lg font-bold text-charcoal mb-2">
+      <h3 id="reset-modal-title" class="text-lg font-bold text-white mb-2">
         تَأْكِيدُ إِعَادَةِ تَعْيِينِ سِجِلِّ التَّقَدُّمِ
       </h3>
-      <p class="text-sm text-slate-600 mb-6 leading-relaxed">
+      <p class="text-sm text-slate-300 mb-6 leading-relaxed">
         هَلْ أَنْتَ مُتَأَكِّدٌ مِنْ رَغْبَتِكَ فِي مَسْحِ جَمِيعِ عَلَامَاتِ الْإِنْجَازِ الْمَحْفُوظَةِ وَالْبَدْءِ مِنْ جَدِيدٍ؟
       </p>
       <div class="flex items-center justify-center gap-3">
@@ -398,7 +477,7 @@
         <button
           type="button"
           id="cancel-reset-btn"
-          class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-charcoal text-sm font-bold transition-colors cursor-pointer"
+          class="px-5 py-2.5 rounded-xl bg-navyDeep hover:bg-navyHeader border border-skyLine/40 text-slate-200 text-sm font-bold transition-colors cursor-pointer"
         >
           إِلْغَاءٌ
         </button>
@@ -409,9 +488,9 @@
   <!-- إِشْعَارٌ عَائِمٌ لَطِيفٌ عِنْدَ تَحْدِيثِ الْإِنْجَازِ -->
   <div
     id="toast-notification"
-    class="fixed bottom-5 left-5 z-40 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-emeraldDeep text-white px-5 py-3 rounded-xl shadow-lg border border-goldAccent/50 text-sm font-bold flex items-center gap-2"
+    class="fixed bottom-5 left-5 z-40 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-navyCard text-white px-5 py-3 rounded-xl shadow-xl border border-goldMain/60 text-sm font-bold flex items-center gap-2"
   >
-    <svg class="w-5 h-5 text-goldLight" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+    <svg class="w-5 h-5 text-goldBright" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
     </svg>
     <span id="toast-message">تَمَّ حِفْظُ التَّقَدُّمِ بِنَجَاحٍ</span>
@@ -673,46 +752,46 @@
         const completedCount = [sProgress.mindmap, sProgress.quiz].filter(Boolean).length;
 
         return `
-          <article class="surah-card bg-white rounded-3xl border ${completed ? 'border-emeraldMid ring-2 ring-emeraldSoft' : 'border-sageBorder'} p-6 flex flex-col justify-between shadow-sm relative overflow-hidden">
+          <article class="surah-card rounded-3xl border ${completed ? 'border-goldMain ring-1 ring-goldMain/50' : 'border-skyLine/35'} p-6 flex flex-col justify-between shadow-lg relative overflow-hidden">
 
-            <!-- شَرِيطٌ عُلْوِيٌّ زُخْرُفِيٌّ خَفِيفٌ -->
-            <div class="absolute top-0 inset-x-0 h-1.5 ${completed ? 'bg-gradient-to-l from-emeraldDeep to-emeraldMid' : 'bg-gradient-to-l from-emeraldDeep/80 via-goldAccent/70 to-emeraldDeep/80'}"></div>
+            <!-- شَرِيطٌ عُلْوِيٌّ زُخْرُفِيٌّ -->
+            <div class="absolute top-0 inset-x-0 h-1 ${completed ? 'bg-gradient-to-l from-goldBright via-goldMain to-goldBright' : 'bg-gradient-to-l from-skyLine/60 via-goldMain/80 to-skyLine/60'}"></div>
 
             <div>
-              <!-- رَأْسُ الْبِطَاقَةِ: رَقْمُ السُّورَةِ، الِاسْمُ، وَالْفِئَةُ الْعُمْرِيَّةُ -->
+              <!-- رَأْسُ الْبِطَاقَةِ: حَلْقَةُ الْمُسْتَوَى، اسْمُ السُّورَةِ، وَالْحَالَةُ -->
               <div class="flex items-start justify-between gap-3 mb-3 pt-1">
                 <div class="flex items-center gap-3.5">
-                  <!-- شَارَةُ رَقْمِ الْمُسْتَوَى / السُّورَةِ -->
-                  <div class="w-12 h-12 rounded-2xl bg-emeraldSoft border border-sageBorder flex flex-col items-center justify-center shrink-0 shadow-sm">
-                    <span class="font-quran text-xl font-bold text-emeraldDeep leading-none">${surah.level}</span>
-                    <span class="text-[10px] font-bold text-emeraldMid leading-none mt-1">س:${surah.arabicNumber}</span>
+                  <!-- شَارَةُ الدَّائِرَةِ الْمُرَقَّمَةِ كَمَا فِي الْمُلْصَقِ -->
+                  <div class="w-12 h-12 rounded-full bg-navyDeep border ${completed ? 'border-goldBright text-goldBright' : 'border-skyLine/60 text-white'} flex flex-col items-center justify-center shrink-0 shadow-inner">
+                    <span class="text-lg font-extrabold leading-none">${surah.level}</span>
+                    <span class="text-[9px] font-bold text-goldMain leading-none mt-0.5">س:${surah.arabicNumber}</span>
                   </div>
                   <div>
-                    <h2 class="font-quran text-2xl sm:text-[26px] font-bold text-emeraldDeep leading-snug">
+                    <h2 class="text-2xl font-extrabold text-white leading-snug">
                       ${surah.name}
                     </h2>
-                    <p class="text-xs font-bold text-slate-500 -mt-1" dir="ltr">${surah.germanName}</p>
+                    <p class="font-latin text-xs font-bold text-goldBright tracking-wide -mt-0.5" dir="ltr">${surah.germanName}</p>
                   </div>
                 </div>
 
                 <!-- شَارَةُ حَالَةِ الْإِتْمَامِ -->
-                <span class="shrink-0 text-xs font-bold px-3 py-1 rounded-full ${completed ? 'bg-emeraldDeep text-white' : 'bg-slate-100 text-slate-600 border border-slate-200'}">
+                <span class="shrink-0 text-xs font-bold px-3 py-1 rounded-full ${completed ? 'bg-goldMain text-navyDeep' : 'bg-navyDeep/80 text-slate-300 border border-skyLine/35'}">
                   ${completed ? 'مُكْتَمِلَةٌ ✓' : `${toArabicDigits(completedCount)} / ٢`}
                 </span>
               </div>
 
               <!-- شَارَةُ الْفِئَةِ الْعُمْرِيَّةِ وَبَيَانَاتُ السُّورَةِ -->
               <div class="flex flex-wrap items-center gap-2 mb-4">
-                <span class="bg-emeraldDeep text-white px-3 py-1 rounded-lg text-xs font-bold shadow-xs">
-                  ${surah.ageGroupAr} • <span dir="ltr">${surah.ageGroupDe}</span>
+                <span class="bg-navyDeep border border-goldMain/50 text-goldBright px-3 py-1 rounded-lg text-xs font-bold">
+                  ${surah.ageGroupAr} • <span class="font-latin text-slate-200" dir="ltr">${surah.ageGroupDe}</span>
                 </span>
-                <span class="bg-cream px-2.5 py-1 rounded-lg border border-slate-200/80 text-xs font-semibold text-slate-600">${surah.versesCount}</span>
-                <span class="bg-goldLight/80 text-goldAccent px-2.5 py-1 rounded-lg border border-goldAccent/20 text-xs font-semibold">${surah.revelationType}</span>
+                <span class="bg-navyDeep/70 px-2.5 py-1 rounded-lg border border-skyLine/30 text-xs font-semibold text-slate-200">${surah.versesCount}</span>
+                <span class="bg-navyDeep/70 text-goldMain px-2.5 py-1 rounded-lg border border-skyLine/30 text-xs font-semibold">${surah.revelationType}</span>
               </div>
 
               <!-- الْمُلَخَّصُ الْمَوْضُوعِيُّ لِلسُّورَةِ -->
-              <div class="bg-cream/90 rounded-2xl p-4 border border-sageBorder/60 mb-5">
-                <p class="text-sm text-charcoal leading-loose font-medium">
+              <div class="bg-navyDeep/75 rounded-2xl p-4 border border-skyLine/25 mb-5">
+                <p class="text-sm text-slate-200 leading-loose font-medium">
                   ${surah.summary}
                 </p>
               </div>
@@ -721,26 +800,26 @@
             <div>
               <!-- قَائِمَةُ الْمُتَابَعَةِ التَّفَاعُلِيَّةِ (Checkboxes) -->
               <div class="mb-5">
-                <p class="text-xs font-bold text-slate-500 mb-2.5">تَحْدِيدُ الْمَوَارِدِ الْمُنْجَزَةِ:</p>
+                <p class="text-xs font-bold text-slate-400 mb-2.5">تَحْدِيدُ الْمَوَارِدِ الْمُنْجَزَةِ:</p>
                 <div class="grid grid-cols-2 gap-2.5">
                   <!-- خَرِيطَةٌ ذِهْنِيَّةٌ -->
-                  <label class="flex items-center justify-center gap-2 p-2.5 rounded-xl border ${sProgress.mindmap ? 'bg-emeraldSoft/80 border-emeraldMid text-emeraldDeep' : 'bg-slate-50 border-slate-200 text-slate-600'} cursor-pointer select-none transition-colors text-xs font-bold">
+                  <label class="flex items-center justify-center gap-2 p-2.5 rounded-xl border ${sProgress.mindmap ? 'bg-goldMain/15 border-goldMain text-goldBright' : 'bg-navyDeep/60 border-skyLine/30 text-slate-300'} cursor-pointer select-none transition-colors text-xs font-bold">
                     <input
                       type="checkbox"
                       ${sProgress.mindmap ? 'checked' : ''}
                       onchange="toggleResourceCompletion(${surah.number}, 'mindmap')"
-                      class="w-4 h-4 rounded text-emeraldMid focus:ring-emeraldMid cursor-pointer"
+                      class="w-4 h-4 rounded accent-goldMain cursor-pointer"
                     />
                     <span>الْخَرِيطَةُ الذِّهْنِيَّةُ</span>
                   </label>
 
                   <!-- اخْتِبَارٌ تَفَاعُلِيٌّ -->
-                  <label class="flex items-center justify-center gap-2 p-2.5 rounded-xl border ${sProgress.quiz ? 'bg-emeraldSoft/80 border-emeraldMid text-emeraldDeep' : 'bg-slate-50 border-slate-200 text-slate-600'} cursor-pointer select-none transition-colors text-xs font-bold">
+                  <label class="flex items-center justify-center gap-2 p-2.5 rounded-xl border ${sProgress.quiz ? 'bg-goldMain/15 border-goldMain text-goldBright' : 'bg-navyDeep/60 border-skyLine/30 text-slate-300'} cursor-pointer select-none transition-colors text-xs font-bold">
                     <input
                       type="checkbox"
                       ${sProgress.quiz ? 'checked' : ''}
                       onchange="toggleResourceCompletion(${surah.number}, 'quiz')"
-                      class="w-4 h-4 rounded text-emeraldMid focus:ring-emeraldMid cursor-pointer"
+                      class="w-4 h-4 rounded accent-goldMain cursor-pointer"
                     />
                     <span>الِاخْتِبَارُ التَّفَاعُلِيُّ</span>
                   </label>
@@ -748,16 +827,16 @@
               </div>
 
               <!-- أَزْرَارُ الرَّوَابِطِ التَّعْلِيمِيَّةِ -->
-              <div class="space-y-2.5 pt-2 border-t border-slate-100">
+              <div class="space-y-2.5 pt-3 border-t border-skyLine/25">
                 <!-- الزِّرُّ الْأَوَّلُ: الْخَرِيطَةُ الذِّهْنِيَّةُ -->
                 <a
                   href="${surah.links.mindmap}"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="btn-action w-full flex items-center justify-between px-4 py-3 rounded-xl bg-emeraldSoft hover:bg-emeraldDeep text-emeraldDeep hover:text-white border border-sageBorder hover:border-emeraldDeep font-bold text-sm group"
+                  class="btn-action w-full flex items-center justify-between px-4 py-3 rounded-xl bg-navyDeep/90 hover:bg-navyHeader text-goldBright hover:text-white border border-goldMain/45 hover:border-goldBright font-bold text-sm group"
                 >
                   <span class="flex items-center gap-2.5">
-                    <svg class="w-5 h-5 text-emeraldMid group-hover:text-goldLight transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <svg class="w-5 h-5 text-goldMain group-hover:text-goldBright transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
                     </svg>
                     <span>الْخَرِيطَةُ الذِّهْنِيَّةُ</span>
@@ -772,15 +851,15 @@
                   href="${surah.links.quiz}"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="btn-action w-full flex items-center justify-between px-4 py-3 rounded-xl bg-emeraldDeep hover:bg-emeraldMid text-white font-bold text-sm shadow-sm group"
+                  class="btn-action gold-gradient-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-navyDeep font-extrabold text-sm shadow-sm group"
                 >
                   <span class="flex items-center gap-2.5">
-                    <svg class="w-5 h-5 text-goldLight" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <svg class="w-5 h-5 text-navyDeep" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
                     </svg>
                     <span>الِاخْتِبَارُ التَّفَاعُلِيُّ</span>
                   </span>
-                  <svg class="w-4 h-4 opacity-85 group-hover:opacity-100" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <svg class="w-4 h-4 opacity-85 group-hover:opacity-100" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                   </svg>
                 </a>
@@ -800,9 +879,9 @@
       pills.forEach((pill) => {
         const filterVal = pill.getAttribute('data-filter');
         if (filterVal === currentFilter) {
-          pill.className = 'filter-pill active-pill px-4 py-2 rounded-xl text-sm font-bold bg-emeraldDeep text-white shadow-sm cursor-pointer transition-all';
+          pill.className = 'filter-pill active-pill px-4 py-2 rounded-xl text-sm font-bold bg-goldMain text-navyDeep shadow-sm cursor-pointer transition-all';
         } else {
-          pill.className = 'filter-pill px-4 py-2 rounded-xl text-sm font-semibold bg-cream text-charcoal hover:bg-emeraldSoft hover:text-emeraldDeep border border-sageBorder/70 cursor-pointer transition-all';
+          pill.className = 'filter-pill px-4 py-2 rounded-xl text-sm font-semibold bg-navyDeep/80 text-slate-200 hover:bg-navyHeader hover:text-goldBright border border-skyLine/30 cursor-pointer transition-all';
         }
       });
     }
